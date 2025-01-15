@@ -4,6 +4,7 @@ import userRoute from './user.route';
 import docsRoute from './docs.route';
 import categoryRoute from './category.route';
 import faqRoute from './FAQ.route';
+import attributeRoute from './attribute.route';
 import config from '../../config/config';
 
 const router = express.Router();
@@ -24,6 +25,10 @@ const defaultRoutes = [
   {
     path: '/faq',
     route: faqRoute,
+  },
+  {
+    path: '/attribute',
+    route: attributeRoute,
   },
 ];
 

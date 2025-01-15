@@ -17,6 +17,7 @@ const createCategory = {
     iconName: Joi.string().required(),
     type: Joi.string().required(),
     parentCategory: Joi.number(),
+    isPublished: Joi.boolean(),
   }),
 };
 
@@ -39,6 +40,7 @@ const updateCategory = {
       iconName: Joi.string(),
       type: Joi.string(),
       parentCategory: Joi.number(),
+      isPublished: Joi.boolean(),
     })
     .min(1),
 };

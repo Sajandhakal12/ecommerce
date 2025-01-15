@@ -3,5 +3,18 @@ import { IToken } from './IToken';
 import { IProduct } from './IProduct';
 import { ICategory, ICategoryUpdate } from './ICategory';
 import { IFaq, IFaqUpdate } from './IFaq';
+import { IAttribute, IAttributeUpdate, AttributeType } from './IAttribute';
 
-export { IUser, IUserUpdate, IToken, IProduct, ICategory, ICategoryUpdate, IFaq, IFaqUpdate };
+export {
+  IUser,
+  IUserUpdate,
+  IToken,
+  IProduct,
+  ICategory,
+  ICategoryUpdate,
+  IFaq,
+  IFaqUpdate,
+  IAttribute,
+  IAttributeUpdate,
+  AttributeType,
+};

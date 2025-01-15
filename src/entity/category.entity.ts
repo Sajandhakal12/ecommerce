@@ -48,5 +48,5 @@ export class Category implements ICategory {
   isDeleted: boolean;
 
   @Column({ type: 'boolean', default: false })
-  isPubished: boolean;
+  isPublished: boolean;
 }

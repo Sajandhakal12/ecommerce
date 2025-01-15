@@ -13,6 +13,12 @@ const allRoles = {
     'get:faq',
     'update:faq',
     'delete:faq',
+
+    'getAll:attribute',
+    'create:attribute',
+    'get:attribute',
+    'update:attribute',
+    'delete:attribute',
   ],
 };
 

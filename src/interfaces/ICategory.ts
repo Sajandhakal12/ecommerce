@@ -7,6 +7,7 @@ export interface ICategory {
   iconName: string;
   type: string;
   parentCategory: ICategory;
+  isPublished: boolean;
 }
 
 export interface ICategoryUpdate {
@@ -17,4 +18,5 @@ export interface ICategoryUpdate {
   iconName?: string;
   type?: string;
   parentCategory?: number;
+  isPublished?: boolean;
 }
