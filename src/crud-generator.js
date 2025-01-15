@@ -603,6 +603,13 @@ async function createFiles(path, name) {
 
         break;
 
+      case 'Boolean':
+        validationSchemaCreate[property] = isRequired ? 'Joi.boolean().required()' : 'Joi.boolean()';
+        validationSchemaUpdate[property] = 'Joi.boolean()';
+        properties.push({ property, type: 'boolean' });
+
+        break;
+
       default:
         break;
     }

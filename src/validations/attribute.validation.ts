@@ -1,3 +1,5 @@
+import { AttributeType } from '../interfaces';
+
 const Joi = require('joi');
 
 const getAttributes = {
@@ -12,8 +14,13 @@ const createAttribute = {
   body: Joi.object().keys({
     name: Joi.string().required(),
     code: Joi.string().required(),
-    type: Joi.string().required(),
+    type: Joi.string()
+      .valid(...Object.values(AttributeType))
+      .required(),
     options: Joi.array().required(),
+    isRequired: Joi.boolean(),
+    isFilterable: Joi.boolean(),
+    isPublished: Joi.boolean(),
   }),
 };
 
@@ -27,7 +34,17 @@ const updateAttribute = {
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
-  body: Joi.object().keys({ name: Joi.string(), code: Joi.string(), type: Joi.string(), options: Joi.array() }).min(1),
+  body: Joi.object()
+    .keys({
+      name: Joi.string(),
+      code: Joi.string(),
+      type: Joi.string().valid(...Object.values(AttributeType)),
+      options: Joi.array(),
+      isRequired: Joi.boolean(),
+      isFilterable: Joi.boolean(),
+      isPublished: Joi.boolean(),
+    })
+    .min(1),
 };
 
 const deleteAttribute = {

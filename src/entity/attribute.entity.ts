@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { IAttribute, AttributeType } from '../interfaces';
 
 @Entity()
@@ -12,7 +12,7 @@ export class Attribute implements IAttribute {
   @Column()
   code: string;
 
-  @Column()
+  @Column({ type: 'enum', enum: AttributeType, default: AttributeType.SELECT })
   type: AttributeType;
 
   @Column({ type: 'boolean', default: false })
@@ -26,4 +26,16 @@ export class Attribute implements IAttribute {
 
   @Column({ type: 'simple-array' })
   options: string[];
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+
+  @DeleteDateColumn()
+  deletedAt: Date;
+
+  @Column({ type: 'boolean', default: false })
+  isDeleted: boolean;
 }
