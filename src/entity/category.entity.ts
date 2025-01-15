@@ -1,4 +1,12 @@
-import { Column, Entity, JoinTable, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  DeleteDateColumn,
+  Entity,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { ICategory } from '../interfaces';
 
 @Entity()
@@ -27,15 +35,18 @@ export class Category implements ICategory {
   @ManyToOne(() => Category, (category) => category, { nullable: true, cascade: true })
   parentCategory: Category;
 
-  @Column({ nullable: true })
+  @CreateDateColumn()
   createdAt: Date;
 
-  @Column({ nullable: true })
+  @UpdateDateColumn()
   updatedAt: Date;
 
-  @Column({ nullable: true })
+  @DeleteDateColumn()
   deletedAt: Date;
 
   @Column({ type: 'boolean', default: false })
   isDeleted: boolean;
+
+  @Column({ type: 'boolean', default: false })
+  isPubished: boolean;
 }
