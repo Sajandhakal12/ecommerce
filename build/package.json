@@ -1,15 +1,11 @@
 {
-    "name": "create-nodejs-express-app",
-    "version": "1.7.0",
-    "description": "Create a Node.js app for building production-ready RESTful APIs using Express, by running one command",
-    "main": "src/index.js",
-    "repository": "https://github.com/hagopj13/node-express-boilerplate.git",
-    "author": "Hagop Jamkojian <hagopj13@gmail.com>",
-    "license": "MIT",
+    "name": "avatartech-ecommerce",
+    "version": "1.0.0",
+    "description": "Avatartech E-Commerce Backend",
+    "main": "src/index.ts",
     "engines": {
-        "node": ">=12.0.0"
+        "node": ">=18.0.0"
     },
-    "type": "module",
     "scripts": {
         "start": "pm2 start ecosystem.config.json --no-daemon",
         "tsc": "tsc",
@@ -22,8 +18,6 @@
         "crud": "node ./src/crud-generator.js"
     },
     "dependencies": {
-        "@types/swagger-jsdoc": "^6.0.4",
-        "@types/swagger-ui-express": "^4.1.7",
         "bcryptjs": "^2.4.3",
         "compression": "^1.7.5",
         "cors": "^2.8.5",
@@ -52,6 +46,8 @@
         "xss-clean": "^0.1.4"
     },
     "devDependencies": {
+        "@types/swagger-jsdoc": "^6.0.4",
+        "@types/swagger-ui-express": "^4.1.7",
         "@faker-js/faker": "^9.3.0",
         "@types/bcryptjs": "^2.4.6",
         "@types/compression": "^1.7.5",

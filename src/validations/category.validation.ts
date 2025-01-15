@@ -1,5 +1,4 @@
 const Joi = require('joi');
-const { objectId } = require('./custom.validation');
 
 const getCategorys = {
   query: Joi.object().keys({
@@ -23,13 +22,13 @@ const createCategory = {
 
 const getCategory = {
   params: Joi.object().keys({
-    id: Joi.string().required().custom(objectId),
+    id: Joi.number().required(),
   }),
 };
 
 const updateCategory = {
   params: Joi.object().keys({
-    id: Joi.string().required().custom(objectId),
+    id: Joi.number().required(),
   }),
   body: Joi.object()
     .keys({
@@ -46,7 +45,7 @@ const updateCategory = {
 
 const deleteCategory = {
   params: Joi.object().keys({
-    id: Joi.string().required().custom(objectId),
+    id: Joi.number().required(),
   }),
 };
 

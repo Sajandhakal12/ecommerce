@@ -6,7 +6,7 @@ export interface ICategory {
   details: string;
   iconName: string;
   type: string;
-  parentCategory: number;
+  parentCategory: ICategory;
 }
 
 export interface ICategoryUpdate {

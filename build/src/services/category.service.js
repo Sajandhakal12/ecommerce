@@ -62,6 +62,13 @@ const getCategoryById = (id) => __awaiter(void 0, void 0, void 0, function* () {
     const categoryRepository = db_1.AppDataSource.getRepository(entity_1.Category);
     const category = yield categoryRepository.findOne({
         where: { id },
+        relations: ['parentCategory'],
+        select: {
+            parentCategory: {
+                id: true,
+                name: true,
+            },
+        },
     });
     return category;
 });

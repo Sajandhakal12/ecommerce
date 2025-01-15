@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { ICategory } from '../interfaces';
 
 @Entity()
@@ -24,8 +24,8 @@ export class Category implements ICategory {
   @Column()
   type: string;
 
-  @Column({ nullable: true })
-  parentCategory: number;
+  @ManyToOne(() => Category, (category) => category, { nullable: true, cascade: true })
+  parentCategory: Category;
 
   @Column({ nullable: true })
   createdAt: Date;

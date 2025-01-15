@@ -8,6 +8,7 @@ const auth_route_1 = __importDefault(require("./auth.route"));
 const user_route_1 = __importDefault(require("./user.route"));
 const docs_route_1 = __importDefault(require("./docs.route"));
 const category_route_1 = __importDefault(require("./category.route"));
+const FAQ_route_1 = __importDefault(require("./FAQ.route"));
 const config_1 = __importDefault(require("../../config/config"));
 const router = express_1.default.Router();
 const defaultRoutes = [
@@ -20,8 +21,12 @@ const defaultRoutes = [
         route: user_route_1.default,
     },
     {
-        path: '/categories',
+        path: '/category',
         route: category_route_1.default,
+    },
+    {
+        path: '/faq',
+        route: FAQ_route_1.default,
     },
 ];
 const devRoutes = [

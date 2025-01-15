@@ -7,6 +7,12 @@ const allRoles = {
     'get:category',
     'update:category',
     'delete:category',
+
+    'getAll:faq',
+    'create:faq',
+    'get:faq',
+    'update:faq',
+    'delete:faq',
   ],
 };
 

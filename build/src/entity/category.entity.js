@@ -43,8 +43,8 @@ __decorate([
     __metadata("design:type", String)
 ], Category.prototype, "type", void 0);
 __decorate([
-    (0, typeorm_1.Column)(),
-    __metadata("design:type", Number)
+    (0, typeorm_1.ManyToOne)(() => Category, (category) => category, { nullable: true, cascade: true }),
+    __metadata("design:type", Category)
 ], Category.prototype, "parentCategory", void 0);
 __decorate([
     (0, typeorm_1.Column)({ nullable: true }),

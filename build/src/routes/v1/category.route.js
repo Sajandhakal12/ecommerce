@@ -23,7 +23,7 @@ exports.default = router;
  * @swagger
  * components:
  *   schemas:
- *     undefined:
+ *     Category:
  *       type: object
  *       required:
  *               - image
@@ -48,12 +48,12 @@ exports.default = router;
  *               parentCategory:
  *                  type: number
  *       example:
- *               image: corporis
- *               name: coma
- *               slug: cubicularis
- *               details: catena
- *               iconName: desparatus
- *               type: adsidue
+ *               image: conventus
+ *               name: sopor
+ *               slug: venia
+ *               details: cum
+ *               iconName: magnam
+ *               type: qui
  *               parentCategory: undefined
  */
 /**

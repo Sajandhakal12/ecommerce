@@ -62,6 +62,13 @@ const getCategoryById = async (id: number): Promise<Category> => {
   const categoryRepository = AppDataSource.getRepository(Category);
   const category = await categoryRepository.findOne({
     where: { id },
+    relations: ['parentCategory'],
+    select: {
+      parentCategory: {
+        id: true,
+        name: true,
+      },
+    },
   });
   return category;
 };

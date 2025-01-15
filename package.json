@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "Avatartech E-Commerce Backend",
   "main": "src/index.ts",
-  "author": "Sajan Dhakal <sajan12dhakal@gmail.com>",
   "engines": {
     "node": ">=18.0.0"
   },
