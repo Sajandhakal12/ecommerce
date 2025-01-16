@@ -1,12 +1,10 @@
 import { AfterLoad, BeforeInsert, BeforeUpdate, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { IUser } from '../interfaces';
 import bcrypt from 'bcryptjs';
+import { CoreEntity } from './coreEntity.entity';
 
 @Entity()
-export class User implements IUser {
-  @PrimaryGeneratedColumn()
-  id: number;
-
+export class User extends CoreEntity implements IUser {
   @Column({ type: 'varchar', length: 255 })
   name: string;
 
@@ -21,18 +19,6 @@ export class User implements IUser {
 
   @Column({ default: 'user', type: 'varchar', length: 10 })
   role: string;
-
-  @Column({ nullable: true })
-  createdAt: Date;
-
-  @Column({ nullable: true })
-  updatedAt: Date;
-
-  @Column({ nullable: true })
-  deletedAt: Date;
-
-  @Column({ type: 'boolean', default: false })
-  isDeleted: boolean;
 
   @AfterLoad()
   loadTempPassword() {

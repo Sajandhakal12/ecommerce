@@ -1,11 +1,9 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne } from 'typeorm';
 import { ICategory } from '../interfaces';
+import { CoreEntity } from './coreEntity.entity';
 
 @Entity()
-export class Category implements ICategory {
-  @PrimaryGeneratedColumn()
-  id: number;
-
+export class Category extends CoreEntity implements ICategory {
   @Column()
   name: string;
 
@@ -24,18 +22,9 @@ export class Category implements ICategory {
   @Column()
   type: string;
 
-  @Column({ nullable: true })
-  parentCategory: number;
-
-  @Column({ nullable: true })
-  createdAt: Date;
-
-  @Column({ nullable: true })
-  updatedAt: Date;
-
-  @Column({ nullable: true })
-  deletedAt: Date;
+  @ManyToOne(() => Category, (category) => category, { nullable: true, cascade: true })
+  parentCategory: Category;
 
   @Column({ type: 'boolean', default: false })
-  isDeleted: boolean;
+  isPublished: boolean;
 }

@@ -7,6 +7,24 @@ const allRoles = {
     'get:category',
     'update:category',
     'delete:category',
+
+    'getAll:faq',
+    'create:faq',
+    'get:faq',
+    'update:faq',
+    'delete:faq',
+
+    'getAll:attribute',
+    'create:attribute',
+    'get:attribute',
+    'update:attribute',
+    'delete:attribute',
+
+    'getAll:brand',
+    'create:brand',
+    'get:brand',
+    'update:brand',
+    'delete:brand',
   ],
 };
 

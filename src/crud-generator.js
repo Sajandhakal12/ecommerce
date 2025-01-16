@@ -484,7 +484,6 @@ ${pro.property
 
   validation: ({ capitalized, validationSchemaCreate, validationSchemaUpdate }) => `
     const Joi = require("joi");
-    const { objectId } = require("./custom.validation");
   
     const get${capitalized}s = {
       query: Joi.object().keys({
@@ -500,13 +499,13 @@ ${pro.property
   
     const get${capitalized} = {
       params: Joi.object().keys({
-        id: Joi.string().required().custom(objectId),
+        id: Joi.number().required(),
       }), 
     };
   
     const update${capitalized} = {
       params: Joi.object().keys({
-        id: Joi.string().required().custom(objectId),
+        id: Joi.number().required(),
       }),
       body: Joi.object()
         .keys((${JSON.stringify(validationSchemaUpdate).replace(/"/g, '').replace(/\\/g, '')}))
@@ -515,7 +514,7 @@ ${pro.property
   
     const delete${capitalized} = {
       params: Joi.object().keys({
-        id: Joi.string().required().custom(objectId),
+        id: Joi.number().required(),
       }),
     };
   
@@ -562,10 +561,10 @@ async function createFiles(path, name) {
     return;
   }
   const files = {
-    // controller: `controllers/${name}.controller.ts`,
-    // service: `services/${name}.service.ts`,
+    controller: `controllers/${name}.controller.ts`,
+    service: `services/${name}.service.ts`,
     route: `routes/v1/${name}.route.ts`,
-    // validation: `validations/${name}.validation.ts`,
+    validation: `validations/${name}.validation.ts`,
   };
 
   const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
@@ -601,6 +600,13 @@ async function createFiles(path, name) {
         validationSchemaCreate[property] = isRequired ? 'Joi.array().required()' : 'Joi.array()';
         validationSchemaUpdate[property] = 'Joi.array()';
         properties.push({ property, type: 'array' });
+
+        break;
+
+      case 'Boolean':
+        validationSchemaCreate[property] = isRequired ? 'Joi.boolean().required()' : 'Joi.boolean()';
+        validationSchemaUpdate[property] = 'Joi.boolean()';
+        properties.push({ property, type: 'boolean' });
 
         break;
 
