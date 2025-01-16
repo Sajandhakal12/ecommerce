@@ -19,6 +19,12 @@ const allRoles = {
     'get:attribute',
     'update:attribute',
     'delete:attribute',
+
+    'getAll:brand',
+    'create:brand',
+    'get:brand',
+    'update:brand',
+    'delete:brand',
   ],
 };
 
