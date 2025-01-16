@@ -1,12 +1,15 @@
+import { IBrand } from './IBrand';
+import { ICategory } from './ICategory';
+
 export interface IProduct {
   id: number;
-  title: string;
+  name: string;
   price: number;
   description: string;
   quantity: number;
   slug: string;
-  brand: string;
-  category: number;
+  brand: IBrand;
+  category: ICategory[];
   sold: number;
   discount: number;
   images: string[];
