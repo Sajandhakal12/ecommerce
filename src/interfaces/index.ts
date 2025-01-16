@@ -4,6 +4,7 @@ import { IProduct } from './IProduct';
 import { ICategory, ICategoryUpdate } from './ICategory';
 import { IFaq, IFaqUpdate } from './IFaq';
 import { IAttribute, IAttributeUpdate, AttributeType } from './IAttribute';
+import { ICoreEntity } from './ICoreEntity';
 
 export {
   IUser,
@@ -17,4 +18,5 @@ export {
   IAttribute,
   IAttributeUpdate,
   AttributeType,
+  ICoreEntity,
 };

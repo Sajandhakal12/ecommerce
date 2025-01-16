@@ -1,26 +1,12 @@
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { IFaq } from '../interfaces';
+import { CoreEntity } from './coreEntity.entity';
 
 @Entity()
-export class Faq implements IFaq {
-  @PrimaryGeneratedColumn()
-  id: number;
-
+export class Faq extends CoreEntity implements IFaq {
   @Column()
   question: string;
 
   @Column()
   answer: string;
-
-  @CreateDateColumn()
-  createdAt: Date;
-
-  @UpdateDateColumn()
-  updatedAt: Date;
-
-  @DeleteDateColumn()
-  deletedAt: Date;
-
-  @Column({ type: 'boolean', default: false })
-  isDeleted: boolean;
 }
