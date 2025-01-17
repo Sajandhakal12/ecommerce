@@ -25,6 +25,18 @@ const allRoles = {
     'get:brand',
     'update:brand',
     'delete:brand',
+
+    'getAll:product',
+    'create:product',
+    'get:product',
+    'update:product',
+    'delete:product',
+
+    'getAll:vendor',
+    'create:vendor',
+    'get:vendor',
+    'update:vendor',
+    'delete:vendor',
   ],
 };
 

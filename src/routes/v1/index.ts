@@ -7,6 +7,7 @@ import faqRoute from './faq.route';
 import attributeRoute from './attribute.route';
 import brandRoute from './brand.route';
 import vendorRoute from './vendor.route';
+import productRoute from './product.route';
 import config from '../../config/config';
 
 const router = express.Router();
@@ -39,6 +40,10 @@ const defaultRoutes = [
   {
     path: '/vendor',
     route: vendorRoute,
+  },
+  {
+    path: '/product',
+    route: productRoute,
   },
 ];
 

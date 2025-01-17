@@ -25,6 +25,9 @@ export class Product extends CoreEntity implements IProduct {
   slug: string;
 
   @Column()
+  sku: string;
+
+  @Column()
   @ManyToOne(() => Brand, (brand) => brand)
   brand: Brand;
 
@@ -63,6 +66,9 @@ export class Product extends CoreEntity implements IProduct {
   width?: string;
 
   @Column()
+  weight?: string;
+
+  @Column()
   unit?: string;
 
   @Column({ type: 'boolean', default: false })
@@ -82,7 +88,6 @@ export class Product extends CoreEntity implements IProduct {
   // description: string;
   // in_stock: boolean;
   // is_taxable: boolean;
-  // sku?: string;
   // status: ProductStatus;
   // quantity: number;
   // in_wishlist: boolean;
