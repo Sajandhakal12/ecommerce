@@ -1,4 +1,4 @@
-import { AfterLoad, BeforeInsert, BeforeUpdate, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { AfterLoad, BeforeInsert, BeforeUpdate, Column, Entity } from 'typeorm';
 import { IUser } from '../interfaces';
 import bcrypt from 'bcryptjs';
 import { CoreEntity } from './coreEntity.entity';

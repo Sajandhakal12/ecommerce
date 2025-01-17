@@ -10,9 +10,6 @@ export interface IProduct {
   slug: string;
   brand: IBrand;
   category: ICategory[];
-  sold: number;
-  discount: number;
-  images: string[];
-  totalRatings: number;
-  averageRating: number;
+  gallery: string[];
+  image: string;
 }

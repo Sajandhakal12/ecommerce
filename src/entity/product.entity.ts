@@ -13,6 +13,9 @@ export class Product extends CoreEntity implements IProduct {
   price: number;
 
   @Column()
+  salePrice: number;
+
+  @Column()
   description: string;
 
   @Column()
@@ -29,20 +32,41 @@ export class Product extends CoreEntity implements IProduct {
   @ManyToMany(() => Category, (category) => category)
   category: Category[];
 
-  @Column()
-  sold: number;
+  @Column({
+    type: 'jsonb',
+    array: false,
+    default: () => "'[]'",
+    nullable: false,
+  })
+  variation: Array<any>;
 
   @Column()
-  discount: number;
+  @ManyToMany(() => Product, (product) => product)
+  relatedProducts: Product[];
+
+  @Column({ type: 'boolean', default: false })
+  isEMIAvailable: boolean;
 
   @Column({ type: 'simple-array' })
-  images: string[];
+  gallery: string[];
 
   @Column()
-  totalRatings: number;
+  image: string;
 
   @Column()
-  averageRating: number;
+  height?: string;
+
+  @Column()
+  length?: string;
+
+  @Column()
+  width?: string;
+
+  @Column()
+  unit?: string;
+
+  @Column({ type: 'boolean', default: false })
+  isPublished?: boolean;
 
   // type: Type;
   // type_id: number;
@@ -58,20 +82,9 @@ export class Product extends CoreEntity implements IProduct {
   // description: string;
   // in_stock: boolean;
   // is_taxable: boolean;
-  // sale_price?: number;
-  // max_price?: number;
-  // min_price?: number;
   // sku?: string;
-  // gallery?: Attachment[];
-  // image?: Attachment;
   // status: ProductStatus;
-  // height?: string;
-  // length?: string;
-  // width?: string;
-  // price?: number;
   // quantity: number;
-  // unit: string;
-  // ratings: number;
   // in_wishlist: boolean;
   // my_review?: Review[];
   // visibility?: string;

@@ -4,6 +4,7 @@ import { Category } from './category.entity';
 import { Faq } from './faq.entity';
 import { Attribute } from './attribute.entity';
 import { Brand } from './brand.entity';
+import { Vendor } from './vendors.entity';
 
 export default {
   User,
@@ -12,6 +13,7 @@ export default {
   Faq,
   Attribute,
   Brand,
+  Vendor,
 };
 
-export { User, Token, Category, Faq, Attribute, Brand };
+export { User, Token, Category, Faq, Attribute, Brand, Vendor };
