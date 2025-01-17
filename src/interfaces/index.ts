@@ -7,6 +7,7 @@ import { IAttribute, IAttributeUpdate, AttributeType } from './IAttribute';
 import { ICoreEntity } from './ICoreEntity';
 import { IBrand, IBrandUpdate } from './IBrand';
 import { IVendor, IVendorUpdate } from './IVendor';
+import { IMenu, IMenuUpdate } from './IMenuItem';
 
 export {
   IUser,
@@ -25,4 +26,6 @@ export {
   IBrandUpdate,
   IVendor,
   IVendorUpdate,
+  IMenu,
+  IMenuUpdate,
 };

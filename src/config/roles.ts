@@ -37,6 +37,12 @@ const allRoles = {
     'get:vendor',
     'update:vendor',
     'delete:vendor',
+
+    'getAll:menu',
+    'create:menu',
+    'get:menu',
+    'update:menu',
+    'delete:menu',
   ],
 };
 
