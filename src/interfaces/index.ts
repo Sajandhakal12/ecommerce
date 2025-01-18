@@ -10,6 +10,7 @@ import { IVendor, IVendorUpdate } from './IVendor';
 import { IMenu, IMenuUpdate } from './IMenuItem';
 import { ITestimonial, ITestimonialUpdate } from './ITestimonial';
 import { IBlog, IBlogUpdate } from './IBlog';
+import { IQuestion, IQuestionUpdate } from './IQuestion';
 
 export {
   IUser,
@@ -35,4 +36,6 @@ export {
   IProductUpdate,
   IBlog,
   IBlogUpdate,
+  IQuestion,
+  IQuestionUpdate,
 };

@@ -11,6 +11,7 @@ import productRoute from './product.route';
 import menuRoute from './menu.route';
 import blogRoute from './blog.route';
 import testimonialRoute from './testimonial.route';
+import questionRoute from './question.route';
 import config from '../../config/config';
 
 const router = express.Router();
@@ -59,6 +60,10 @@ const defaultRoutes = [
   {
     path: '/testimonial',
     route: testimonialRoute,
+  },
+  {
+    path: '/question',
+    route: questionRoute,
   },
 ];
 

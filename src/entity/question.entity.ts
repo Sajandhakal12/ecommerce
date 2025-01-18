@@ -1,17 +1,18 @@
-import { Entity, Column, ManyToOne } from 'typeorm';
+import { Entity, Column, ManyToOne, OneToMany } from 'typeorm';
 import { Product } from './product.entity';
 import { CoreEntity } from './coreEntity.entity';
+import { User } from './user.entity';
 
 @Entity()
 export class Question extends CoreEntity {
   @Column('text')
-  content: string;
+  question: string;
 
-  @Column()
-  customerName: string;
+  @ManyToOne(() => User, (user) => user.id, { onDelete: 'CASCADE' })
+  customer: number;
 
   @ManyToOne(() => Product, (product) => product.questions, { onDelete: 'CASCADE' })
-  product: Product;
+  product: number;
 
   @Column()
   answer: string;
