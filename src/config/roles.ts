@@ -49,6 +49,12 @@ const allRoles = {
     'get:blog',
     'update:blog',
     'delete:blog',
+
+    'getAll:testimonial',
+    'create:testimonial',
+    'get:testimonial',
+    'update:testimonial',
+    'delete:testimonial',
   ],
 };
 

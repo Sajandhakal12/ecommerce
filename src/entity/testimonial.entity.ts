@@ -1,0 +1,20 @@
+import { Entity, Column } from 'typeorm';
+import { CoreEntity } from './coreEntity.entity';
+
+@Entity()
+export class Testimonial extends CoreEntity {
+  @Column('text')
+  content: string;
+
+  @Column()
+  author: string;
+
+  @Column({ nullable: true })
+  position: string;
+
+  @Column({ nullable: true })
+  company: string;
+
+  @Column({ default: true })
+  published: boolean; // Indicates if the testimonial is approved for display
+}

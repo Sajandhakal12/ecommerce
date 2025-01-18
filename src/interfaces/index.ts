@@ -8,6 +8,7 @@ import { ICoreEntity } from './ICoreEntity';
 import { IBrand, IBrandUpdate } from './IBrand';
 import { IVendor, IVendorUpdate } from './IVendor';
 import { IMenu, IMenuUpdate } from './IMenuItem';
+import { ITestimonial, ITestimonialUpdate } from './ITestimonial';
 
 export {
   IUser,
@@ -28,4 +29,6 @@ export {
   IVendorUpdate,
   IMenu,
   IMenuUpdate,
+  ITestimonial,
+  ITestimonialUpdate,
 };
