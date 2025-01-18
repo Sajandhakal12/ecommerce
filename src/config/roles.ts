@@ -43,6 +43,12 @@ const allRoles = {
     'get:menu',
     'update:menu',
     'delete:menu',
+
+    'getAll:blog',
+    'create:blog',
+    'get:blog',
+    'update:blog',
+    'delete:blog',
   ],
 };
 
