@@ -9,6 +9,7 @@ import { Product } from './product.entity';
 import { Menu } from './menu.entity';
 import { Blog } from './blog.entity';
 import { Testimonial } from './testimonial.entity';
+import { Question } from './question.entity';
 
 export default {
   User,
@@ -22,6 +23,7 @@ export default {
   Menu,
   Blog,
   Testimonial,
+  Question,
 };
 
-export { User, Token, Category, Faq, Attribute, Brand, Vendor, Product, Menu, Blog, Testimonial };
+export { User, Token, Category, Faq, Attribute, Brand, Vendor, Product, Menu, Blog, Testimonial, Question };

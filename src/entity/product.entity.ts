@@ -1,8 +1,9 @@
-import { Column, Entity, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { IProduct } from '../interfaces';
-import { CoreEntity } from './coreEntity.entity';
 import { Brand } from './brand.entity';
 import { Category } from './category.entity';
+import { Question } from './question.entity';
+import { CoreEntity } from './coreEntity.entity';
 
 @Entity()
 export class Product extends CoreEntity implements IProduct {
@@ -27,13 +28,12 @@ export class Product extends CoreEntity implements IProduct {
   @Column()
   sku: string;
 
-  @Column()
-  @ManyToOne(() => Brand, (brand) => brand)
-  brand: Brand;
+  @ManyToOne(() => Brand, (brand) => brand.id)
+  brand: number;
 
-  @Column()
-  @ManyToMany(() => Category, (category) => category)
-  category: Category[];
+  @ManyToMany(() => Category, (category) => category.products)
+  @JoinTable()
+  category: number[];
 
   @Column({
     type: 'jsonb',
@@ -43,7 +43,6 @@ export class Product extends CoreEntity implements IProduct {
   })
   variation: Array<any>;
 
-  @Column()
   @ManyToMany(() => Product, (product) => product)
   relatedProducts: Product[];
 
@@ -73,6 +72,9 @@ export class Product extends CoreEntity implements IProduct {
 
   @Column({ type: 'boolean', default: false })
   isPublished?: boolean;
+
+  @OneToMany(() => Question, (question) => question.product)
+  questions: Question[];
 
   // type: Type;
   // type_id: number;

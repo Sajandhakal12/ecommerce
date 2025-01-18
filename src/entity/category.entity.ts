@@ -1,6 +1,7 @@
-import { Column, Entity, ManyToOne } from 'typeorm';
+import { Column, Entity, ManyToMany, ManyToOne } from 'typeorm';
 import { ICategory } from '../interfaces';
 import { CoreEntity } from './coreEntity.entity';
+import { Product } from './product.entity';
 
 @Entity()
 export class Category extends CoreEntity implements ICategory {
@@ -27,4 +28,7 @@ export class Category extends CoreEntity implements ICategory {
 
   @Column({ type: 'boolean', default: false })
   isPublished: boolean;
+
+  @ManyToMany(() => Product, (product) => product.category)
+  products: Product[];
 }

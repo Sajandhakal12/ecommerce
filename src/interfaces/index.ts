@@ -1,6 +1,6 @@
 import { IUser, IUserUpdate } from './IUser';
 import { IToken } from './IToken';
-import { IProduct } from './IProduct';
+import { IProduct, IProductUpdate } from './IProduct';
 import { ICategory, ICategoryUpdate } from './ICategory';
 import { IFaq, IFaqUpdate } from './IFaq';
 import { IAttribute, IAttributeUpdate, AttributeType } from './IAttribute';
@@ -9,6 +9,7 @@ import { IBrand, IBrandUpdate } from './IBrand';
 import { IVendor, IVendorUpdate } from './IVendor';
 import { IMenu, IMenuUpdate } from './IMenuItem';
 import { ITestimonial, ITestimonialUpdate } from './ITestimonial';
+import { IBlog, IBlogUpdate } from './IBlog';
 
 export {
   IUser,
@@ -31,4 +32,7 @@ export {
   IMenuUpdate,
   ITestimonial,
   ITestimonialUpdate,
+  IProductUpdate,
+  IBlog,
+  IBlogUpdate,
 };
