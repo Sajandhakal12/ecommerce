@@ -8,7 +8,7 @@ export interface IProduct {
   quantity: number;
   slug: string;
   brand: number;
-  category: number[];
+  category: ICategory[];
   gallery: string[];
   image: string;
 }

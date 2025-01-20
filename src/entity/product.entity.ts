@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { IProduct } from '../interfaces';
 import { Brand } from './brand.entity';
 import { Category } from './category.entity';
@@ -33,7 +33,7 @@ export class Product extends CoreEntity implements IProduct {
 
   @ManyToMany(() => Category, (category) => category.products)
   @JoinTable()
-  category: number[];
+  category: Category[];
 
   @Column({
     type: 'jsonb',
@@ -43,31 +43,31 @@ export class Product extends CoreEntity implements IProduct {
   })
   variation: Array<any>;
 
-  @ManyToMany(() => Product, (product) => product)
+  @ManyToMany(() => Product, (product) => product, { nullable: true })
   relatedProducts: Product[];
 
   @Column({ type: 'boolean', default: false })
   isEMIAvailable: boolean;
 
-  @Column({ type: 'simple-array' })
+  @Column({ type: 'simple-array', nullable: true })
   gallery: string[];
 
-  @Column()
+  @Column({ nullable: true })
   image: string;
 
-  @Column()
+  @Column({ nullable: true })
   height?: string;
 
-  @Column()
+  @Column({ nullable: true })
   length?: string;
 
-  @Column()
+  @Column({ nullable: true })
   width?: string;
 
-  @Column()
+  @Column({ nullable: true })
   weight?: string;
 
-  @Column()
+  @Column({ nullable: true })
   unit?: string;
 
   @Column({ type: 'boolean', default: false })
