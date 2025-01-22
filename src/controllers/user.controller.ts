@@ -26,6 +26,10 @@ const getUser = catchAsync(async (req: Request, res: Response) => {
   res.send(user);
 });
 
+const getMe = catchAsync(async (req: Request, res: Response) => {
+  res.send(req.user);
+});
+
 const updateUser = catchAsync(async (req: Request, res: Response) => {
   const user = await userService.updateUserById(parseInt(req.params.userId), req.body);
   res.send(user);
@@ -42,4 +46,5 @@ export default {
   getUser,
   updateUser,
   deleteUser,
+  getMe,
 };
