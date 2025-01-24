@@ -3,7 +3,7 @@ import { IUser } from '../interfaces';
 import bcrypt from 'bcryptjs';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('user')
 export class User extends CoreEntity implements IUser {
   @Column({ type: 'varchar', length: 255 })
   name: string;

@@ -3,7 +3,7 @@ import { Product } from './product.entity';
 import { CoreEntity } from './coreEntity.entity';
 import { User } from './user.entity';
 
-@Entity()
+@Entity('question')
 export class Question extends CoreEntity {
   @Column('text')
   question: string;

@@ -1,7 +1,7 @@
 import { Entity, Column } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('testimonial')
 export class Testimonial extends CoreEntity {
   @Column('text')
   content: string;

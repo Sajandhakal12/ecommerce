@@ -30,7 +30,7 @@ const getProducts = async (
     order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
-    relations: ['category', 'brand'],
+    // relations: ['category', 'brand'],
     select: {
       brand: true,
       category: true,
@@ -67,6 +67,7 @@ const getProductById = async (id: number): Promise<Product> => {
   const productRepository = AppDataSource.getRepository(Product);
   const product = await productRepository.findOne({
     where: { id },
+    relations: ['brand', 'category', 'relatedProducts'],
   });
   return product;
 };

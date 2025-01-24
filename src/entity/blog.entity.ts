@@ -2,7 +2,7 @@ import { Entity, Column } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 import { IBlog } from 'src/interfaces/IBlog';
 
-@Entity()
+@Entity('blog')
 export class Blog extends CoreEntity implements IBlog {
   @Column()
   title: string;

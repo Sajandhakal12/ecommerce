@@ -85,26 +85,26 @@ export default router;
  *                  type: boolean
  *       example:
  *               name: sub
- *               price: undefined
- *               salePrice: undefined
+ *               price: 123
+ *               salePrice: 123
  *               description: tabesco
- *               quantity: undefined
+ *               quantity: 21
  *               slug: acer
  *               sku: aufero
- *               brand: undefined
- *               category: undefined
- *               variation: undefined
- *               relatedProducts: undefined
- *               isEMIAvailable: undefined
- *               gallary: undefined
+ *               brand: 1
+ *               category: [2]
+ *               variation: []
+ *               relatedProducts: []
+ *               isEMIAvailable: false
+ *               gallary: []
  *               image: terminatio
- *               height: undefined
- *               width: undefined
- *               length: undefined
- *               unit: depereo
- *               weigth: undefined
+ *               height: 12
+ *               width: 12
+ *               length: 12
+ *               unit: inch
+ *               weigth: 12
  *               weight_unit: tabella
- *               isPublished: undefined
+ *               isPublished: false
  */
 
 /**

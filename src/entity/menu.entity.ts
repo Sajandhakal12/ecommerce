@@ -2,7 +2,7 @@ import { Entity, Column, ManyToOne, OneToMany } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 import { IMenu } from '../interfaces';
 
-@Entity()
+@Entity('menu')
 export class Menu extends CoreEntity implements IMenu {
   @Column()
   title: string;

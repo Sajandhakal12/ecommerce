@@ -27,8 +27,17 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
 });
 
 const createProduct = catchAsync(async (req: Request, res: Response) => {
-  const product = await productService.createProduct({
+  const body = {
     ...req.body,
+  };
+  if (body.category?.length) {
+    body.category = body.category.map((id: number) => ({ id }));
+  }
+  if (body.relatedProducts?.length) {
+    body.relatedProducts = body.relatedProducts.map((id: number) => ({ id }));
+  }
+  const product = await productService.createProduct({
+    ...body,
     createdBy: req.user.id,
   });
   // invalidate cache

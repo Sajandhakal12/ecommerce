@@ -1,7 +1,7 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { IToken } from '../interfaces';
 
-@Entity()
+@Entity('token')
 export class Token implements IToken {
   @PrimaryGeneratedColumn()
   id: number;

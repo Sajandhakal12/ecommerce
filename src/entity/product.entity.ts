@@ -5,7 +5,7 @@ import { Category } from './category.entity';
 import { Question } from './question.entity';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('product')
 export class Product extends CoreEntity implements IProduct {
   @Column()
   name: string;
@@ -31,7 +31,7 @@ export class Product extends CoreEntity implements IProduct {
   @ManyToOne(() => Brand, (brand) => brand.id)
   brand: number;
 
-  @ManyToMany(() => Category, (category) => category.products)
+  @ManyToMany(() => Category, (category) => category.products, { cascade: true })
   @JoinTable()
   category: Category[];
 
@@ -44,6 +44,7 @@ export class Product extends CoreEntity implements IProduct {
   variation: Array<any>;
 
   @ManyToMany(() => Product, (product) => product, { nullable: true })
+  @JoinTable()
   relatedProducts: Product[];
 
   @Column({ type: 'boolean', default: false })

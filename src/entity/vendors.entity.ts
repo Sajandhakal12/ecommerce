@@ -2,7 +2,7 @@ import { Column, Entity } from 'typeorm';
 import { IVendor } from '../interfaces';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('vendor')
 export class Vendor extends CoreEntity implements IVendor {
   @Column()
   owner: string;
