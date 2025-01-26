@@ -1,16 +1,20 @@
-import { Column, Entity, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { IProduct } from '../interfaces';
-import { CoreEntity } from './coreEntity.entity';
 import { Brand } from './brand.entity';
 import { Category } from './category.entity';
+import { Question } from './question.entity';
+import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('product')
 export class Product extends CoreEntity implements IProduct {
   @Column()
   name: string;
 
   @Column()
   price: number;
+
+  @Column()
+  salePrice: number;
 
   @Column()
   description: string;
@@ -22,27 +26,56 @@ export class Product extends CoreEntity implements IProduct {
   slug: string;
 
   @Column()
-  @ManyToOne(() => Brand, (brand) => brand)
-  brand: Brand;
+  sku: string;
 
-  @Column()
-  @ManyToMany(() => Category, (category) => category)
+  @ManyToOne(() => Brand, (brand) => brand.id)
+  brand: number;
+
+  @ManyToMany(() => Category, (category) => category.products, { cascade: true })
+  @JoinTable()
   category: Category[];
 
-  @Column()
-  sold: number;
+  @Column({
+    type: 'jsonb',
+    array: false,
+    default: () => "'[]'",
+    nullable: false,
+  })
+  variation: Array<any>;
 
-  @Column()
-  discount: number;
+  @ManyToMany(() => Product, (product) => product, { nullable: true })
+  @JoinTable()
+  relatedProducts: Product[];
 
-  @Column({ type: 'simple-array' })
-  images: string[];
+  @Column({ type: 'boolean', default: false })
+  isEMIAvailable: boolean;
 
-  @Column()
-  totalRatings: number;
+  @Column({ type: 'simple-array', nullable: true })
+  gallery: string[];
 
-  @Column()
-  averageRating: number;
+  @Column({ nullable: true })
+  image: string;
+
+  @Column({ nullable: true })
+  height?: string;
+
+  @Column({ nullable: true })
+  length?: string;
+
+  @Column({ nullable: true })
+  width?: string;
+
+  @Column({ nullable: true })
+  weight?: string;
+
+  @Column({ nullable: true })
+  unit?: string;
+
+  @Column({ type: 'boolean', default: false })
+  isPublished?: boolean;
+
+  @OneToMany(() => Question, (question) => question.product)
+  questions: Question[];
 
   // type: Type;
   // type_id: number;
@@ -58,20 +91,8 @@ export class Product extends CoreEntity implements IProduct {
   // description: string;
   // in_stock: boolean;
   // is_taxable: boolean;
-  // sale_price?: number;
-  // max_price?: number;
-  // min_price?: number;
-  // sku?: string;
-  // gallery?: Attachment[];
-  // image?: Attachment;
   // status: ProductStatus;
-  // height?: string;
-  // length?: string;
-  // width?: string;
-  // price?: number;
   // quantity: number;
-  // unit: string;
-  // ratings: number;
   // in_wishlist: boolean;
   // my_review?: Review[];
   // visibility?: string;

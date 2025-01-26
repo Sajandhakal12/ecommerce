@@ -1,11 +1,9 @@
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { IAttribute, AttributeType } from '../interfaces';
+import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
-export class Attribute implements IAttribute {
-  @PrimaryGeneratedColumn()
-  id: number;
-
+@Entity('attribute')
+export class Attribute extends CoreEntity implements IAttribute {
   @Column()
   name: string;
 
@@ -26,16 +24,4 @@ export class Attribute implements IAttribute {
 
   @Column({ type: 'simple-array' })
   options: string[];
-
-  @CreateDateColumn()
-  createdAt: Date;
-
-  @UpdateDateColumn()
-  updatedAt: Date;
-
-  @DeleteDateColumn()
-  deletedAt: Date;
-
-  @Column({ type: 'boolean', default: false })
-  isDeleted: boolean;
 }

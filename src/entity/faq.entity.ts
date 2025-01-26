@@ -1,8 +1,8 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { Column, Entity } from 'typeorm';
 import { IFaq } from '../interfaces';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('faq')
 export class Faq extends CoreEntity implements IFaq {
   @Column()
   question: string;

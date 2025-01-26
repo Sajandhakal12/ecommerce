@@ -25,6 +25,42 @@ const allRoles = {
     'get:brand',
     'update:brand',
     'delete:brand',
+
+    'getAll:product',
+    'create:product',
+    'get:product',
+    'update:product',
+    'delete:product',
+
+    'getAll:vendor',
+    'create:vendor',
+    'get:vendor',
+    'update:vendor',
+    'delete:vendor',
+
+    'getAll:menu',
+    'create:menu',
+    'get:menu',
+    'update:menu',
+    'delete:menu',
+
+    'getAll:blog',
+    'create:blog',
+    'get:blog',
+    'update:blog',
+    'delete:blog',
+
+    'getAll:testimonial',
+    'create:testimonial',
+    'get:testimonial',
+    'update:testimonial',
+    'delete:testimonial',
+
+    'getAll:question',
+    'create:question',
+    'get:question',
+    'update:question',
+    'delete:question',
   ],
 };
 

@@ -1,4 +1,3 @@
-import { IBrand } from './IBrand';
 import { ICategory } from './ICategory';
 
 export interface IProduct {
@@ -8,11 +7,20 @@ export interface IProduct {
   description: string;
   quantity: number;
   slug: string;
-  brand: IBrand;
+  brand: number;
   category: ICategory[];
-  sold: number;
-  discount: number;
-  images: string[];
-  totalRatings: number;
-  averageRating: number;
+  gallery: string[];
+  image: string;
+}
+
+export interface IProductUpdate {
+  name?: string;
+  price?: number;
+  description?: string;
+  quantity?: number;
+  slug?: string;
+  brand?: number;
+  category?: ICategory[];
+  gallery?: string[];
+  image?: string;
 }

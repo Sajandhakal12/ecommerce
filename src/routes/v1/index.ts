@@ -6,6 +6,12 @@ import categoryRoute from './category.route';
 import faqRoute from './faq.route';
 import attributeRoute from './attribute.route';
 import brandRoute from './brand.route';
+import vendorRoute from './vendor.route';
+import productRoute from './product.route';
+import menuRoute from './menu.route';
+import blogRoute from './blog.route';
+import testimonialRoute from './testimonial.route';
+import questionRoute from './question.route';
 import config from '../../config/config';
 
 const router = express.Router();
@@ -34,6 +40,30 @@ const defaultRoutes = [
   {
     path: '/brand',
     route: brandRoute,
+  },
+  {
+    path: '/vendor',
+    route: vendorRoute,
+  },
+  {
+    path: '/product',
+    route: productRoute,
+  },
+  {
+    path: '/menu',
+    route: menuRoute,
+  },
+  {
+    path: '/blog',
+    route: blogRoute,
+  },
+  {
+    path: '/testimonial',
+    route: testimonialRoute,
+  },
+  {
+    path: '/question',
+    route: questionRoute,
   },
 ];
 

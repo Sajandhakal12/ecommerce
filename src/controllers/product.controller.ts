@@ -1,0 +1,80 @@
+import { Request, Response } from 'express';
+import { status as httpStatus } from 'http-status';
+import pick from '../utils/pick';
+import ApiError from '../utils/ApiError';
+import catchAsync from '../utils/catchAsync';
+import productService from '../services/product.service';
+// import redisClient from '../redis-client';
+// import invalidateCache from '../utils/invalidateCache';
+
+const getProducts = catchAsync(async (req: Request, res: Response) => {
+  const filter = pick(req.query, ['name']);
+  if (filter.name) {
+    filter.name = { $regex: filter.name, $options: '' };
+  }
+  const options = pick(req.query, ['sortBy', 'limit', 'page']);
+  // const cacheKey = "product_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
+  // const cachedResult = await redisClient.get(cacheKey);
+  // if (cachedResult) {
+  //   const result = JSON.parse(cachedResult);
+  //   res.send({ data: result, message: "product lists", cache:true});
+  //   return;
+  // }else{
+  const result = await productService.getProducts(filter, options);
+  // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
+  res.send({ data: result, message: 'product lists' });
+  // }
+});
+
+const createProduct = catchAsync(async (req: Request, res: Response) => {
+  const body = {
+    ...req.body,
+  };
+  if (body.category?.length) {
+    body.category = body.category.map((id: number) => ({ id }));
+  }
+  if (body.relatedProducts?.length) {
+    body.relatedProducts = body.relatedProducts.map((id: number) => ({ id }));
+  }
+  const product = await productService.createProduct({
+    ...body,
+    createdBy: req.user.id,
+  });
+  // invalidate cache
+  // await invalidateCache("product_*");
+
+  res.status(httpStatus.CREATED).send({ data: product, message: 'product created' });
+});
+
+const getProduct = catchAsync(async (req: Request, res: Response) => {
+  const product = await productService.getProductById(parseInt(req.params.id));
+  if (!product) {
+    throw new ApiError(httpStatus.NOT_FOUND, 'product not found!');
+  }
+  res.send({ data: product, message: 'product detail' });
+});
+
+const updateProduct = catchAsync(async (req: Request, res: Response) => {
+  const product = await productService.updateProductById(parseInt(req.params.id), {
+    ...req.body,
+    updatedBy: req.user.id,
+  });
+  // invalidate cache
+  // await invalidateCache("product_*");
+  res.send({ data: product, message: 'product updated' });
+});
+
+const deleteProduct = catchAsync(async (req: Request, res: Response) => {
+  await productService.deleteProductById(parseInt(req.params.id));
+  // invalidate cache
+  // await invalidateCache("product_*");
+  res.status(httpStatus.NO_CONTENT).send();
+});
+
+export default {
+  getProducts,
+  createProduct,
+  getProduct,
+  updateProduct,
+  deleteProduct,
+};

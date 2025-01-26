@@ -1,7 +1,7 @@
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { ICoreEntity } from '../interfaces';
 
-@Entity()
+@Entity('core')
 export class CoreEntity implements ICoreEntity {
   @PrimaryGeneratedColumn()
   id: number;

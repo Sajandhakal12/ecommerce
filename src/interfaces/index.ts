@@ -1,11 +1,16 @@
 import { IUser, IUserUpdate } from './IUser';
 import { IToken } from './IToken';
-import { IProduct } from './IProduct';
+import { IProduct, IProductUpdate } from './IProduct';
 import { ICategory, ICategoryUpdate } from './ICategory';
 import { IFaq, IFaqUpdate } from './IFaq';
 import { IAttribute, IAttributeUpdate, AttributeType } from './IAttribute';
 import { ICoreEntity } from './ICoreEntity';
 import { IBrand, IBrandUpdate } from './IBrand';
+import { IVendor, IVendorUpdate } from './IVendor';
+import { IMenu, IMenuUpdate } from './IMenuItem';
+import { ITestimonial, ITestimonialUpdate } from './ITestimonial';
+import { IBlog, IBlogUpdate } from './IBlog';
+import { IQuestion, IQuestionUpdate } from './IQuestion';
 
 export {
   IUser,
@@ -22,4 +27,15 @@ export {
   ICoreEntity,
   IBrand,
   IBrandUpdate,
+  IVendor,
+  IVendorUpdate,
+  IMenu,
+  IMenuUpdate,
+  ITestimonial,
+  ITestimonialUpdate,
+  IProductUpdate,
+  IBlog,
+  IBlogUpdate,
+  IQuestion,
+  IQuestionUpdate,
 };
