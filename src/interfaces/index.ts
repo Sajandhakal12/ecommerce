@@ -11,6 +11,8 @@ import { IMenu, IMenuUpdate } from './IMenuItem';
 import { ITestimonial, ITestimonialUpdate } from './ITestimonial';
 import { IBlog, IBlogUpdate } from './IBlog';
 import { IQuestion, IQuestionUpdate } from './IQuestion';
+import { ICart, ICartCreate, ICartUpdate } from './ICart';
+import { ICartItem, ICartItemUpdate } from './ICartItem';
 
 export {
   IUser,
@@ -38,4 +40,9 @@ export {
   IBlogUpdate,
   IQuestion,
   IQuestionUpdate,
+  ICart,
+  ICartCreate,
+  ICartUpdate,
+  ICartItem,
+  ICartItemUpdate,
 };

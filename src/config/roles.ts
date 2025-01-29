@@ -61,7 +61,14 @@ const allRoles = {
     'get:question',
     'update:question',
     'delete:question',
+
+    'getAll:cart',
+    'create:cart',
+    'get:cart',
+    'update:cart',
+    'delete:cart',
   ],
+  user: ['getUsers'],
 };
 
 const roles = Object.keys(allRoles);

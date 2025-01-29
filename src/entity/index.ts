@@ -10,6 +10,8 @@ import { Menu } from './menu.entity';
 import { Blog } from './blog.entity';
 import { Testimonial } from './testimonial.entity';
 import { Question } from './question.entity';
+import { Cart } from './cart.entity';
+import { CartItem } from './cartItem.entity';
 
 export default {
   User,
@@ -24,6 +26,8 @@ export default {
   Blog,
   Testimonial,
   Question,
+  Cart,
+  CartItem,
 };
 
-export { User, Token, Category, Faq, Attribute, Brand, Vendor, Product, Menu, Blog, Testimonial, Question };
+export { User, Token, Category, Faq, Attribute, Brand, Vendor, Product, Menu, Blog, Testimonial, Question, Cart, CartItem };
