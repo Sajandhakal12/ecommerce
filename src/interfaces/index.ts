@@ -14,6 +14,7 @@ import { IQuestion, IQuestionUpdate } from './IQuestion';
 import { ICart, ICartCreate, ICartUpdate } from './ICart';
 import { ICartItem, ICartItemUpdate } from './ICartItem';
 import { IWishList, IWishListUpdate } from './IWishList';
+import { ICollection } from './ICollection';
 
 export {
   IUser,
@@ -48,4 +49,5 @@ export {
   ICartItemUpdate,
   IWishList,
   IWishListUpdate,
+  ICollection,
 };

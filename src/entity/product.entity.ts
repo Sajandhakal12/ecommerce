@@ -5,6 +5,7 @@ import { Category } from './category.entity';
 import { Question } from './question.entity';
 import { CoreEntity } from './coreEntity.entity';
 import { Wishlist } from './wishlist.entity';
+import { Collection } from './collection.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
@@ -81,6 +82,9 @@ export class Product extends CoreEntity implements IProduct {
   @OneToMany(() => Wishlist, (wishlist) => wishlist.product)
   wishlists: Wishlist[];
 
+  @ManyToMany(() => Collection, (collection) => collection.products)
+  collections: Collection[];
+
   // type: Type;
   // type_id: number;
   // product_type: ProductType;
@@ -91,13 +95,9 @@ export class Product extends CoreEntity implements IProduct {
   // orders?: Order[];
   // shop: Shop;
   // shop_id: number;
-  // related_products?: Product[];
-  // description: string;
   // in_stock: boolean;
   // is_taxable: boolean;
   // status: ProductStatus;
-  // quantity: number;
-  // in_wishlist: boolean;
   // my_review?: Review[];
   // visibility?: string;
 }

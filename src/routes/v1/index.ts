@@ -14,6 +14,7 @@ import testimonialRoute from './testimonial.route';
 import questionRoute from './question.route';
 import config from '../../config/config';
 import cartRoute from './cart.route';
+import fileUploadRoute from './fileupload.route';
 
 const router = express.Router();
 
@@ -69,6 +70,10 @@ const defaultRoutes = [
   {
     path: '/cart',
     route: cartRoute,
+  },
+  {
+    path: '/file',
+    route: fileUploadRoute,
   },
 ];
 

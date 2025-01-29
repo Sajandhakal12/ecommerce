@@ -13,6 +13,7 @@ import { Question } from './question.entity';
 import { Cart } from './cart.entity';
 import { CartItem } from './cartItem.entity';
 import { Wishlist } from './wishlist.entity';
+import { Collection } from './collection.entity';
 
 export default {
   User,
@@ -30,6 +31,7 @@ export default {
   Cart,
   CartItem,
   Wishlist,
+  Collection,
 };
 
 export {
@@ -48,4 +50,5 @@ export {
   Cart,
   CartItem,
   Wishlist,
+  Collection,
 };
