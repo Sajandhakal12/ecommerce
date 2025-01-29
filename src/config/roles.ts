@@ -73,6 +73,12 @@ const allRoles = {
     'get:wishList',
     'update:wishList',
     'delete:wishList',
+
+    'getAll:collection',
+    'create:collection',
+    'get:collection',
+    'update:collection',
+    'delete:collection',
   ],
   user: ['getUsers'],
 };

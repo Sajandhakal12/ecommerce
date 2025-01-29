@@ -11,6 +11,9 @@ export class Collection extends CoreEntity implements ICollection {
   @Column({ type: 'text', nullable: true })
   description: string;
 
+  @Column({ type: 'integer' })
+  order: number;
+
   @Column({ type: 'text', nullable: true })
   image: string;
 

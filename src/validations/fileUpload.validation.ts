@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 
 import { status as httpStatus } from 'http-status';
-import catchAsync from 'src/utils/catchAsync';
+import catchAsync from '../utils/catchAsync';
 // import { FILEFORMATS } from '../config/enum';
 
 const isFileValid = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
