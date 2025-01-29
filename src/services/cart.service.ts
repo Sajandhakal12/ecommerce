@@ -129,14 +129,14 @@ const updateCartById = async (cartId: number, updateBody: ICartUpdate): Promise<
  * @returns {Promise<ANM>}
  */
 const deleteCartById = async (cartId: number) => {
-  const cartRepository = AppDataSource.getRepository(Cart);
-  const cart = await cartRepository.findOne({
+  const cartItemRepository = AppDataSource.getRepository(CartItem);
+  const cart = await cartItemRepository.findOne({
     where: { id: cartId },
   });
   if (!cart) {
-    throw new ApiError(httpStatus.NOT_FOUND, 'Cart not found');
+    throw new ApiError(httpStatus.NOT_FOUND, 'Cart Item not found');
   }
-  await cartRepository.remove(cart);
+  await cartItemRepository.remove(cart);
   return cart;
 };
 
