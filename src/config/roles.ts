@@ -67,6 +67,12 @@ const allRoles = {
     'get:cart',
     'update:cart',
     'delete:cart',
+
+    'getAll:wishList',
+    'create:wishList',
+    'get:wishList',
+    'update:wishList',
+    'delete:wishList',
   ],
   user: ['getUsers'],
 };

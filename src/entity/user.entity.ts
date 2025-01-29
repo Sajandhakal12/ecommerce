@@ -1,7 +1,8 @@
-import { AfterLoad, BeforeInsert, BeforeUpdate, Column, Entity } from 'typeorm';
+import { AfterLoad, BeforeInsert, BeforeUpdate, Column, Entity, OneToMany } from 'typeorm';
 import { IUser } from '../interfaces';
 import bcrypt from 'bcryptjs';
 import { CoreEntity } from './coreEntity.entity';
+import { Wishlist } from './wishlist.entity';
 
 @Entity('user')
 export class User extends CoreEntity implements IUser {
@@ -19,6 +20,9 @@ export class User extends CoreEntity implements IUser {
 
   @Column({ default: 'user', type: 'varchar', length: 10 })
   role: string;
+
+  @OneToMany(() => Wishlist, (wishlist) => wishlist.user)
+  wishlist: Wishlist[];
 
   @AfterLoad()
   loadTempPassword() {

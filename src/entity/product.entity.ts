@@ -4,6 +4,7 @@ import { Brand } from './brand.entity';
 import { Category } from './category.entity';
 import { Question } from './question.entity';
 import { CoreEntity } from './coreEntity.entity';
+import { Wishlist } from './wishlist.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
@@ -76,6 +77,9 @@ export class Product extends CoreEntity implements IProduct {
 
   @OneToMany(() => Question, (question) => question.product)
   questions: Question[];
+
+  @OneToMany(() => Wishlist, (wishlist) => wishlist.product)
+  wishlists: Wishlist[];
 
   // type: Type;
   // type_id: number;

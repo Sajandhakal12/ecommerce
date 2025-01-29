@@ -13,6 +13,7 @@ import { IBlog, IBlogUpdate } from './IBlog';
 import { IQuestion, IQuestionUpdate } from './IQuestion';
 import { ICart, ICartCreate, ICartUpdate } from './ICart';
 import { ICartItem, ICartItemUpdate } from './ICartItem';
+import { IWishList, IWishListUpdate } from './IWishList';
 
 export {
   IUser,
@@ -45,4 +46,6 @@ export {
   ICartUpdate,
   ICartItem,
   ICartItemUpdate,
+  IWishList,
+  IWishListUpdate,
 };
