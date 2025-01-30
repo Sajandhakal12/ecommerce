@@ -15,6 +15,7 @@ import questionRoute from './question.route';
 import config from '../../config/config';
 import cartRoute from './cart.route';
 import fileUploadRoute from './fileupload.route';
+import privacyPolicyRoute from './privacyPolicy.route';
 
 const router = express.Router();
 
@@ -74,6 +75,10 @@ const defaultRoutes = [
   {
     path: '/file',
     route: fileUploadRoute,
+  },
+  {
+    path: '/privacyPolicy',
+    route: privacyPolicyRoute,
   },
 ];
 
