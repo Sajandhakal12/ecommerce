@@ -7,25 +7,25 @@ export class Vendor extends CoreEntity implements IVendor {
   @Column()
   owner: string;
 
-  @Column()
+  @Column({ nullable: true, default: false })
   is_active: boolean;
 
   @Column()
   name: string;
 
-  @Column()
+  @Column({ nullable: true })
   slug: string;
 
-  @Column()
+  @Column({ nullable: true })
   description: string;
 
-  @Column()
+  @Column({ nullable: true })
   cover_image: string;
 
-  @Column()
+  @Column({ nullable: true })
   logo: string;
 
-  @Column()
+  @Column({ nullable: true })
   address: string;
 }
 
