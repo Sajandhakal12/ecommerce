@@ -32,8 +32,6 @@ async function verifyEsewaPayment(encodedData: string) {
     const secretKey = process.env.ESEWA_SECRET_KEY;
     const hash = crypto.createHmac('sha256', secretKey).update(data).digest('base64');
 
-    console.log(hash);
-    console.log(decodedData.signature);
     let reqOptions = {
       url: `${process.env.ESEWA_GATEWAY_URL}/api/epay/transaction/status/?product_code=${process.env.ESEWA_PRODUCT_CODE}&total_amount=${decodedData.total_amount}&transaction_uuid=${decodedData.transaction_uuid}`,
       method: 'GET',

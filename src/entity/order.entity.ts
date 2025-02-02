@@ -1,5 +1,5 @@
 // import { UserAddress } from 'src/addresses/entities/address.entity';
-// import { CoreEntity } from 'src/common/entities/core.entity';
+// import { CoreEntity } from './core.entity';
 // import { Coupon } from 'src/coupons/entities/coupon.entity';
 // import { PaymentIntent } from 'src/payment-intent/entries/payment-intent.entity';
 // import { File, Product } from 'src/products/entities/product.entity';
