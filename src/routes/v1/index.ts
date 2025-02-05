@@ -16,6 +16,7 @@ import config from '../../config/config';
 import cartRoute from './cart.route';
 import fileUploadRoute from './fileupload.route';
 import privacyPolicyRoute from './privacyPolicy.route';
+import wishListRoute from './wishList.route';
 
 const router = express.Router();
 
@@ -79,6 +80,10 @@ const defaultRoutes = [
   {
     path: '/privacyPolicy',
     route: privacyPolicyRoute,
+  },
+  {
+    path: 'wishlist',
+    route: wishListRoute,
   },
 ];
 
