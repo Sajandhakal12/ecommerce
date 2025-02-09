@@ -1,79 +1,51 @@
-// import { UserAddress } from 'src/addresses/entities/address.entity';
-// import { CoreEntity } from './core.entity';
-// import { Coupon } from 'src/coupons/entities/coupon.entity';
-// import { PaymentIntent } from 'src/payment-intent/entries/payment-intent.entity';
-// import { File, Product } from 'src/products/entities/product.entity';
-// import { Shop } from 'src/shops/entities/shop.entity';
-// import { User } from 'src/users/entities/user.entity';
-// import { OrderStatus } from './order-status.entity';
+import { Column, ManyToOne } from 'typeorm';
+import { CoreEntity } from './coreEntity.entity';
+import { OrderStatusType, PaymentStatusType } from 'src/interfaces';
+import { User } from './user.entity';
 
-// export enum PaymentGatewayType {
-//   STRIPE = 'STRIPE',
-//   CASH_ON_DELIVERY = 'CASH_ON_DELIVERY',
-//   CASH = 'CASH',
-//   FULL_WALLET_PAYMENT = 'FULL_WALLET_PAYMENT',
-//   PAYPAL = 'PAYPAL',
-//   RAZORPAY = 'RAZORPAY',
-// }
+export class Order extends CoreEntity {
+  @Column({ generated: 'uuid' })
+  trackingNumber: string;
 
-// export enum OrderStatusType {
-//   PENDING = 'order-pending',
-//   PROCESSING = 'order-processing',
-//   COMPLETED = 'order-completed',
-//   CANCELLED = 'order-cancelled',
-//   REFUNDED = 'order-refunded',
-//   FAILED = 'order-failed',
-//   AT_LOCAL_FACILITY = 'order-at-local-facility',
-//   OUT_FOR_DELIVERY = 'order-out-for-delivery',
-//   DEFAULT_ORDER_STATUS = 'order-pending',
-// }
+  @ManyToOne(() => User, (user) => user.orders, { onDelete: 'CASCADE' })
+  customer: number;
 
-// export enum PaymentStatusType {
-//   PENDING = 'payment-pending',
-//   PROCESSING = 'payment-processing',
-//   SUCCESS = 'payment-success',
-//   FAILED = 'payment-failed',
-//   REVERSAL = 'payment-reversal',
-//   CASH_ON_DELIVERY = 'payment-cash-on-delivery',
-//   CASH = 'payment-cash',
-//   WALLET = 'payment-wallet',
-//   AWAITING_FOR_APPROVAL = 'payment-awaiting-for-approval',
-//   DEFAULT_PAYMENT_STATUS = 'payment-pending',
-// }
+  @Column()
+  status: string;
 
-// export class Order extends CoreEntity {
-//   tracking_number: string;
-//   customer_id: number;
-//   customer_contact: string;
-//   customer: User;
-//   parent_order?: Order;
-//   children: Order[];
-//   status: OrderStatus;
-//   order_status: OrderStatusType;
-//   payment_status: PaymentStatusType;
-//   amount: number;
-//   sales_tax: number;
-//   total: number;
-//   paid_total: number;
-//   payment_id?: string;
-//   payment_gateway: PaymentGatewayType;
-//   coupon?: Coupon;
-//   shop: Shop;
-//   discount?: number;
-//   delivery_fee: number;
-//   delivery_time: string;
-//   products: Product[];
-//   billing_address: UserAddress;
-//   shipping_address: UserAddress;
-//   payment_intent: PaymentIntent;
-//   altered_payment_gateway?: string;
-// }
+  @Column({ type: 'enum', enum: OrderStatusType, default: OrderStatusType.PENDING })
+  orderStatus: string;
 
-// export class OrderFiles extends CoreEntity {
-//   purchase_key: string;
-//   digital_file_id: number;
-//   order_id?: number;
-//   customer_id: number;
-//   file: File;
-//   fileable: Product;
-// }
+  @Column({ type: 'enum', enum: PaymentStatusType, default: PaymentStatusType.PENDING })
+  paymentStatus: string;
+
+  @Column()
+  amount: number;
+
+  @Column()
+  paidTotal: number;
+
+  @Column({ nullable: true })
+  paymentId?: string;
+
+  @Column()
+  paymentGateway: string;
+
+  @Column({ nullable: true })
+  coupon?: number;
+
+  @Column()
+  shop: number;
+
+  @Column({ nullable: true, default: 0 })
+  discount?: number;
+
+  @Column()
+  deliveryFee: number;
+
+  @Column()
+  products: number[];
+
+  @Column({ nullable: true })
+  billingAddress: number;
+}
