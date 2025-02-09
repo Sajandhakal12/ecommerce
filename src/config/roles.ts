@@ -85,6 +85,12 @@ const allRoles = {
     'get:order',
     'update:order',
     'delete:order',
+
+    'getAll:review',
+    'create:review',
+    'get:review',
+    'update:review',
+    'delete:review',
   ],
   user: ['getUsers'],
 };

@@ -17,6 +17,7 @@ import { Collection } from './collection.entity';
 import { PrivacyPolicy } from './privacyPolicy.entity';
 import { Order } from './order.entity';
 import { OrderStatus } from './orderStatus.entity';
+import { Review } from './review.entity';
 
 export default {
   User,
@@ -38,6 +39,7 @@ export default {
   PrivacyPolicy,
   Order,
   OrderStatus,
+  Review,
 };
 
 export {
@@ -60,4 +62,5 @@ export {
   PrivacyPolicy,
   Order,
   OrderStatus,
+  Review,
 };

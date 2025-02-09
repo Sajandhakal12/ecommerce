@@ -19,6 +19,7 @@ import privacyPolicyRoute from './privacyPolicy.route';
 import wishListRoute from './wishList.route';
 import collectionRoute from './collection.route';
 import orderRoute from './order.route';
+import reviewRoute from './review.route';
 
 const router = express.Router();
 
@@ -94,6 +95,10 @@ const defaultRoutes = [
   {
     path: '/order',
     route: orderRoute,
+  },
+  {
+    path: '/review',
+    route: reviewRoute,
   },
 ];
 

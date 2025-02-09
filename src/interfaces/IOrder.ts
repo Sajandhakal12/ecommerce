@@ -1,3 +1,5 @@
+import { Product, User } from 'src/entity';
+
 export enum PaymentGatewayType {
   ESEWA = 'ESEWA',
   CASH_ON_DELIVERY = 'CASH_ON_DELIVERY',
@@ -23,4 +25,28 @@ export enum PaymentStatusType {
   CASH_ON_DELIVERY = 'payment-cash-on-delivery',
   CASH = 'payment-cash',
   AWAITING_FOR_APPROVAL = 'payment-awaiting-for-approval',
+}
+
+export interface IOrderStatus {
+  id: number;
+  name: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IOrder {
+  id: number;
+  customer: User;
+  products: Product[];
+  orderStatus: IOrderStatus[];
+  paymentStatus: string;
+  paymentGateway: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IOrderUpdate {
+  orderStatus?: IOrderStatus[];
+  paymentStatus?: string;
+  paymentGateway?: string;
 }

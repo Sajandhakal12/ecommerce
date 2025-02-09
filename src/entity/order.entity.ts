@@ -1,12 +1,12 @@
 import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
-import { PaymentGatewayType, PaymentStatusType } from '../interfaces';
+import { IOrder, PaymentGatewayType, PaymentStatusType } from '../interfaces';
 import { User } from './user.entity';
 import { OrderStatus } from './orderStatus.entity';
 import { Product } from './product.entity';
 
 @Entity('order')
-export class Order extends CoreEntity {
+export class Order extends CoreEntity implements IOrder {
   @Column({ generated: 'uuid' })
   trackingNumber: string;
 

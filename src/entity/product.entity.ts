@@ -7,6 +7,7 @@ import { CoreEntity } from './coreEntity.entity';
 import { Wishlist } from './wishlist.entity';
 import { Collection } from './collection.entity';
 import { Order } from './order.entity';
+import { Review } from './review.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
@@ -88,6 +89,9 @@ export class Product extends CoreEntity implements IProduct {
 
   @ManyToMany(() => Order, (order) => order.products)
   orders: Order[];
+
+  @OneToMany(() => Review, (review) => review.product)
+  reviews: Review[];
 
   @Column({ type: 'float', default: 0 })
   deliveryFee: number;

@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import { CoreEntity } from './coreEntity.entity';
 import { Wishlist } from './wishlist.entity';
 import { Order } from './order.entity';
+import { Review } from './review.entity';
 
 @Entity('user')
 export class User extends CoreEntity implements IUser {
@@ -27,6 +28,9 @@ export class User extends CoreEntity implements IUser {
 
   @OneToMany(() => Order, (order) => order.customer)
   orders: Order[];
+
+  @OneToMany(() => Review, (review) => review.user)
+  reviews: Review[];
 
   @AfterLoad()
   loadTempPassword() {

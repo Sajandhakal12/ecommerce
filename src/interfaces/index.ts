@@ -16,7 +16,8 @@ import { ICartItem, ICartItemUpdate } from './ICartItem';
 import { IWishList, IWishListUpdate } from './IWishList';
 import { ICollection, ICollectionUpdate } from './ICollection';
 import { IPrivacyPolicy, IPrivacyPolicyUpdate } from './IPrivacyPolicy';
-import { PaymentGatewayType, OrderStatusType, PaymentStatusType } from './IOrder';
+import { PaymentGatewayType, OrderStatusType, PaymentStatusType, IOrder, IOrderUpdate } from './IOrder';
+import { IReview, IReviewUpdate } from './IReview';
 
 export {
   IUser,
@@ -58,4 +59,8 @@ export {
   PaymentGatewayType,
   OrderStatusType,
   PaymentStatusType,
+  IOrder,
+  IOrderUpdate,
+  IReview,
+  IReviewUpdate,
 };
