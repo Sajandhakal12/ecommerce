@@ -13,9 +13,6 @@ export class Order extends CoreEntity {
   @ManyToOne(() => User, (user) => user.orders, { onDelete: 'CASCADE' })
   customer: User;
 
-  @Column()
-  status: string;
-
   @OneToMany(() => OrderStatus, (orderStatus) => orderStatus.name, { onDelete: 'CASCADE' })
   orderStatus: OrderStatus[];
 
@@ -51,5 +48,5 @@ export class Order extends CoreEntity {
   products: Product[];
 
   @Column({ nullable: true })
-  billingAddress: number;
+  billingAddress: String;
 }
