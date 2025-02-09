@@ -6,6 +6,7 @@ import { Question } from './question.entity';
 import { CoreEntity } from './coreEntity.entity';
 import { Wishlist } from './wishlist.entity';
 import { Collection } from './collection.entity';
+import { Order } from './order.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
@@ -84,6 +85,12 @@ export class Product extends CoreEntity implements IProduct {
 
   @ManyToMany(() => Collection, (collection) => collection.products)
   collections: Collection[];
+
+  @ManyToMany(() => Order, (order) => order.products)
+  orders: Order[];
+
+  @Column({ type: 'float', default: 0 })
+  deliveryFee: number;
 
   // type: Type;
   // type_id: number;

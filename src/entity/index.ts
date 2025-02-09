@@ -15,6 +15,8 @@ import { CartItem } from './cartItem.entity';
 import { Wishlist } from './wishlist.entity';
 import { Collection } from './collection.entity';
 import { PrivacyPolicy } from './privacyPolicy.entity';
+import { Order } from './order.entity';
+import { OrderStatus } from './orderStatus.entity';
 
 export default {
   User,
@@ -34,6 +36,8 @@ export default {
   Wishlist,
   Collection,
   PrivacyPolicy,
+  Order,
+  OrderStatus,
 };
 
 export {
@@ -54,4 +58,6 @@ export {
   Wishlist,
   Collection,
   PrivacyPolicy,
+  Order,
+  OrderStatus,
 };

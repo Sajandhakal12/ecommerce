@@ -1,20 +1,23 @@
-import { Column, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
-import { OrderStatusType, PaymentStatusType } from 'src/interfaces';
+import { PaymentGatewayType, PaymentStatusType } from '../interfaces';
 import { User } from './user.entity';
+import { OrderStatus } from './orderStatus.entity';
+import { Product } from './product.entity';
 
+@Entity('order')
 export class Order extends CoreEntity {
   @Column({ generated: 'uuid' })
   trackingNumber: string;
 
   @ManyToOne(() => User, (user) => user.orders, { onDelete: 'CASCADE' })
-  customer: number;
+  customer: User;
 
   @Column()
   status: string;
 
-  @Column({ type: 'enum', enum: OrderStatusType, default: OrderStatusType.PENDING })
-  orderStatus: string;
+  @OneToMany(() => OrderStatus, (orderStatus) => orderStatus.name, { onDelete: 'CASCADE' })
+  orderStatus: OrderStatus[];
 
   @Column({ type: 'enum', enum: PaymentStatusType, default: PaymentStatusType.PENDING })
   paymentStatus: string;
@@ -28,7 +31,7 @@ export class Order extends CoreEntity {
   @Column({ nullable: true })
   paymentId?: string;
 
-  @Column()
+  @Column({ type: 'enum', enum: PaymentGatewayType, default: PaymentGatewayType.CASH_ON_DELIVERY })
   paymentGateway: string;
 
   @Column({ nullable: true })
@@ -41,10 +44,11 @@ export class Order extends CoreEntity {
   discount?: number;
 
   @Column()
-  deliveryFee: number;
+  deliveryFee?: number;
 
-  @Column()
-  products: number[];
+  @ManyToMany(() => Product, (product) => product.orders, { cascade: true })
+  @JoinTable()
+  products: Product[];
 
   @Column({ nullable: true })
   billingAddress: number;
