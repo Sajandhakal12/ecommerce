@@ -54,7 +54,7 @@ export class Product extends CoreEntity implements IProduct {
   @Column({ type: 'boolean', default: false })
   isEMIAvailable: boolean;
 
-  @Column({ type: 'simple-array', nullable: true })
+  @Column({ type: 'text', nullable: true, array: true, default: [] })
   gallery: string[];
 
   @Column({ nullable: true })
