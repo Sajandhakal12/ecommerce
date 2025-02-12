@@ -4,6 +4,7 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import menuService from '../services/menu.service';
+import { IsNull, Not } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
@@ -11,6 +12,9 @@ const getMenus = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name']);
   if (filter.name) {
     filter.name = { $regex: filter.name, $options: '' };
+  }
+  if (filter.parent) {
+    filter.parent = IsNull();
   }
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "menu_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
