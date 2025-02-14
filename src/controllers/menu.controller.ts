@@ -4,7 +4,7 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import menuService from '../services/menu.service';
-import { IsNull, Not } from 'typeorm';
+import { IsNull } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 

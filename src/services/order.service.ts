@@ -30,6 +30,7 @@ const getOrders = async (
     order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
+    relations: ['customer', 'products'],
   });
   return {
     results: orders,
