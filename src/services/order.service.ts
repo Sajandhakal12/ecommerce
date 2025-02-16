@@ -63,6 +63,7 @@ const getOrderById = async (id: number): Promise<Order> => {
   const orderRepository = AppDataSource.getRepository(Order);
   const order = await orderRepository.findOne({
     where: { id },
+    relations: ['customer', 'products'],
   });
   return order;
 };
