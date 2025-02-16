@@ -1,7 +1,7 @@
 import { status as httpStatus } from 'http-status';
-import { Order } from '../entity';
+import { Order, OrderStatus } from '../entity';
 import ApiError from '../utils/ApiError';
-import { IOrder, IOrderUpdate } from '../interfaces';
+import { IOrder, IOrderUpdate, OrderStatusType } from '../interfaces';
 import { AppDataSource } from '../db';
 import { ObjectLiteral } from 'typeorm';
 
@@ -30,7 +30,7 @@ const getOrders = async (
     order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
-    relations: ['customer', 'products'],
+    relations: ['customer', 'products', 'orderStatus'],
   });
   return {
     results: orders,
@@ -46,11 +46,24 @@ const getOrders = async (
  * @param {Object} orderBody
  * @returns {Promise<Order>}
  */
-const createOrder = async (orderBody: IOrder): Promise<IOrder> => {
+const createOrder = async (orderBody: any): Promise<IOrder> => {
   const userRepository = AppDataSource.getRepository(Order);
+  const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
   const order = new Order();
+  if (orderBody.orderStatus) {
+    const orderStatus = new OrderStatus();
+    orderStatus.name = orderBody.orderStatus;
+    orderStatus.order = order.id;
+    await orderStatusRepository.save(orderStatus);
+    order.orderStatus = [orderStatus];
+    delete orderBody.orderStatus;
+  } else {
+    delete orderBody.orderStatus;
+  }
+
   Object.assign(order, orderBody);
   await userRepository.save(order);
+
   return order;
 };
 
@@ -63,7 +76,7 @@ const getOrderById = async (id: number): Promise<Order> => {
   const orderRepository = AppDataSource.getRepository(Order);
   const order = await orderRepository.findOne({
     where: { id },
-    relations: ['customer', 'products'],
+    relations: ['customer', 'products', 'orderStatus'],
   });
   return order;
 };
@@ -74,13 +87,25 @@ const getOrderById = async (id: number): Promise<Order> => {
  * @param {Object} updateBody
  * @returns {Promise<Order>}
  */
-const updateOrderById = async (orderId: number, updateBody: IOrderUpdate): Promise<IOrder> => {
+const updateOrderById = async (orderId: number, updateBody: any): Promise<IOrder> => {
   const orderRepository = AppDataSource.getRepository(Order);
+  const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
   const order = await orderRepository.findOne({
     where: { id: orderId },
   });
   if (!order) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Order not found!');
+  }
+  if (updateBody.orderStatus) {
+    const orderStatus = new OrderStatus();
+    orderStatus.name = updateBody.orderStatus;
+    orderStatus.order = order.id;
+    await orderStatusRepository.save(orderStatus);
+    if (!order.orderStatus) order.orderStatus = [];
+    order.orderStatus.push(orderStatus);
+    delete updateBody.orderStatus;
+  } else {
+    delete updateBody.orderStatus;
   }
   Object.assign(order, updateBody);
   const savedorder = await orderRepository.save(order);

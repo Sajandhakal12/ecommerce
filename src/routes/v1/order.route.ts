@@ -51,6 +51,8 @@ export default router;
  *                  type: number
  *               deliveryFee:
  *                  type: number
+ *               orderStatus:
+ *                  type:string
  *               products:
  *                  type: array
  *                  items:

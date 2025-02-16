@@ -33,7 +33,6 @@ const createOrder = catchAsync(async (req: Request, res: Response) => {
   if (body.products?.length) {
     body.products = body.products.map((id: number) => ({ id }));
   }
-
   const order = await orderService.createOrder({
     ...body,
     createdBy: req.user.id,

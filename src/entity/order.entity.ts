@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
+import { Column, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 import { IOrder, PaymentGatewayType, PaymentStatusType } from '../interfaces';
 import { User } from './user.entity';
@@ -13,7 +13,7 @@ export class Order extends CoreEntity implements IOrder {
   @ManyToOne(() => User, (user) => user.orders, { onDelete: 'CASCADE' })
   customer: User;
 
-  @OneToMany(() => OrderStatus, (orderStatus) => orderStatus.name, { onDelete: 'CASCADE' })
+  @OneToMany(() => OrderStatus, (orderStatus) => orderStatus.order, { onDelete: 'CASCADE' })
   orderStatus: OrderStatus[];
 
   @Column({ type: 'enum', enum: PaymentStatusType, default: PaymentStatusType.PENDING })
@@ -34,16 +34,16 @@ export class Order extends CoreEntity implements IOrder {
   @Column({ nullable: true })
   coupon?: number;
 
-  @Column()
+  @Column({ nullable: true })
   shop: number;
 
   @Column({ nullable: true, default: 0 })
   discount?: number;
 
-  @Column()
+  @Column({ nullable: true })
   deliveryFee?: number;
 
-  @ManyToMany(() => Product, (product) => product.orders, { cascade: true })
+  @ManyToMany(() => Product, (product) => product.orders, { onDelete: 'CASCADE' })
   @JoinTable()
   products: Product[];
 
