@@ -75,6 +75,19 @@ const getCollectionById = async (id: number): Promise<Collection> => {
   const collectionRepository = AppDataSource.getRepository(Collection);
   const collection = await collectionRepository.findOne({
     where: { id },
+    relations: ['products'],
+    select: {
+      products: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        image: true,
+        category: true,
+        brand: true,
+        salePrice: true,
+      },
+    },
   });
   return collection;
 };
