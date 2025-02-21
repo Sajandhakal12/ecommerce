@@ -53,8 +53,15 @@ const getCollection = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateCollection = catchAsync(async (req: Request, res: Response) => {
-  const collection = await collectionService.updateCollectionById(parseInt(req.params.id), {
+  const body = {
     ...req.body,
+  };
+
+  if (body.products?.length) {
+    body.products = body.products.map((id: number) => ({ id }));
+  }
+  const collection = await collectionService.updateCollectionById(parseInt(req.params.id), {
+    ...body,
     updatedBy: req.user.id,
   });
   // invalidate cache

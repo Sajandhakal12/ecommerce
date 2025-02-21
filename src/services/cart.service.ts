@@ -114,6 +114,7 @@ const updateCartById = async (cartId: number, updateBody: ICartUpdate): Promise<
   const cartRepository = AppDataSource.getRepository(Cart);
   const cart = await cartRepository.findOne({
     where: { id: cartId },
+    relations: ['items'],
   });
   if (!cart) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Cart not found!');

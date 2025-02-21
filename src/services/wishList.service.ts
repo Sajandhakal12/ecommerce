@@ -63,6 +63,7 @@ const getWishListById = async (id: number): Promise<Wishlist> => {
   const wishListRepository = AppDataSource.getRepository(Wishlist);
   const wishList = await wishListRepository.findOne({
     where: { id },
+    relations: ['user', 'product'],
   });
   return wishList;
 };

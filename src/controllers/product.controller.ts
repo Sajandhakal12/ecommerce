@@ -55,8 +55,17 @@ const getProduct = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateProduct = catchAsync(async (req: Request, res: Response) => {
-  const product = await productService.updateProductById(parseInt(req.params.id), {
+  const body = {
     ...req.body,
+  };
+  if (body.category?.length) {
+    body.category = body.category.map((id: number) => ({ id }));
+  }
+  if (body.relatedProducts?.length) {
+    body.relatedProducts = body.relatedProducts.map((id: number) => ({ id }));
+  }
+  const product = await productService.updateProductById(parseInt(req.params.id), {
+    ...body,
     updatedBy: req.user.id,
   });
   // invalidate cache
