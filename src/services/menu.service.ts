@@ -30,6 +30,7 @@ const getMenus = async (
     order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
+    relations: ['children', 'children.children', 'parent'],
   });
   return {
     results: menus,
@@ -62,6 +63,7 @@ const getMenuById = async (id: number): Promise<Menu> => {
   const menuRepository = AppDataSource.getRepository(Menu);
   const menu = await menuRepository.findOne({
     where: { id },
+    relations: ['parent'],
   });
   return menu;
 };

@@ -61,7 +61,38 @@ const allRoles = {
     'get:question',
     'update:question',
     'delete:question',
+
+    'getAll:cart',
+    'create:cart',
+    'get:cart',
+    'update:cart',
+    'delete:cart',
+
+    'getAll:wishList',
+    'create:wishList',
+    'get:wishList',
+    'update:wishList',
+    'delete:wishList',
+
+    'getAll:collection',
+    'create:collection',
+    'get:collection',
+    'update:collection',
+    'delete:collection',
+
+    'getAll:order',
+    'create:order',
+    'get:order',
+    'update:order',
+    'delete:order',
+
+    'getAll:review',
+    'create:review',
+    'get:review',
+    'update:review',
+    'delete:review',
   ],
+  user: ['getUsers'],
 };
 
 const roles = Object.keys(allRoles);

@@ -14,6 +14,6 @@ export class Question extends CoreEntity {
   @ManyToOne(() => Product, (product) => product.questions, { onDelete: 'CASCADE' })
   product: number;
 
-  @Column()
+  @Column({ nullable: true })
   answer: string;
 }

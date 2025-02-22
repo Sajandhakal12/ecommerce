@@ -10,6 +10,14 @@ import { Menu } from './menu.entity';
 import { Blog } from './blog.entity';
 import { Testimonial } from './testimonial.entity';
 import { Question } from './question.entity';
+import { Cart } from './cart.entity';
+import { CartItem } from './cartItem.entity';
+import { Wishlist } from './wishlist.entity';
+import { Collection } from './collection.entity';
+import { PrivacyPolicy } from './privacyPolicy.entity';
+import { Order } from './order.entity';
+import { OrderStatus } from './orderStatus.entity';
+import { Review } from './review.entity';
 
 export default {
   User,
@@ -24,6 +32,35 @@ export default {
   Blog,
   Testimonial,
   Question,
+  Cart,
+  CartItem,
+  Wishlist,
+  Collection,
+  PrivacyPolicy,
+  Order,
+  OrderStatus,
+  Review,
 };
 
-export { User, Token, Category, Faq, Attribute, Brand, Vendor, Product, Menu, Blog, Testimonial, Question };
+export {
+  User,
+  Token,
+  Category,
+  Faq,
+  Attribute,
+  Brand,
+  Vendor,
+  Product,
+  Menu,
+  Blog,
+  Testimonial,
+  Question,
+  Cart,
+  CartItem,
+  Wishlist,
+  Collection,
+  PrivacyPolicy,
+  Order,
+  OrderStatus,
+  Review,
+};

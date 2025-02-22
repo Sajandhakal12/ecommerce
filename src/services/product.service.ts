@@ -100,6 +100,7 @@ const deleteProductById = async (productId: number) => {
   const productRepository = AppDataSource.getRepository(Product);
   const product = await productRepository.findOne({
     where: { id: productId },
+    relations: ['brand', 'category', 'relatedProducts'],
   });
   if (!product) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Product not found');

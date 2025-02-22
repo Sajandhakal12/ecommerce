@@ -13,6 +13,13 @@ import blogRoute from './blog.route';
 import testimonialRoute from './testimonial.route';
 import questionRoute from './question.route';
 import config from '../../config/config';
+import cartRoute from './cart.route';
+import fileUploadRoute from './fileupload.route';
+import privacyPolicyRoute from './privacyPolicy.route';
+import wishListRoute from './wishList.route';
+import collectionRoute from './collection.route';
+import orderRoute from './order.route';
+import reviewRoute from './review.route';
 
 const router = express.Router();
 
@@ -64,6 +71,34 @@ const defaultRoutes = [
   {
     path: '/question',
     route: questionRoute,
+  },
+  {
+    path: '/cart',
+    route: cartRoute,
+  },
+  {
+    path: '/file',
+    route: fileUploadRoute,
+  },
+  {
+    path: '/privacyPolicy',
+    route: privacyPolicyRoute,
+  },
+  {
+    path: '/wishlist',
+    route: wishListRoute,
+  },
+  {
+    path: '/collection',
+    route: collectionRoute,
+  },
+  {
+    path: '/order',
+    route: orderRoute,
+  },
+  {
+    path: '/review',
+    route: reviewRoute,
   },
 ];
 

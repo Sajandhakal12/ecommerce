@@ -11,6 +11,13 @@ import { IMenu, IMenuUpdate } from './IMenuItem';
 import { ITestimonial, ITestimonialUpdate } from './ITestimonial';
 import { IBlog, IBlogUpdate } from './IBlog';
 import { IQuestion, IQuestionUpdate } from './IQuestion';
+import { ICart, ICartCreate, ICartUpdate } from './ICart';
+import { ICartItem, ICartItemUpdate } from './ICartItem';
+import { IWishList, IWishListUpdate } from './IWishList';
+import { ICollection, ICollectionUpdate } from './ICollection';
+import { IPrivacyPolicy, IPrivacyPolicyUpdate } from './IPrivacyPolicy';
+import { PaymentGatewayType, OrderStatusType, PaymentStatusType, IOrder, IOrderUpdate } from './IOrder';
+import { IReview, IReviewUpdate } from './IReview';
 
 export {
   IUser,
@@ -38,4 +45,22 @@ export {
   IBlogUpdate,
   IQuestion,
   IQuestionUpdate,
+  ICart,
+  ICartCreate,
+  ICartUpdate,
+  ICartItem,
+  ICartItemUpdate,
+  IWishList,
+  IWishListUpdate,
+  ICollection,
+  ICollectionUpdate,
+  IPrivacyPolicy,
+  IPrivacyPolicyUpdate,
+  PaymentGatewayType,
+  OrderStatusType,
+  PaymentStatusType,
+  IOrder,
+  IOrderUpdate,
+  IReview,
+  IReviewUpdate,
 };
