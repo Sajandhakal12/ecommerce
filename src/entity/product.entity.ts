@@ -73,6 +73,9 @@ export class Product extends CoreEntity implements IProduct {
   weight?: string;
 
   @Column({ nullable: true })
+  weight_unit?: string;
+
+  @Column({ nullable: true })
   unit?: string;
 
   @Column({ type: 'boolean', default: false })
