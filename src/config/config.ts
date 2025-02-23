@@ -9,7 +9,7 @@ const envVarsSchema = Joi.object()
     NODE_ENV: Joi.string().valid('production', 'development', 'test').required(),
     PORT: Joi.number().default(3000),
     DB_USERNAME: Joi.string().required().description('DB username'),
-    DB_PASSWORD: Joi.string().required().description('DB password'),
+    DB_PASSWORD: Joi.string().allow('').allow(null).description('DB password'),
     DB_HOST: Joi.string().required().description('DB host'),
     DB_PORT: Joi.string().required().description('DB port'),
     DB_NAME: Joi.string().required().description('DB name'),
