@@ -91,6 +91,12 @@ const allRoles = {
     'get:review',
     'update:review',
     'delete:review',
+
+    'getAll:privacyPolicy',
+    'create:privacyPolicy',
+    'get:privacyPolicy',
+    'update:privacyPolicy',
+    'delete:privacyPolicy',
   ],
   user: ['getUsers'],
 };
