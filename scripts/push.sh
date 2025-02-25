@@ -17,7 +17,8 @@ git_push() {
     ssh root@157.180.36.77 <<EOF
         cd /home/avatartech-backend/
         git pull origin master
-        npx pm2 restart all
+        source ~/.nvm/nvm.sh
+        pm2 restart all
 EOF
 
     echo "✅ Changes pushed successfully!"
