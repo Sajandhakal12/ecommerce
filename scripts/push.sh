@@ -14,7 +14,7 @@ git_push() {
     git add .
     git commit -m "$1"
     git push origin $(git branch --show-current)
-    ssh root@157.180.36.77 <<EOF
+    ssh ecom <<EOF
         cd /home/avatartech-backend/
         git pull origin master
         source ~/.nvm/nvm.sh
