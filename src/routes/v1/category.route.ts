@@ -9,12 +9,12 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:category'), validate(categoryValidation.getCategorys), categoryController.getCategorys)
+  .get(validate(categoryValidation.getCategorys), categoryController.getCategorys)
   .post(auth('create:category'), validate(categoryValidation.createCategory), categoryController.createCategory);
 
 router
   .route('/:id')
-  .get(auth('get:category'), validate(categoryValidation.getCategory), categoryController.getCategory)
+  .get(validate(categoryValidation.getCategory), categoryController.getCategory)
   .patch(auth('update:category'), validate(categoryValidation.updateCategory), categoryController.updateCategory)
   .delete(auth('delete:category'), validate(categoryValidation.deleteCategory), categoryController.deleteCategory);
 

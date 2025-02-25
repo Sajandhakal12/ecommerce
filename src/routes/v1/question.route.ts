@@ -9,12 +9,12 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:question'), validate(questionValidation.getQuestions), questionController.getQuestions)
+  .get(validate(questionValidation.getQuestions), questionController.getQuestions)
   .post(auth('create:question'), validate(questionValidation.createQuestion), questionController.createQuestion);
 
 router
   .route('/:id')
-  .get(auth('get:question'), validate(questionValidation.getQuestion), questionController.getQuestion)
+  .get(validate(questionValidation.getQuestion), questionController.getQuestion)
   .patch(auth('update:question'), validate(questionValidation.updateQuestion), questionController.updateQuestion)
   .delete(auth('delete:question'), validate(questionValidation.deleteQuestion), questionController.deleteQuestion);
 

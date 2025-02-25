@@ -9,12 +9,12 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:menu'), validate(menuValidation.getMenus), menuController.getMenus)
+  .get(validate(menuValidation.getMenus), menuController.getMenus)
   .post(auth('create:menu'), validate(menuValidation.createMenu), menuController.createMenu);
 
 router
   .route('/:id')
-  .get(auth('get:menu'), validate(menuValidation.getMenu), menuController.getMenu)
+  .get(validate(menuValidation.getMenu), menuController.getMenu)
   .patch(auth('update:menu'), validate(menuValidation.updateMenu), menuController.updateMenu)
   .delete(auth('delete:menu'), validate(menuValidation.deleteMenu), menuController.deleteMenu);
 

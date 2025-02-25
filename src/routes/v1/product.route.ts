@@ -9,12 +9,12 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:product'), validate(productValidation.getProducts), productController.getProducts)
+  .get(validate(productValidation.getProducts), productController.getProducts)
   .post(auth('create:product'), validate(productValidation.createProduct), productController.createProduct);
 
 router
   .route('/:id')
-  .get(auth('get:product'), validate(productValidation.getProduct), productController.getProduct)
+  .get(validate(productValidation.getProduct), productController.getProduct)
   .patch(auth('update:product'), validate(productValidation.updateProduct), productController.updateProduct)
   .delete(auth('delete:product'), validate(productValidation.deleteProduct), productController.deleteProduct);
 

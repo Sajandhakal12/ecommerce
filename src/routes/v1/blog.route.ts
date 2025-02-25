@@ -9,12 +9,12 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:blog'), validate(blogValidation.getBlogs), blogController.getBlogs)
+  .get(validate(blogValidation.getBlogs), blogController.getBlogs)
   .post(auth('create:blog'), validate(blogValidation.createBlog), blogController.createBlog);
 
 router
   .route('/:id')
-  .get(auth('get:blog'), validate(blogValidation.getBlog), blogController.getBlog)
+  .get(validate(blogValidation.getBlog), blogController.getBlog)
   .patch(auth('update:blog'), validate(blogValidation.updateBlog), blogController.updateBlog)
   .delete(auth('delete:blog'), validate(blogValidation.deleteBlog), blogController.deleteBlog);
 

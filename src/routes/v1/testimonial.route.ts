@@ -9,7 +9,7 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:testimonial'), validate(testimonialValidation.getTestimonials), testimonialController.getTestimonials)
+  .get(validate(testimonialValidation.getTestimonials), testimonialController.getTestimonials)
   .post(
     auth('create:testimonial'),
     validate(testimonialValidation.createTestimonial),
@@ -18,7 +18,7 @@ router
 
 router
   .route('/:id')
-  .get(auth('get:testimonial'), validate(testimonialValidation.getTestimonial), testimonialController.getTestimonial)
+  .get(validate(testimonialValidation.getTestimonial), testimonialController.getTestimonial)
   .patch(
     auth('update:testimonial'),
     validate(testimonialValidation.updateTestimonial),

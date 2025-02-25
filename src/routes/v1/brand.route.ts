@@ -9,12 +9,12 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:brand'), validate(brandValidation.getBrands), brandController.getBrands)
+  .get(validate(brandValidation.getBrands), brandController.getBrands)
   .post(auth('create:brand'), validate(brandValidation.createBrand), brandController.createBrand);
 
 router
   .route('/:id')
-  .get(auth('get:brand'), validate(brandValidation.getBrand), brandController.getBrand)
+  .get(validate(brandValidation.getBrand), brandController.getBrand)
   .patch(auth('update:brand'), validate(brandValidation.updateBrand), brandController.updateBrand)
   .delete(auth('delete:brand'), validate(brandValidation.deleteBrand), brandController.deleteBrand);
 

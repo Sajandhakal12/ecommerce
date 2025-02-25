@@ -9,12 +9,12 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:collection'), validate(collectionValidation.getCollections), collectionController.getCollections)
+  .get(validate(collectionValidation.getCollections), collectionController.getCollections)
   .post(auth('create:collection'), validate(collectionValidation.createCollection), collectionController.createCollection);
 
 router
   .route('/:id')
-  .get(auth('get:collection'), validate(collectionValidation.getCollection), collectionController.getCollection)
+  .get(validate(collectionValidation.getCollection), collectionController.getCollection)
   .patch(auth('update:collection'), validate(collectionValidation.updateCollection), collectionController.updateCollection)
   .delete(auth('delete:collection'), validate(collectionValidation.deleteCollection), collectionController.deleteCollection);
 

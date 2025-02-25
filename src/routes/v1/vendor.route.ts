@@ -9,12 +9,12 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:vendor'), validate(vendorValidation.getVendors), vendorController.getVendors)
+  .get(validate(vendorValidation.getVendors), vendorController.getVendors)
   .post(auth('create:vendor'), validate(vendorValidation.createVendor), vendorController.createVendor);
 
 router
   .route('/:id')
-  .get(auth('get:vendor'), validate(vendorValidation.getVendor), vendorController.getVendor)
+  .get(validate(vendorValidation.getVendor), vendorController.getVendor)
   .patch(auth('update:vendor'), validate(vendorValidation.updateVendor), vendorController.updateVendor)
   .delete(auth('delete:vendor'), validate(vendorValidation.deleteVendor), vendorController.deleteVendor);
 

@@ -9,11 +9,7 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(
-    auth('getAll:privacyPolicy'),
-    validate(privacyPolicyValidation.getPrivacyPolicys),
-    privacyPolicyController.getPrivacyPolicys,
-  )
+  .get(validate(privacyPolicyValidation.getPrivacyPolicys), privacyPolicyController.getPrivacyPolicys)
   .post(
     auth('create:privacyPolicy'),
     validate(privacyPolicyValidation.createPrivacyPolicy),
@@ -22,11 +18,7 @@ router
 
 router
   .route('/:id')
-  .get(
-    auth('get:privacyPolicy'),
-    validate(privacyPolicyValidation.getPrivacyPolicy),
-    privacyPolicyController.getPrivacyPolicy,
-  )
+  .get(validate(privacyPolicyValidation.getPrivacyPolicy), privacyPolicyController.getPrivacyPolicy)
   .patch(
     auth('update:privacyPolicy'),
     validate(privacyPolicyValidation.updatePrivacyPolicy),
