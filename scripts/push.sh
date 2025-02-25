@@ -18,7 +18,7 @@ git_push() {
         cd /home/avatartech-backend/
         git pull origin master
         source ~/.nvm/nvm.sh
-        pm2 restart all
+        npx pm2 restart all
 EOF
 
     echo "✅ Changes pushed successfully!"
