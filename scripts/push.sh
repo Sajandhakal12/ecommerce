@@ -14,7 +14,11 @@ git_push() {
     git add .
     git commit -m "$1"
     git push origin $(git branch --show-current)
-    ssh root@157.180.36.77 "cd /home/avatartech-backend/ && git pull origin master && npx pm2 restart all"
+    ssh root@157.180.36.77 <<EOF
+        cd /home/avatartech-backend/
+        git pull origin master
+        npx pm2 restart all
+EOF
 
     echo "✅ Changes pushed successfully!"
 }
