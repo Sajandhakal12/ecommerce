@@ -54,8 +54,12 @@ const getMenu = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateMenu = catchAsync(async (req: Request, res: Response) => {
+  const body = req.body;
+  if (body.products && body.products.length) {
+    body.products = body.products.map((id: number) => ({ id }));
+  }
   const menu = await menuService.updateMenuById(parseInt(req.params.id), {
-    ...req.body,
+    ...body,
     updatedBy: req.user.id,
   });
   // invalidate cache
