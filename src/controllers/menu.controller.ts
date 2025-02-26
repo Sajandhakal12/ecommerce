@@ -31,6 +31,10 @@ const getMenus = catchAsync(async (req: Request, res: Response) => {
 });
 
 const createMenu = catchAsync(async (req: Request, res: Response) => {
+  const body = req.body;
+  if (body.products && body.products.length) {
+    body.products = body.products.map((id: number) => ({ id }));
+  }
   const menu = await menuService.createMenu({
     ...req.body,
     createdBy: req.user.id,

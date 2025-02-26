@@ -2,7 +2,7 @@ const Joi = require('joi');
 
 const getMenus = {
   query: Joi.object().keys({
-    sortBy: Joi.string(),
+    sortBy: Joi.string().default('order:ASC'),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
     parent: Joi.boolean().default(false),
@@ -16,6 +16,7 @@ const createMenu = {
     parent: Joi.number(),
     children: Joi.array(),
     order: Joi.number(),
+    products: Joi.array().items(Joi.number()),
   }),
 };
 
@@ -30,7 +31,14 @@ const updateMenu = {
     id: Joi.number().required(),
   }),
   body: Joi.object()
-    .keys({ title: Joi.string(), link: Joi.string(), parent: Joi.number(), children: Joi.array(), order: Joi.number() })
+    .keys({
+      title: Joi.string(),
+      link: Joi.string(),
+      parent: Joi.number(),
+      children: Joi.array(),
+      order: Joi.number(),
+      products: Joi.array().items(Joi.number()),
+    })
     .min(1),
 };
 

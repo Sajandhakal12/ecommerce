@@ -1,6 +1,7 @@
 import { Entity, Column, ManyToOne, OneToMany } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 import { IMenu } from '../interfaces';
+import { Product } from './product.entity';
 
 @Entity('menu')
 export class Menu extends CoreEntity implements IMenu {
@@ -15,6 +16,9 @@ export class Menu extends CoreEntity implements IMenu {
 
   @OneToMany(() => Menu, (menu) => menu.parent)
   children: Menu[];
+
+  @OneToMany(() => Product, (product) => product)
+  products: Product[];
 
   @Column({ default: 0 })
   order: number;

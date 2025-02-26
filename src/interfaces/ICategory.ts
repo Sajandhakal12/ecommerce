@@ -1,3 +1,5 @@
+import { IBrand } from './IBrand';
+
 export interface ICategory {
   id: number;
   image: string;
