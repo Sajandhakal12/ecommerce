@@ -1,4 +1,4 @@
-import { Entity, Column, ManyToOne, OneToMany } from 'typeorm';
+import { Entity, Column, ManyToOne, OneToMany, ManyToMany, JoinTable } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 import { IMenu } from '../interfaces';
 import { Product } from './product.entity';
@@ -17,7 +17,8 @@ export class Menu extends CoreEntity implements IMenu {
   @OneToMany(() => Menu, (menu) => menu.parent)
   children: Menu[];
 
-  @OneToMany(() => Product, (product) => product)
+  @ManyToMany(() => Product, (product) => product.menus)
+  @JoinTable()
   products: Product[];
 
   @Column({ default: 0 })

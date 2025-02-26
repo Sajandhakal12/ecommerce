@@ -1,4 +1,5 @@
 import { ICategory } from './ICategory';
+import { IMenu } from './IMenuItem';
 
 export interface IProduct {
   id: number;
@@ -10,6 +11,7 @@ export interface IProduct {
   brand: number;
   category: ICategory[];
   gallery: string[];
+  menus: IMenu[];
   image: string;
 }
 
@@ -22,5 +24,6 @@ export interface IProductUpdate {
   brand?: number;
   category?: ICategory[];
   gallery?: string[];
+  menus?: IMenu[];
   image?: string;
 }

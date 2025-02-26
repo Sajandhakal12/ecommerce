@@ -8,6 +8,7 @@ import { Wishlist } from './wishlist.entity';
 import { Collection } from './collection.entity';
 import { Order } from './order.entity';
 import { Review } from './review.entity';
+import { Menu } from './menu.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
@@ -98,6 +99,9 @@ export class Product extends CoreEntity implements IProduct {
 
   @Column({ type: 'float', default: 0 })
   deliveryFee: number;
+
+  @ManyToMany(() => Menu, (menu) => menu.products)
+  menus: Menu[];
 
   // type: Type;
   // type_id: number;
