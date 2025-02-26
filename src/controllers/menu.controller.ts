@@ -36,7 +36,7 @@ const createMenu = catchAsync(async (req: Request, res: Response) => {
     body.products = body.products.map((id: number) => ({ id }));
   }
   const menu = await menuService.createMenu({
-    ...req.body,
+    ...body,
     createdBy: req.user.id,
   });
   // invalidate cache
