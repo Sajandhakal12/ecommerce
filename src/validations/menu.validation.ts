@@ -2,7 +2,7 @@ const Joi = require('joi');
 
 const getMenus = {
   query: Joi.object().keys({
-    sortBy: Joi.string().default('order:ASC'),
+    sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
     parent: Joi.boolean().default(false),
