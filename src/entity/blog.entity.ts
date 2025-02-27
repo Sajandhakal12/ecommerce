@@ -13,6 +13,9 @@ export class Blog extends CoreEntity implements IBlog {
   @Column()
   author: string;
 
+  @Column({ nullable: true })
+  image: string;
+
   // SEO fields
   @Column({ nullable: true })
   metaTitle: string;
