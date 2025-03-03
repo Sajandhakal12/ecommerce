@@ -4,7 +4,7 @@ export interface ITestimonial {
   author: string;
   position: string;
   company: string;
-  published: boolean;
+  isPublished: boolean;
 }
 
 export interface ITestimonialUpdate {
@@ -12,5 +12,5 @@ export interface ITestimonialUpdate {
   author?: string;
   position?: string;
   company?: string;
-  published?: boolean;
+  isPublished?: boolean;
 }
