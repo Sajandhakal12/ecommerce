@@ -68,7 +68,7 @@ const getMenuById = async (id: number): Promise<Menu> => {
   const menuRepository = AppDataSource.getRepository(Menu);
   const menu = await menuRepository.findOne({
     where: { id },
-    relations: ['parent', 'children'],
+    relations: ['parent', 'children', 'products'],
   });
   return menu;
 };
