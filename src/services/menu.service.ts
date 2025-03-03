@@ -25,9 +25,14 @@ const getMenus = async (
   totalResults: number;
 }> => {
   const menuRepository = AppDataSource.getRepository(Menu);
+  let order;
+  if (options.sortBy) {
+    const [key, orderOption] = options.sortBy.split(':');
+    order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  }
   const [menus, total] = await menuRepository.findAndCount({
     where: filter,
-    order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
+    order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
     relations: ['children', 'children.children', 'parent', 'products', 'children.products'],

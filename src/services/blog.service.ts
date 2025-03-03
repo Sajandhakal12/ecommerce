@@ -25,9 +25,14 @@ const getBlogs = async (
   totalResults: number;
 }> => {
   const blogRepository = AppDataSource.getRepository(Blog);
+  let order;
+  if (options.sortBy) {
+    const [key, orderOption] = options.sortBy.split(':');
+    order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  }
   const [blogs, total] = await blogRepository.findAndCount({
     where: filter,
-    order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
+    order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
   });

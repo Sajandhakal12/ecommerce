@@ -25,9 +25,14 @@ const getProducts = async (
   totalResults: number;
 }> => {
   const productRepository = AppDataSource.getRepository(Product);
+  let order;
+  if (options.sortBy) {
+    const [key, orderOption] = options.sortBy.split(':');
+    order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  }
   const [products, total] = await productRepository.findAndCount({
     where: filter,
-    order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
+    order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
     // relations: ['category', 'brand'],

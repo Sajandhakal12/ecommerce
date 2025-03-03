@@ -25,9 +25,14 @@ const getQuestions = async (
   totalResults: number;
 }> => {
   const questionRepository = AppDataSource.getRepository(Question);
+  let order;
+  if (options.sortBy) {
+    const [key, orderOption] = options.sortBy.split(':');
+    order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  }
   const [questions, total] = await questionRepository.findAndCount({
     where: filter,
-    order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
+    order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
   });

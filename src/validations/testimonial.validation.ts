@@ -15,6 +15,7 @@ const createTestimonial = {
     position: Joi.string(),
     company: Joi.string(),
     published: Joi.boolean(),
+    image: Joi.string(),
   }),
 };
 
@@ -35,6 +36,7 @@ const updateTestimonial = {
       position: Joi.string(),
       company: Joi.string(),
       published: Joi.boolean(),
+      image: Joi.string(),
     })
     .min(1),
 };
