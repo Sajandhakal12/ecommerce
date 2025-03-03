@@ -5,6 +5,7 @@ const getTestimonials = {
     sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
+    type: Joi.string().valid('all', 'published', 'unpublished'),
   }),
 };
 
@@ -16,6 +17,7 @@ const createTestimonial = {
     company: Joi.string(),
     published: Joi.boolean(),
     image: Joi.string(),
+    isPublished: Joi.boolean(),
   }),
 };
 
@@ -37,6 +39,7 @@ const updateTestimonial = {
       company: Joi.string(),
       published: Joi.boolean(),
       image: Joi.string(),
+      isPublished: Joi.boolean(),
     })
     .min(1),
 };

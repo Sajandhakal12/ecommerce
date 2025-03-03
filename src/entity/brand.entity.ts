@@ -15,4 +15,7 @@ export class Brand extends CoreEntity implements IBrand {
 
   @Column()
   name: string;
+
+  @Column({ default: true })
+  isPublished: boolean;
 }

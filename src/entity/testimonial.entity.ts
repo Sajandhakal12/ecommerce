@@ -19,5 +19,5 @@ export class Testimonial extends CoreEntity {
   image: string;
 
   @Column({ default: true })
-  published: boolean; // Indicates if the testimonial is approved for display
+  isPublished: boolean;
 }

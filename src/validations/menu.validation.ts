@@ -6,6 +6,7 @@ const getMenus = {
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
     parent: Joi.boolean().default(false),
+    type: Joi.string().valid('all', 'published', 'unpublished'),
   }),
 };
 
@@ -17,6 +18,7 @@ const createMenu = {
     children: Joi.array(),
     order: Joi.number(),
     products: Joi.array().items(Joi.number()),
+    isPublished: Joi.boolean(),
   }),
 };
 
@@ -38,6 +40,7 @@ const updateMenu = {
       children: Joi.array(),
       order: Joi.number(),
       products: Joi.array().items(Joi.number()),
+      isPublished: Joi.boolean(),
     })
     .min(1),
 };

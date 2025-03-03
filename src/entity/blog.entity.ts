@@ -30,5 +30,5 @@ export class Blog extends CoreEntity implements IBlog {
   slug: string;
 
   @Column({ default: true })
-  published: boolean;
+  isPublished: boolean;
 }

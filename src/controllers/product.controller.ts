@@ -8,10 +8,16 @@ import productService from '../services/product.service';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getProducts = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name']);
+  const filter = pick(req.query, ['name', 'type']);
   if (filter.name) {
     filter.name = { $regex: filter.name, $options: '' };
   }
+  if (filter.type === 'published') {
+    filter.isPublished = true;
+  } else if (filter.type === 'unpublished') {
+    filter.isPublished = false;
+  }
+  delete filter.type;
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "product_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
   // const cachedResult = await redisClient.get(cacheKey);

@@ -5,6 +5,7 @@ const getBrands = {
     sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
+    type: Joi.string().valid('all', 'published', 'unpublished'),
   }),
 };
 
@@ -14,6 +15,7 @@ const createBrand = {
     description: Joi.string(),
     image: Joi.string(),
     cover_image: Joi.string(),
+    isPublished: Joi.boolean(),
   }),
 };
 
@@ -28,7 +30,13 @@ const updateBrand = {
     id: Joi.number().required(),
   }),
   body: Joi.object()
-    .keys({ name: Joi.string(), description: Joi.string(), image: Joi.string(), cover_image: Joi.string() })
+    .keys({
+      name: Joi.string(),
+      description: Joi.string(),
+      image: Joi.string(),
+      cover_image: Joi.string(),
+      isPublished: Joi.boolean(),
+    })
     .min(1),
 };
 

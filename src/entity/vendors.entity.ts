@@ -27,6 +27,9 @@ export class Vendor extends CoreEntity implements IVendor {
 
   @Column({ nullable: true })
   address: string;
+
+  @Column({ default: true })
+  isPublished: boolean;
 }
 
 // staffs?: User[];

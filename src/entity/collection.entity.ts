@@ -20,4 +20,7 @@ export class Collection extends CoreEntity implements ICollection {
   @ManyToMany(() => Product, (product) => product.collections, { cascade: true })
   @JoinTable()
   products: Product[];
+
+  @Column({ default: true })
+  isPublished: boolean;
 }

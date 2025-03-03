@@ -5,6 +5,7 @@ const getVendors = {
     sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
+    type: Joi.string().valid('all', 'published', 'unpublished'),
   }),
 };
 
@@ -16,6 +17,7 @@ const createVendor = {
     logo: Joi.string(),
     cover_image: Joi.string(),
     owner: Joi.number().required(),
+    isPublished: Joi.boolean(),
   }),
 };
 
@@ -37,6 +39,7 @@ const updateVendor = {
       logo: Joi.string(),
       cover_image: Joi.string(),
       owner: Joi.number(),
+      isPublished: Joi.boolean(),
     })
     .min(1),
 };

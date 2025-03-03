@@ -5,6 +5,7 @@ const getBlogs = {
     sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
+    type: Joi.string().valid('all', 'published', 'unpublished'),
   }),
 };
 
@@ -18,7 +19,7 @@ const createBlog = {
     metaDescription: Joi.string(),
     metaKeywords: Joi.array(),
     slug: Joi.string(),
-    published: Joi.boolean(),
+    isPublished: Joi.boolean(),
   }),
 };
 
@@ -42,7 +43,7 @@ const updateBlog = {
       metaDescription: Joi.string(),
       metaKeywords: Joi.array(),
       slug: Joi.string(),
-      published: Joi.boolean(),
+      isPublished: Joi.boolean(),
     })
     .min(1),
 };

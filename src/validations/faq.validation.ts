@@ -5,11 +5,16 @@ const getFaqs = {
     sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
+    type: Joi.string().valid('all', 'published', 'unpublished'),
   }),
 };
 
 const createFaq = {
-  body: Joi.object().keys({ question: Joi.string().required(), answer: Joi.string().required() }),
+  body: Joi.object().keys({
+    question: Joi.string().required(),
+    answer: Joi.string().required(),
+    isPublished: Joi.boolean(),
+  }),
 };
 
 const getFaq = {
@@ -22,7 +27,7 @@ const updateFaq = {
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
-  body: Joi.object().keys({ question: Joi.string(), answer: Joi.string() }).min(1),
+  body: Joi.object().keys({ question: Joi.string(), answer: Joi.string(), isPublished: Joi.boolean() }).min(1),
 };
 
 const deleteFaq = {

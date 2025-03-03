@@ -5,6 +5,7 @@ const getCollections = {
     sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
+    type: Joi.string().valid('all', 'published', 'unpublished'),
   }),
 };
 
@@ -15,6 +16,7 @@ const createCollection = {
     order: Joi.number(),
     image: Joi.string(),
     products: Joi.array(),
+    isPublished: Joi.boolean(),
   }),
 };
 
@@ -29,7 +31,14 @@ const updateCollection = {
     id: Joi.number().required(),
   }),
   body: Joi.object()
-    .keys({ name: Joi.string(), description: Joi.string(), order: Joi.number(), image: Joi.string(), products: Joi.array() })
+    .keys({
+      name: Joi.string(),
+      description: Joi.string(),
+      order: Joi.number(),
+      image: Joi.string(),
+      products: Joi.array(),
+      isPublished: Joi.boolean(),
+    })
     .min(1),
 };
 

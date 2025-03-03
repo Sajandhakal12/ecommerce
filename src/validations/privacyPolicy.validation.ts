@@ -5,11 +5,12 @@ const getPrivacyPolicys = {
     sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
+    type: Joi.string().valid('all', 'published', 'unpublished'),
   }),
 };
 
 const createPrivacyPolicy = {
-  body: Joi.object().keys({ title: Joi.string().required(), content: Joi.string().required() }),
+  body: Joi.object().keys({ title: Joi.string().required(), content: Joi.string().required(), isPublished: Joi.boolean() }),
 };
 
 const getPrivacyPolicy = {
@@ -22,7 +23,7 @@ const updatePrivacyPolicy = {
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
-  body: Joi.object().keys({ title: Joi.string(), content: Joi.string() }).min(1),
+  body: Joi.object().keys({ title: Joi.string(), content: Joi.string(), isPublished: Joi.boolean() }).min(1),
 };
 
 const deletePrivacyPolicy = {

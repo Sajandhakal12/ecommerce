@@ -23,4 +23,7 @@ export class Menu extends CoreEntity implements IMenu {
 
   @Column({ default: 0 })
   order: number;
+
+  @Column({ default: true })
+  isPublished: boolean;
 }

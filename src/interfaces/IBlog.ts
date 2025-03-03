@@ -7,7 +7,7 @@ export interface IBlog {
   metaDescription: string;
   metaKeywords: string[];
   slug: string;
-  published: boolean;
+  isPublished: boolean;
 }
 
 export interface IBlogUpdate {
@@ -18,5 +18,5 @@ export interface IBlogUpdate {
   metaDescription?: string;
   metaKeywords?: string[];
   slug?: string;
-  published?: boolean;
+  isPublished?: boolean;
 }

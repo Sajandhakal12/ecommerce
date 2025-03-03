@@ -9,4 +9,7 @@ export class Faq extends CoreEntity implements IFaq {
 
   @Column()
   answer: string;
+
+  @Column({ default: true })
+  isPublished: boolean;
 }

@@ -10,4 +10,7 @@ export class PrivacyPolicy extends CoreEntity {
 
   @Column()
   content: string;
+
+  @Column({ default: true })
+  isPublished: boolean;
 }
