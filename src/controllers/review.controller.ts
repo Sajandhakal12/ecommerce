@@ -8,7 +8,7 @@ import reviewService from '../services/review.service';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getReviews = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name']);
+  const filter = pick(req.query, ['name', 'product']);
   if (filter.name) {
     filter.name = { $regex: filter.name, $options: '' };
   }
