@@ -31,6 +31,7 @@ const createProduct = {
     weight: Joi.number(),
     weight_unit: Joi.string(),
     isPublished: Joi.boolean(),
+    status: Joi.string(),
   }),
 };
 
@@ -67,6 +68,7 @@ const updateProduct = {
       weight: Joi.number(),
       weight_unit: Joi.string(),
       isPublished: Joi.boolean(),
+      status: Joi.string(),
     })
     .min(1),
 };

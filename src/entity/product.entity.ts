@@ -103,6 +103,9 @@ export class Product extends CoreEntity implements IProduct {
   @ManyToMany(() => Menu, (menu) => menu.products)
   menus: Menu[];
 
+  @Column({ nullable: true })
+  status: string;
+
   // type: Type;
   // type_id: number;
   // product_type: ProductType;
