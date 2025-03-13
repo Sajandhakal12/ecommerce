@@ -108,6 +108,13 @@ export default router;
  *           minimum: 1
  *           default: 1
  *         description: Page number
+ *       - in: query
+ *         name: user
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         description: user
  *     responses:
  *       "200":
  *         description: OK
