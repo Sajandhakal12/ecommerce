@@ -9,10 +9,10 @@ const swaggerDef = {
   },
   servers: [
     {
-      url: `http://localhost:${config.port}/v1`,
+      url: `http://157.180.36.77/v1`,
     },
     {
-      url: `http://157.180.36.77/v1`,
+      url: `http://localhost:${config.port}/v1`,
     },
   ],
 };
