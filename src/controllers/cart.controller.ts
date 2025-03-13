@@ -8,7 +8,7 @@ import cartService from '../services/cart.service';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getCarts = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name']);
+  const filter = pick(req.query, ['name', 'user']);
   if (filter.name) {
     filter.name = { $regex: filter.name, $options: '' };
   }

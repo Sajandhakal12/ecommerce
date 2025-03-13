@@ -5,6 +5,7 @@ const getWishLists = {
     sortBy: Joi.string(),
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
+    user: Joi.number(),
   }),
 };
 
