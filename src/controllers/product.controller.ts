@@ -21,12 +21,15 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     delete filter.type;
   }
 
-  filter.variation = [
-    {
-      attribute: 'color',
-      value: ['white'],
-    },
-  ];
+  if (filter.minPrice !== null && filter.minPrice !== undefined) {
+    filter.salePrice = Raw((alias) => `${alias} >= :minPrice`, { minPrice: filter.minPrice });
+    delete filter.minPrice;
+  }
+
+  if (filter.maxPrice !== null && filter.maxPrice !== undefined) {
+    filter.salePrice = Raw((alias) => `${alias} <= :maxPrice`, { maxPrice: filter.maxPrice });
+    delete filter.maxPrice;
+  }
 
   if (filter.variation && filter.variation.length > 0) {
     const conditions = filter.variation
@@ -36,8 +39,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
       SELECT 1 FROM jsonb_array_elements(variation) AS varElem
       CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
       WHERE varElem->>'attribute' = '${attribute}'
-      AND optElem->>'value' = 'white'
-      AND optElem->>'value' = 'black'
+      AND optElem->>'value' = '${value}'
     )
   `,
       )

@@ -174,6 +174,31 @@ export default router;
  *           minimum: 1
  *           default: 1
  *         description: Page number
+ *      - in: query
+ *         name: category
+ *         schema:
+ *           type: integer
+ *         description: category
+ *      - in: query
+ *         name: vendor
+ *         schema:
+ *           type: integer
+ *         description: vendor
+ *      - in: query
+ *         name: maxPrice
+ *         schema:
+ *           type: integer
+ *         description: max price
+ *      - in: query
+ *         name: minPrice
+ *         schema:
+ *           type: integer
+ *         description: min price
+ *      - in: query
+ *         name: variation
+ *         schema:
+ *           type: array
+ *         description: variation
  *     responses:
  *       "200":
  *         description: OK

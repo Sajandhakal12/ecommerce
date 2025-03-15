@@ -11,7 +11,7 @@ const getProducts = {
     vendor: Joi.number(),
     maxPrice: Joi.number(),
     minPrice: Joi.number(),
-    variation: Joi.array().items(Joi.object().keys({ name: Joi.string(), value: Joi.array().items(Joi.string()) })),
+    variation: Joi.array().items(Joi.object().keys({ name: Joi.string(), value: Joi.string() })),
   }),
 };
 
