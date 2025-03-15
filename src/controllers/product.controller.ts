@@ -35,7 +35,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     EXISTS (
       SELECT 1 FROM jsonb_array_elements(variation) AS varElem
       CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
-      WHERE varElem->'attribute' = '${attribute}'
+      WHERE varElem->>'attribute' = '${attribute}'
     )
   `,
       )
