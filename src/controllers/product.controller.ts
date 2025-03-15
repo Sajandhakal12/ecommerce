@@ -28,7 +28,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   ];
 
   if (filter.variation && filter.variation.length > 0) {
-    const conditions = filter.attribute
+    const conditions = filter.variation
       .map(
         ({ attribute, value }: any) => `
     EXISTS (
