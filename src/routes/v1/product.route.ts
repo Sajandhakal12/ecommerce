@@ -194,11 +194,6 @@ export default router;
  *         schema:
  *           type: integer
  *         description: min price
- *      - in: query
- *         name: variation
- *         schema:
- *           type: array
- *         description: variation
  *     responses:
  *       "200":
  *         description: OK
