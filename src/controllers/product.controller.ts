@@ -42,6 +42,8 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
       )
       .join(' AND ');
 
+    console.log(conditions);
+
     filter.variation = Raw(() => conditions);
   }
 
