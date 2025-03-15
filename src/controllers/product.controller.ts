@@ -4,6 +4,7 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import productService from '../services/product.service';
+import { Raw } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
@@ -41,7 +42,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
       )
       .join(' AND ');
 
-    filter.variation = conditions;
+    filter.variation = Raw(() => conditions);
   }
 
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
