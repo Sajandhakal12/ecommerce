@@ -8,6 +8,7 @@ const getAttributes = {
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
     type: Joi.string().valid('all', 'published', 'unpublished'),
+    isFilterable: Joi.boolean(),
   }),
 };
 

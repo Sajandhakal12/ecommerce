@@ -6,6 +6,12 @@ const getProducts = {
     limit: Joi.number().integer(),
     page: Joi.number().integer(),
     type: Joi.string().valid('all', 'published', 'unpublished'),
+    name: Joi.string().allow(''),
+    category: Joi.number(),
+    vendor: Joi.number(),
+    maxPrice: Joi.number(),
+    minPrice: Joi.number(),
+    variation: Joi.array().items(Joi.object().keys({ name: Joi.string(), value: Joi.array().items(Joi.string()) })),
   }),
 };
 

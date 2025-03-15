@@ -8,16 +8,42 @@ import productService from '../services/product.service';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getProducts = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type']);
+  const filter = pick(req.query, ['name', 'type', 'variation', 'category', 'vendor', 'maxPrice', 'minPrice']);
   if (filter.name) {
     filter.name = { $regex: filter.name, $options: '' };
   }
   if (filter.type === 'published') {
     filter.isPublished = true;
+    delete filter.type;
   } else if (filter.type === 'unpublished') {
     filter.isPublished = false;
+    delete filter.type;
   }
-  delete filter.type;
+
+  filter.variation = [
+    {
+      attribute: 'color',
+      value: ['white'],
+    },
+  ];
+
+  if (filter.variation && filter.variation.length > 0) {
+    const conditions = filter.attribute
+      .map(
+        ({ attribute, value }: any) => `
+    EXISTS (
+      SELECT 1 FROM jsonb_array_elements(variation) AS varElem
+      CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
+      WHERE varElem->>'attribute' = '${attribute}'
+      AND optElem->>'value' = '${JSON.stringify(value)}'
+    )
+  `,
+      )
+      .join(' AND ');
+
+    filter.variation = conditions;
+  }
+
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "product_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
   // const cachedResult = await redisClient.get(cacheKey);

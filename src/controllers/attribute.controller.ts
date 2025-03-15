@@ -8,7 +8,7 @@ import attributeService from '../services/attribute.service';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getAttributes = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type']);
+  const filter = pick(req.query, ['name', 'type', 'isFilterable']);
   if (filter.name) {
     filter.name = { $regex: filter.name, $options: '' };
   }
