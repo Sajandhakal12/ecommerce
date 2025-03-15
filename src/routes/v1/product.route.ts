@@ -179,21 +179,6 @@ export default router;
  *         schema:
  *           type: integer
  *         description: category
- *      - in: query
- *         name: vendor
- *         schema:
- *           type: integer
- *         description: vendor
- *      - in: query
- *         name: maxPrice
- *         schema:
- *           type: integer
- *         description: max price
- *      - in: query
- *         name: minPrice
- *         schema:
- *           type: integer
- *         description: min price
  *     responses:
  *       "200":
  *         description: OK
