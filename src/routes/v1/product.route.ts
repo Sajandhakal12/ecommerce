@@ -174,6 +174,13 @@ export default router;
  *           minimum: 1
  *           default: 1
  *         description: Page number
+ *       - in: query
+ *         name: category
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         description: category
  *     responses:
  *       "200":
  *         description: OK
