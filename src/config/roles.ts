@@ -1,107 +1,157 @@
-const allRoles = {
-  admin: [
-    'getUsers',
-    'manageUsers',
-    'getAll:category',
-    'create:category',
-    'get:category',
-    'update:category',
-    'delete:category',
+import { Request } from 'express';
 
-    'getAll:faq',
-    'create:faq',
-    'get:faq',
-    'update:faq',
-    'delete:faq',
+const allRoles: any = {
+  admin: {
+    static: [
+      'getUsers',
+      'manageUsers',
 
-    'getAll:attribute',
-    'create:attribute',
-    'get:attribute',
-    'update:attribute',
-    'delete:attribute',
+      'getAll:category',
+      'create:category',
+      'get:category',
+      'update:category',
+      'delete:category',
 
-    'getAll:brand',
-    'create:brand',
-    'get:brand',
-    'update:brand',
-    'delete:brand',
+      'getAll:faq',
+      'create:faq',
+      'get:faq',
+      'update:faq',
+      'delete:faq',
 
-    'getAll:product',
-    'create:product',
-    'get:product',
-    'update:product',
-    'delete:product',
+      'getAll:attribute',
+      'create:attribute',
+      'get:attribute',
+      'update:attribute',
+      'delete:attribute',
 
-    'getAll:vendor',
-    'create:vendor',
-    'get:vendor',
-    'update:vendor',
-    'delete:vendor',
+      'getAll:brand',
+      'create:brand',
+      'get:brand',
+      'update:brand',
+      'delete:brand',
 
-    'getAll:menu',
-    'create:menu',
-    'get:menu',
-    'update:menu',
-    'delete:menu',
+      'getAll:product',
+      'create:product',
+      'get:product',
+      'update:product',
+      'delete:product',
 
-    'getAll:blog',
-    'create:blog',
-    'get:blog',
-    'update:blog',
-    'delete:blog',
+      'getAll:vendor',
+      'create:vendor',
+      'get:vendor',
+      'update:vendor',
+      'delete:vendor',
 
-    'getAll:testimonial',
-    'create:testimonial',
-    'get:testimonial',
-    'update:testimonial',
-    'delete:testimonial',
+      'getAll:menu',
+      'create:menu',
+      'get:menu',
+      'update:menu',
+      'delete:menu',
 
-    'getAll:question',
-    'create:question',
-    'get:question',
-    'update:question',
-    'delete:question',
+      'getAll:blog',
+      'create:blog',
+      'get:blog',
+      'update:blog',
+      'delete:blog',
 
-    'getAll:cart',
-    'create:cart',
-    'get:cart',
-    'update:cart',
-    'delete:cart',
+      'getAll:testimonial',
+      'create:testimonial',
+      'get:testimonial',
+      'update:testimonial',
+      'delete:testimonial',
 
-    'getAll:wishList',
-    'create:wishList',
-    'get:wishList',
-    'update:wishList',
-    'delete:wishList',
+      'getAll:question',
+      'create:question',
+      'get:question',
+      'update:question',
+      'delete:question',
 
-    'getAll:collection',
-    'create:collection',
-    'get:collection',
-    'update:collection',
-    'delete:collection',
+      'getAll:cart',
+      'create:cart',
+      'get:cart',
+      'update:cart',
+      'delete:cart',
 
-    'getAll:order',
-    'create:order',
-    'get:order',
-    'update:order',
-    'delete:order',
+      'getAll:wishList',
+      'create:wishList',
+      'get:wishList',
+      'update:wishList',
+      'delete:wishList',
 
-    'getAll:review',
-    'create:review',
-    'get:review',
-    'update:review',
-    'delete:review',
+      'getAll:collection',
+      'create:collection',
+      'get:collection',
+      'update:collection',
+      'delete:collection',
 
-    'getAll:privacyPolicy',
-    'create:privacyPolicy',
-    'get:privacyPolicy',
-    'update:privacyPolicy',
-    'delete:privacyPolicy',
-  ],
-  user: ['getUsers'],
+      'getAll:order',
+      'create:order',
+      'get:order',
+      'update:order',
+      'delete:order',
+
+      'getAll:review',
+      'create:review',
+      'get:review',
+      'update:review',
+      'delete:review',
+
+      'getAll:privacyPolicy',
+      'create:privacyPolicy',
+      'get:privacyPolicy',
+      'update:privacyPolicy',
+      'delete:privacyPolicy',
+    ],
+    dynamic: {},
+  },
+  user: {
+    static: ['getUsers'],
+    dynamic: {
+      'create:review': (req: Request) => {
+        req.body.user = req.user.id;
+        return true;
+      },
+      'update:review': (req: Request) => {
+        req.body.user = req.user.id;
+        return true;
+      },
+      'create:order': (req: Request) => {
+        req.body.customer = req.user.id;
+        return true;
+      },
+      'update:order': (req: Request) => {
+        req.body.customer = req.user.id;
+        return true;
+      },
+      'create:wishList': (req: Request) => {
+        req.body.user = req.user.id;
+        return true;
+      },
+      'update:wishList': (req: Request) => {
+        req.body.user = req.user.id;
+        return true;
+      },
+      'create:cart': (req: Request) => {
+        req.body.user = req.user.id;
+        return true;
+      },
+      'update:cart': (req: Request) => {
+        req.body.user = req.user.id;
+        return true;
+      },
+      'create:question': (req: Request) => {
+        req.body.customer = req.user.id;
+        return true;
+      },
+      'update:question': (req: Request) => {
+        req.body.customer = req.user.id;
+        return true;
+      },
+    },
+  },
 };
 
 const roles = Object.keys(allRoles);
-const roleRights = new Map(Object.entries(allRoles));
+const roleRights = allRoles;
 
 export { roles, roleRights };
