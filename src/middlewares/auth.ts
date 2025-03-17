@@ -51,7 +51,7 @@ const verifyCallback =
     resolve();
   };
 
-const auth = (requiredRights: string) => async (req: Request, res: any, next: NextFunction) => {
+const auth = (requiredRights?: string) => async (req: Request, res: any, next: NextFunction) => {
   return new Promise((resolve, reject) => {
     passport.authenticate('jwt', { session: false }, verifyCallback(req, resolve, reject, requiredRights))(req, res, next);
   })
