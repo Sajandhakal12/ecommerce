@@ -7,6 +7,7 @@ const getMenus = {
     page: Joi.number().integer().default(1),
     parent: Joi.boolean().default(false),
     type: Joi.string().valid('all', 'published', 'unpublished'),
+    title: Joi.string().allow(''),
   }),
 };
 

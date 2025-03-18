@@ -9,9 +9,9 @@ import { IsNull, ILike } from 'typeorm';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getMenus = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type']);
-  if (filter.name) {
-    filter.name = ILike(`%${filter.name}%`);
+  const filter = pick(req.query, ['title', 'type']);
+  if (filter.title) {
+    filter.title = ILike(`%${filter.title}%`);
   }
   if (filter.parent) {
     filter.parent = IsNull();
