@@ -31,6 +31,8 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     delete filter.maxPrice;
   }
 
+  console.log(filter.category);
+
   if (filter.category && filter.category.length > 0) {
     filter.category = In(filter.category);
   }
