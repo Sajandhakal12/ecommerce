@@ -35,6 +35,7 @@ const getCarts = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
+    relations: ['items.product'],
   });
   return {
     results: carts,
