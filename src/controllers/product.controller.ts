@@ -4,7 +4,7 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import productService from '../services/product.service';
-import { Raw } from 'typeorm';
+import { In, Raw } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
@@ -32,15 +32,11 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   }
 
   if (filter.category && filter.category.length > 0) {
-    filter.category = Raw((alias) => `${alias} && :category`, {
-      category: JSON.stringify(filter.category),
-    });
+    filter.category = In(filter.category);
   }
 
   if (filter.brand && filter.brand.length > 0) {
-    filter.brand = Raw((alias) => `${alias} && :brand`, {
-      brand: JSON.stringify(filter.brand),
-    });
+    filter.brand = In(filter.brand);
   }
 
   if (filter.variation && filter.variation.length > 0) {
