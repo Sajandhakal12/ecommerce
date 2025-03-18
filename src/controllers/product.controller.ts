@@ -31,6 +31,18 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     delete filter.maxPrice;
   }
 
+  if (filter.category && filter.category.length > 0) {
+    filter.category = Raw((alias) => `${alias} && :category`, {
+      category: JSON.stringify(filter.category),
+    });
+  }
+
+  if (filter.brand && filter.brand.length > 0) {
+    filter.brand = Raw((alias) => `${alias} && :brand`, {
+      brand: JSON.stringify(filter.brand),
+    });
+  }
+
   if (filter.variation && filter.variation.length > 0) {
     const conditions = filter.variation
       .map(
