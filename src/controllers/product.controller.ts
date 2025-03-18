@@ -34,7 +34,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   // }
 
   if (filter.name) {
-    filter.name = { $regex: filter.name, $options: '' };
+    filter.name = { $regex: filter.name, $options: 'i' };
     // where.push({
     //   where: 'product.name ILIKE :name',
     //   data: {
