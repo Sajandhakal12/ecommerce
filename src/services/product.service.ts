@@ -136,6 +136,7 @@ const updateProductById = async (productId: number, updateBody: IProductUpdate):
     throw new ApiError(httpStatus.NOT_FOUND, 'Product not found!');
   }
   Object.assign(product, updateBody);
+
   const savedproduct = await productRepository.save(product);
   return savedproduct;
 };
