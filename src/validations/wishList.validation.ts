@@ -6,6 +6,7 @@ const getWishLists = {
     limit: Joi.number().integer().default(10),
     page: Joi.number().integer().default(1),
     user: Joi.number(),
+    product: Joi.number(),
   }),
 };
 
