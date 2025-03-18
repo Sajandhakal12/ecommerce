@@ -41,7 +41,8 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     //     name: `%${filter.name}%`,
     //   },
     // });
-  }
+  } else delete filter.name;
+
   if (filter.type === 'published') {
     filter.isPublished = true;
 
