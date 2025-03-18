@@ -55,6 +55,7 @@ const getProducts = async (
   }
 
   queryBuilder = queryBuilder.leftJoinAndSelect('product.category', 'category');
+  queryBuilder = queryBuilder.leftJoinAndSelect('product.reviews', 'reviews');
   queryBuilder = queryBuilder.leftJoinAndSelect('product.brand', 'brand');
 
   if (sortBy) {
