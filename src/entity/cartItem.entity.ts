@@ -19,4 +19,7 @@ export class CartItem extends CoreEntity {
 
   @Column('decimal', { precision: 10, scale: 2 })
   total: number;
+
+  @Column({ type: 'simple-json', nullable: true })
+  variation: Record<string, any>;
 }

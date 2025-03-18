@@ -9,6 +9,7 @@ const getProducts = {
     name: Joi.string().allow(''),
     category: Joi.number(),
     vendor: Joi.number(),
+    brand: Joi.number(),
     maxPrice: Joi.number(),
     minPrice: Joi.number(),
     variation: Joi.array().items(Joi.object().keys({ name: Joi.string(), value: Joi.string() })),
