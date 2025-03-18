@@ -9,7 +9,17 @@ import { In, Raw } from 'typeorm';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getProducts = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type', 'variation', 'category', 'vendor', 'brand', 'maxPrice', 'minPrice']);
+  const filter = pick(req.query, [
+    'name',
+    'type',
+    'variation',
+    'category',
+    'vendor',
+    'brand',
+    'maxPrice',
+    'minPrice',
+    'status',
+  ]);
   if (filter.name) {
     filter.name = { $regex: filter.name, $options: '' };
   }

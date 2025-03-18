@@ -13,6 +13,7 @@ const getProducts = {
     maxPrice: Joi.number(),
     minPrice: Joi.number(),
     variation: Joi.string(),
+    status: Joi.string(),
   }),
 };
 

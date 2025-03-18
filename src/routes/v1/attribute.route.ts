@@ -14,7 +14,7 @@ router
 
 router
   .route('/:id')
-  .get(auth('get:attribute'), validate(attributeValidation.getAttribute), attributeController.getAttribute)
+  .get(validate(attributeValidation.getAttribute), attributeController.getAttribute)
   .patch(auth('update:attribute'), validate(attributeValidation.updateAttribute), attributeController.updateAttribute)
   .delete(auth('delete:attribute'), validate(attributeValidation.deleteAttribute), attributeController.deleteAttribute);
 
