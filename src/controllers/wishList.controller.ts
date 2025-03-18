@@ -4,13 +4,14 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import wishListService from '../services/wishList.service';
+import { Like } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getWishLists = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name', 'user']);
   if (filter.name) {
-    filter.name = { $regex: filter.name, $options: '' };
+    filter.name = Like(`%${filter.name}%`);
   }
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "wishList_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;

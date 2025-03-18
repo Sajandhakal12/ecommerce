@@ -4,13 +4,14 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import attributeService from '../services/attribute.service';
+import { Like } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getAttributes = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name', 'type', 'isFilterable']);
   if (filter.name) {
-    filter.name = { $regex: filter.name, $options: '' };
+    filter.name = Like(`%${filter.name}%`);
   }
   if (filter.type === 'published') {
     filter.isPublished = true;

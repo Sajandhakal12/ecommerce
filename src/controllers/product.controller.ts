@@ -4,7 +4,7 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import productService from '../services/product.service';
-import { In, Raw } from 'typeorm';
+import { In, Like, Raw } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
@@ -34,7 +34,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   // }
 
   if (filter.name) {
-    filter.name = { $regex: filter.name, $options: 'i' };
+    filter.name = Like(`%${filter.name}%`);
     // where.push({
     //   where: 'product.name ILIKE :name',
     //   data: {
