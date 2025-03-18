@@ -9,10 +9,10 @@ import { ILike } from 'typeorm';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getBlogs = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type']);
-  if (filter.name) {
-    filter.name = ILike(`%${filter.name}%`);
-  }
+  const filter = pick(req.query, ['title', 'type']);
+  if (filter.title) {
+    filter.title = ILike(`%${filter.title}%`);
+  } else delete filter.title;
   if (filter.type === 'published') {
     filter.isPublished = true;
   } else if (filter.type === 'unpublished') {
