@@ -9,6 +9,7 @@ const getAttributes = {
     page: Joi.number().integer().default(1),
     type: Joi.string().valid('all', 'published', 'unpublished'),
     isFilterable: Joi.boolean(),
+    name: Joi.string().allow(''),
   }),
 };
 
