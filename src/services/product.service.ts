@@ -24,14 +24,14 @@ const getProducts = async (
   totalPages: number;
   totalResults: number;
 }> => {
-  const { sortBy, limit, page } = options;
+  // const { sortBy, limit, page } = options;
 
   const productRepository = AppDataSource.getRepository(Product);
-  // let order;
-  // if (options.sortBy) {
-  //   const [key, orderOption] = options.sortBy.split(':');
-  //   order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
-  // }
+  let order;
+  if (options.sortBy) {
+    const [key, orderOption] = options.sortBy.split(':');
+    order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  }
 
   // Sort
   // if (sortBy) {
@@ -44,47 +44,47 @@ const getProducts = async (
   // const pageSize = limit ? parseInt(limit, 10) : 10;
   // queryBuilder = queryBuilder.skip((pageNum - 1) * pageSize).take(pageSize);
 
-  let queryBuilder = productRepository.createQueryBuilder('product');
+  // let queryBuilder = productRepository.createQueryBuilder('product');
 
   // Filter
-  if (filter.where && filter.where.length > 0) {
-    filter.where.forEach((condition: any) => {
-      const { where, data } = condition;
-      queryBuilder = queryBuilder.andWhere(where, data);
-    });
-  }
+  // if (filter.where && filter.where.length > 0) {
+  //   filter.where.forEach((condition: any) => {
+  //     const { where, data } = condition;
+  //     queryBuilder = queryBuilder.andWhere(where, data);
+  //   });
+  // }
 
-  queryBuilder = queryBuilder.leftJoinAndSelect('product.category', 'category');
-  queryBuilder = queryBuilder.leftJoinAndSelect('product.brand', 'brand');
+  // queryBuilder = queryBuilder.leftJoinAndSelect('product.category', 'category');
+  // queryBuilder = queryBuilder.leftJoinAndSelect('product.brand', 'brand');
 
-  if (sortBy) {
-    const [sortField, sortOrder]: any = sortBy.split(':');
-    queryBuilder = queryBuilder.orderBy(`product.${sortField}`, sortOrder.toUpperCase());
-  }
+  // if (sortBy) {
+  //   const [sortField, sortOrder]: any = sortBy.split(':');
+  //   queryBuilder = queryBuilder.orderBy(`product.${sortField}`, sortOrder.toUpperCase());
+  // }
 
   // Pagination (limit and skip)
-  const skip = (page || 1 - 1) * limit;
-  const take = limit || 10;
+  // const skip = (page || 1 - 1) * limit;
+  // const take = limit || 10;
 
-  queryBuilder = queryBuilder.take(take).skip(skip);
-  queryBuilder = queryBuilder.groupBy('product.id');
-  queryBuilder = queryBuilder.addGroupBy('category.id');
-  queryBuilder = queryBuilder.addGroupBy('brand.id');
+  // queryBuilder = queryBuilder.take(take).skip(skip);
+  // queryBuilder = queryBuilder.groupBy('product.id');
+  // queryBuilder = queryBuilder.addGroupBy('category.id');
+  // queryBuilder = queryBuilder.addGroupBy('brand.id');
 
   // Execute the query
-  const [products, total] = await queryBuilder.getManyAndCount();
+  // const [products, total] = await queryBuilder.getManyAndCount();
 
-  // const [products, total] = await productRepository.findAndCount({
-  //   where: filter,
-  //   order,
-  //   take: options.limit,
-  //   skip: (options.page - 1) * options.limit,
-  //   relations: ['category', 'brand'],
-  //   select: {
-  //     brand: true,
-  //     category: true,
-  //   },
-  // });
+  const [products, total] = await productRepository.findAndCount({
+    where: filter,
+    order,
+    take: options.limit,
+    skip: (options.page - 1) * options.limit,
+    relations: ['category', 'brand'],
+    select: {
+      brand: true,
+      category: true,
+    },
+  });
   return {
     results: products,
     page: options.page,

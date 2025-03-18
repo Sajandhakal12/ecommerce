@@ -21,67 +21,67 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     'status',
   ]);
 
-  const where = [];
+  // const where = [];
 
-  if (filter.status) {
-    where.push({
-      where: 'product.status = :status',
-      data: {
-        status: filter.status,
-      },
-    });
-    delete filter.status;
-  }
+  // if (filter.status) {
+  //   where.push({
+  //     where: 'product.status = :status',
+  //     data: {
+  //       status: filter.status,
+  //     },
+  //   });
+  //   delete filter.status;
+  // }
 
   if (filter.name) {
-    // filter.name = { $regex: filter.name, $options: '' };
-    where.push({
-      where: 'product.name ILIKE :name',
-      data: {
-        name: `%${filter.name}%`,
-      },
-    });
+    filter.name = { $regex: filter.name, $options: '' };
+    // where.push({
+    //   where: 'product.name ILIKE :name',
+    //   data: {
+    //     name: `%${filter.name}%`,
+    //   },
+    // });
   }
   if (filter.type === 'published') {
-    // filter.isPublished = true;
+    filter.isPublished = true;
 
-    where.push({
-      where: 'product.isPublished = :isPublished',
-      data: {
-        isPublished: true,
-      },
-    });
+    // where.push({
+    //   where: 'product.isPublished = :isPublished',
+    //   data: {
+    //     isPublished: true,
+    //   },
+    // });
     delete filter.type;
   } else if (filter.type === 'unpublished') {
-    // filter.isPublished = false;
-    where.push({
-      where: 'product.isPublished = :isPublished',
-      data: {
-        isPublished: false,
-      },
-    });
+    filter.isPublished = false;
+    // where.push({
+    //   where: 'product.isPublished = :isPublished',
+    //   data: {
+    //     isPublished: false,
+    //   },
+    // });
     delete filter.type;
   }
 
   if (filter.minPrice !== null && filter.minPrice !== undefined) {
-    // filter.salePrice = Raw((alias) => `${alias} >= :minPrice`, { minPrice: filter.minPrice });
-    where.push({
-      where: 'product.salePrice >= :minPrice',
-      data: {
-        minPrice: filter.minPrice,
-      },
-    });
+    filter.salePrice = Raw((alias) => `${alias} >= :minPrice`, { minPrice: filter.minPrice });
+    // where.push({
+    //   where: 'product.salePrice >= :minPrice',
+    //   data: {
+    //     minPrice: filter.minPrice,
+    //   },
+    // });
     delete filter.minPrice;
   }
 
   if (filter.maxPrice !== null && filter.maxPrice !== undefined) {
-    // filter.salePrice = Raw((alias) => `${alias} <= :maxPrice`, { maxPrice: filter.maxPrice });
-    where.push({
-      where: 'product.salePrice <= :maxPrice',
-      data: {
-        maxPrice: filter.maxPrice,
-      },
-    });
+    filter.salePrice = Raw((alias) => `${alias} <= :maxPrice`, { maxPrice: filter.maxPrice });
+    // where.push({
+    //   where: 'product.salePrice <= :maxPrice',
+    //   data: {
+    //     maxPrice: filter.maxPrice,
+    //   },
+    // });
     delete filter.maxPrice;
   }
 
@@ -89,13 +89,13 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     try {
       const category = JSON.parse(filter.category);
       if (category.length > 0) {
-        // filter.category = category.map((id: number) => ({ id }));
-        where.push({
-          where: 'product.categoryId IN (:...categoryIds)',
-          data: {
-            categoryIds: category.map((id: number) => id),
-          },
-        });
+        filter.category = category.map((id: number) => ({ id }));
+        // where.push({
+        //   where: 'product.categoryId IN (:...categoryIds)',
+        //   data: {
+        //     categoryIds: category.map((id: number) => id),
+        //   },
+        // });
       } else delete filter.category;
     } catch (e) {
       delete filter.category;
@@ -106,13 +106,13 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     try {
       const brand = JSON.parse(filter.category);
       if (brand.length > 0) {
-        // filter.brand = In(brand);
-        where.push({
-          where: 'product.brandId IN (:...brandIds)',
-          data: {
-            brandIds: brand,
-          },
-        });
+        filter.brand = In(brand);
+        // where.push({
+        //   where: 'product.brandId IN (:...brandIds)',
+        //   data: {
+        //     brandIds: brand,
+        //   },
+        // });
       } else delete filter.brand;
     } catch (e) {
       delete filter.brand;
@@ -136,21 +136,21 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
           )
           .join(' AND ');
 
-        where.push({
-          where: conditions,
-          data: {},
-        });
+        // where.push({
+        //   where: conditions,
+        //   data: {},
+        // });
 
-        // filter.variation = Raw(() => conditions);
+        filter.variation = Raw(() => conditions);
       } else delete filter.variation;
     } catch (e) {
       delete filter.variation;
     }
   }
 
-  filter.where = where;
+  // filter.where = where;
 
-  const options = pick(req.query, ['sortBy', 'limit', 'page', 'filterBY']);
+  const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "product_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
   // const cachedResult = await redisClient.get(cacheKey);
   // if (cachedResult) {
