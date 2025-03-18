@@ -9,7 +9,6 @@ const router = express.Router();
 
 router
   .route('/')
-  .get(auth('getAll:attribute'), validate(attributeValidation.getAttributes), attributeController.getAttributes)
   .post(auth('create:attribute'), validate(attributeValidation.createAttribute), attributeController.createAttribute);
 
 router
