@@ -4,14 +4,14 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import faqService from '../services/faq.service';
-import { Like } from 'typeorm';
+import { ILike } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getFaqs = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name', 'type']);
   if (filter.name) {
-    filter.name = Like(`%${filter.name}%`);
+    filter.name = ILike(`%${filter.name}%`);
   }
   if (filter.type === 'published') {
     filter.isPublished = true;

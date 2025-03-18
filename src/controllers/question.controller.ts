@@ -4,14 +4,14 @@ import pick from '../utils/pick';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import questionService from '../services/question.service';
-import { Like } from 'typeorm';
+import { ILike } from 'typeorm';
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getQuestions = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name']);
   if (filter.name) {
-    filter.name = Like(`%${filter.name}%`);
+    filter.name = ILike(`%${filter.name}%`);
   }
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "question_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
