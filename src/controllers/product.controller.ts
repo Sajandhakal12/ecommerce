@@ -24,7 +24,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   const where = [];
 
   if (filter.name) {
-    filter.name = { $regex: filter.name, $options: '' };
+    // filter.name = { $regex: filter.name, $options: '' };
     where.push({
       where: 'product.name ILIKE :name',
       data: {
@@ -33,7 +33,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     });
   }
   if (filter.type === 'published') {
-    filter.isPublished = true;
+    // filter.isPublished = true;
 
     where.push({
       where: 'product.isPublished = :isPublished',
@@ -43,7 +43,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     });
     delete filter.type;
   } else if (filter.type === 'unpublished') {
-    filter.isPublished = false;
+    // filter.isPublished = false;
     where.push({
       where: 'product.isPublished = :isPublished',
       data: {
@@ -54,7 +54,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   }
 
   if (filter.minPrice !== null && filter.minPrice !== undefined) {
-    filter.salePrice = Raw((alias) => `${alias} >= :minPrice`, { minPrice: filter.minPrice });
+    // filter.salePrice = Raw((alias) => `${alias} >= :minPrice`, { minPrice: filter.minPrice });
     where.push({
       where: 'product.salePrice >= :minPrice',
       data: {
@@ -65,7 +65,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   }
 
   if (filter.maxPrice !== null && filter.maxPrice !== undefined) {
-    filter.salePrice = Raw((alias) => `${alias} <= :maxPrice`, { maxPrice: filter.maxPrice });
+    // filter.salePrice = Raw((alias) => `${alias} <= :maxPrice`, { maxPrice: filter.maxPrice });
     where.push({
       where: 'product.salePrice <= :maxPrice',
       data: {
@@ -79,8 +79,8 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     try {
       const category = JSON.parse(filter.category);
       if (category.length > 0) {
-        filter.category = category.map((id: number) => ({ id }));
-        filter.push({
+        // filter.category = category.map((id: number) => ({ id }));
+        where.push({
           where: 'product.categoryId IN (:...categoryIds)',
           data: {
             categoryIds: category.map((id: number) => id),
@@ -95,8 +95,15 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   if (filter.brand) {
     try {
       const brand = JSON.parse(filter.category);
-      if (brand.length > 0) filter.brand = In(brand);
-      else delete filter.brand;
+      if (brand.length > 0) {
+        // filter.brand = In(brand);
+        where.push({
+          where: 'product.brandId IN (:...brandIds)',
+          data: {
+            brandIds: brand,
+          },
+        });
+      } else delete filter.brand;
     } catch (e) {
       delete filter.brand;
     }
@@ -119,14 +126,21 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
           )
           .join(' AND ');
 
-        filter.variation = Raw(() => conditions);
+        where.push({
+          where: conditions,
+          data: {},
+        });
+
+        // filter.variation = Raw(() => conditions);
       } else delete filter.variation;
     } catch (e) {
       delete filter.variation;
     }
   }
 
-  const options = pick(req.query, ['sortBy', 'limit', 'page']);
+  filter.where = where;
+
+  const options = pick(req.query, ['sortBy', 'limit', 'page', 'filterBY']);
   // const cacheKey = "product_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
   // const cachedResult = await redisClient.get(cacheKey);
   // if (cachedResult) {

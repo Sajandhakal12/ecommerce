@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
+import { BeforeInsert, BeforeUpdate, Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { IProduct } from '../interfaces';
 import { Brand } from './brand.entity';
 import { Category } from './category.entity';
@@ -105,6 +105,9 @@ export class Product extends CoreEntity implements IProduct {
 
   @Column({ nullable: true })
   status: string;
+
+  @Column('decimal', { precision: 10, scale: 2, nullable: true })
+  averageRating: number;
 
   // type: Type;
   // type_id: number;

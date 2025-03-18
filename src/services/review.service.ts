@@ -1,5 +1,5 @@
 import { status as httpStatus } from 'http-status';
-import { Review } from '../entity';
+import { Product, Review } from '../entity';
 import ApiError from '../utils/ApiError';
 import { IReview, IReviewUpdate } from '../interfaces';
 import { AppDataSource } from '../db';
@@ -52,9 +52,20 @@ const getReviews = async (
  */
 const createReview = async (reviewBody: IReview): Promise<IReview> => {
   const userRepository = AppDataSource.getRepository(Review);
+  const productRepository = AppDataSource.getRepository(Product);
   const review = new Review();
   Object.assign(review, reviewBody);
   await userRepository.save(review);
+
+  // Step 2: Calculate the new average rating for the product
+  const { avgRating } = await userRepository
+    .createQueryBuilder('review')
+    .select('COALESCE(AVG(review.rating), 0)', 'avgRating')
+    .where('review.product = :product', { product: review.product })
+    .getRawOne();
+
+  // Step 3: Update the product with the new average rating
+  await productRepository.update(review.product as any, { averageRating: avgRating });
   return review;
 };
 
@@ -79,6 +90,7 @@ const getReviewById = async (id: number): Promise<Review> => {
  */
 const updateReviewById = async (reviewId: number, updateBody: IReviewUpdate): Promise<IReview> => {
   const reviewRepository = AppDataSource.getRepository(Review);
+  const productRepository = AppDataSource.getRepository(Product);
   const review = await reviewRepository.findOne({
     where: { id: reviewId },
   });
@@ -87,6 +99,16 @@ const updateReviewById = async (reviewId: number, updateBody: IReviewUpdate): Pr
   }
   Object.assign(review, updateBody);
   const savedreview = await reviewRepository.save(review);
+
+  // Step 2: Calculate the new average rating for the product
+  const { avgRating } = await reviewRepository
+    .createQueryBuilder('review')
+    .select('COALESCE(AVG(review.rating), 0)', 'avgRating')
+    .where('review.product = :product', { product: review.product })
+    .getRawOne();
+
+  // Step 3: Update the product with the new average rating
+  await productRepository.update(review.product as any, { averageRating: avgRating });
   return savedreview;
 };
 
@@ -97,6 +119,8 @@ const updateReviewById = async (reviewId: number, updateBody: IReviewUpdate): Pr
  */
 const deleteReviewById = async (reviewId: number) => {
   const reviewRepository = AppDataSource.getRepository(Review);
+  const productRepository = AppDataSource.getRepository(Product);
+
   const review = await reviewRepository.findOne({
     where: { id: reviewId },
   });
@@ -104,6 +128,15 @@ const deleteReviewById = async (reviewId: number) => {
     throw new ApiError(httpStatus.NOT_FOUND, 'Review not found');
   }
   await reviewRepository.remove(review);
+  // Step 2: Calculate the new average rating for the product
+  const { avgRating } = await reviewRepository
+    .createQueryBuilder('review')
+    .select('COALESCE(AVG(review.rating), 0)', 'avgRating')
+    .where('review.product = :product', { product: review.product })
+    .getRawOne();
+
+  // Step 3: Update the product with the new average rating
+  await productRepository.update(review.product as any, { averageRating: avgRating });
   return review;
 };
 

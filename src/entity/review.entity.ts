@@ -12,13 +12,13 @@ export class Review extends CoreEntity {
   @ManyToOne(() => Product, (product) => product.reviews, { onDelete: 'CASCADE' })
   product: Product;
 
-  @ManyToOne(() => Order, (order) => order, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Order, (order) => order, { onDelete: 'CASCADE', nullable: true })
   order: Order;
 
   @Column({ type: 'simple-array', nullable: true })
   images: string[];
 
-  @Column({ type: 'int', width: 1 })
+  @Column({ type: 'numeric', width: 1 })
   rating: number; // Rating between 1-5
 
   @Column({ type: 'text', nullable: true })
