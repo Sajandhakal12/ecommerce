@@ -23,6 +23,16 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
 
   const where = [];
 
+  if (filter.status) {
+    where.push({
+      where: 'product.status = :status',
+      data: {
+        status: filter.status,
+      },
+    });
+    delete filter.status;
+  }
+
   if (filter.name) {
     // filter.name = { $regex: filter.name, $options: '' };
     where.push({
