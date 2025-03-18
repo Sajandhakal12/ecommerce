@@ -35,14 +35,20 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     try {
       const category = JSON.parse(filter.category);
       if (category.length > 0) filter.category = category.map((id: number) => ({ id }));
-    } catch (e) {}
+      else delete filter.category;
+    } catch (e) {
+      delete filter.category;
+    }
   }
 
   if (filter.brand) {
     try {
       const brand = JSON.parse(filter.category);
       if (brand.length > 0) filter.brand = In(brand);
-    } catch (e) {}
+      else delete filter.brand;
+    } catch (e) {
+      delete filter.brand;
+    }
   }
 
   if (filter.variation) {
@@ -63,7 +69,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
           .join(' AND ');
 
         filter.variation = Raw(() => conditions);
-      }
+      } else delete filter.variation;
     } catch (e) {
       delete filter.variation;
     }
