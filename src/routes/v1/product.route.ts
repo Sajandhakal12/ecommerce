@@ -177,9 +177,9 @@ export default router;
  *       - in: query
  *         name: category
  *         schema:
- *           type: integer
- *           minimum: 1
- *           default: 1
+ *           type: array
+ *           items:
+ *             type: integer
  *         description: category
  *     responses:
  *       "200":
