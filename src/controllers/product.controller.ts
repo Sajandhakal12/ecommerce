@@ -31,31 +31,42 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     delete filter.maxPrice;
   }
 
-  console.log(filter.category);
-
-  if (filter.category && filter.category.length > 0) {
-    filter.category = filter.category.map((id: number) => ({ id }));
+  if (filter.category) {
+    try {
+      const category = JSON.parse(filter.category);
+      if (category.length > 0) filter.category = category.map((id: number) => ({ id }));
+    } catch (e) {}
   }
 
-  if (filter.brand && filter.brand.length > 0) {
-    filter.brand = { id: In(filter.brand) };
+  if (filter.brand) {
+    try {
+      const brand = JSON.parse(filter.category);
+      if (brand.length > 0) filter.brand = In(brand);
+    } catch (e) {}
   }
 
-  if (filter.variation && filter.variation.length > 0) {
-    const conditions = filter.variation
-      .map(
-        ({ attribute, value }: any) => `
-    EXISTS (
-      SELECT 1 FROM jsonb_array_elements(variation) AS varElem
-      CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
-      WHERE varElem->>'attribute' = '${attribute}'
-      AND optElem->>'value' = '${value}'
-    )
-  `,
+  if (filter.variation) {
+    try {
+      const variation = JSON.parse(filter.variation);
+      if (variation.length > 0) {
+        const conditions = variation
+          .map(
+            ({ attribute, value }: any) => `
+      EXISTS (
+        SELECT 1 FROM jsonb_array_elements(variation) AS varElem
+        CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
+        WHERE varElem->>'attribute' = '${attribute}'
+        AND optElem->>'value' = '${value}'
       )
-      .join(' AND ');
+    `,
+          )
+          .join(' AND ');
 
-    filter.variation = Raw(() => conditions);
+        filter.variation = Raw(() => conditions);
+      }
+    } catch (e) {
+      delete filter.variation;
+    }
   }
 
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
