@@ -55,7 +55,6 @@ const getProducts = async (
   }
 
   queryBuilder = queryBuilder.leftJoinAndSelect('product.category', 'category');
-  queryBuilder = queryBuilder.leftJoinAndSelect('product.reviews', 'reviews');
   queryBuilder = queryBuilder.leftJoinAndSelect('product.brand', 'brand');
 
   if (sortBy) {
@@ -71,7 +70,6 @@ const getProducts = async (
   queryBuilder = queryBuilder.groupBy('product.id');
   queryBuilder = queryBuilder.addGroupBy('category.id');
   queryBuilder = queryBuilder.addGroupBy('brand.id');
-  queryBuilder = queryBuilder.addGroupBy('reviews.id');
 
   // Execute the query
   const [products, total] = await queryBuilder.getManyAndCount();
