@@ -20,32 +20,73 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     'minPrice',
     'status',
   ]);
+
+  const where = [];
+
   if (filter.name) {
     filter.name = { $regex: filter.name, $options: '' };
+    where.push({
+      where: 'product.name ILIKE :name',
+      data: {
+        name: `%${filter.name}%`,
+      },
+    });
   }
   if (filter.type === 'published') {
     filter.isPublished = true;
+
+    where.push({
+      where: 'product.isPublished = :isPublished',
+      data: {
+        isPublished: true,
+      },
+    });
     delete filter.type;
   } else if (filter.type === 'unpublished') {
     filter.isPublished = false;
+    where.push({
+      where: 'product.isPublished = :isPublished',
+      data: {
+        isPublished: false,
+      },
+    });
     delete filter.type;
   }
 
   if (filter.minPrice !== null && filter.minPrice !== undefined) {
     filter.salePrice = Raw((alias) => `${alias} >= :minPrice`, { minPrice: filter.minPrice });
+    where.push({
+      where: 'product.salePrice >= :minPrice',
+      data: {
+        minPrice: filter.minPrice,
+      },
+    });
     delete filter.minPrice;
   }
 
   if (filter.maxPrice !== null && filter.maxPrice !== undefined) {
     filter.salePrice = Raw((alias) => `${alias} <= :maxPrice`, { maxPrice: filter.maxPrice });
+    where.push({
+      where: 'product.salePrice <= :maxPrice',
+      data: {
+        maxPrice: filter.maxPrice,
+      },
+    });
     delete filter.maxPrice;
   }
 
   if (filter.category) {
     try {
       const category = JSON.parse(filter.category);
-      if (category.length > 0) filter.category = category.map((id: number) => ({ id }));
-      else delete filter.category;
+      if (category.length > 0) {
+        filter.category = category.map((id: number) => ({ id }));
+        filter.push({
+          where: 'product.categoryId IN (:...categoryIds)',
+          data: {
+            categoryIds: category.map((id: number) => id),
+          },
+        });
+      } else delete filter.category;
     } catch (e) {
       delete filter.category;
     }

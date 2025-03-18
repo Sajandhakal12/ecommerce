@@ -72,7 +72,7 @@ const getProductById = async (id: number): Promise<Product> => {
   const productRepository = AppDataSource.getRepository(Product);
   const product = await productRepository.findOne({
     where: { id },
-    relations: ['brand', 'category', 'relatedProducts', 'reviews'],
+    relations: ['brand', 'category', 'relatedProducts', 'reviews', 'questions'],
   });
   return product;
 };
