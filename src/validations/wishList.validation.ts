@@ -3,8 +3,8 @@ const Joi = require('joi');
 const getWishLists = {
   query: Joi.object().keys({
     sortBy: Joi.string(),
-    limit: Joi.number().integer(),
-    page: Joi.number().integer(),
+    limit: Joi.number().integer().default(10),
+    page: Joi.number().integer().default(1),
     user: Joi.number(),
   }),
 };

@@ -3,8 +3,8 @@ const Joi = require('joi');
 const getProducts = {
   query: Joi.object().keys({
     sortBy: Joi.string(),
-    limit: Joi.number().integer(),
-    page: Joi.number().integer(),
+    limit: Joi.number().integer().default(10),
+    page: Joi.number().integer().default(1),
     type: Joi.string().valid('all', 'published', 'unpublished'),
     name: Joi.string().allow(''),
     category: Joi.number(),
