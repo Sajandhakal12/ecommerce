@@ -14,6 +14,7 @@ const createCart = {
     user: Joi.number().required(),
     product: Joi.number().required(),
     quantity: Joi.number().required(),
+    variation: Joi.object(),
   }),
 };
 
@@ -21,13 +22,6 @@ const getCart = {
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
-};
-
-const updateCart = {
-  params: Joi.object().keys({
-    id: Joi.number().required(),
-  }),
-  body: Joi.object().keys({ user: Joi.number() }).min(1),
 };
 
 const deleteCart = {
@@ -40,6 +34,5 @@ export default {
   getCarts,
   createCart,
   getCart,
-  updateCart,
   deleteCart,
 };

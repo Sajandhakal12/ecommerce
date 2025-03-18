@@ -84,6 +84,7 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
     cartItem.quantity = cartBody.quantity;
     cartItem.price = product.salePrice;
     cartItem.total = cartItem.quantity * cartItem.price;
+    cartItem.variation = cartBody.variation;
 
     cart.items.push(cartItem);
   }
