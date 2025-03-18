@@ -7,7 +7,7 @@ const getProducts = {
     page: Joi.number().integer().default(1),
     type: Joi.string().valid('all', 'published', 'unpublished'),
     name: Joi.string().allow(''),
-    category: Joi.number(),
+    category: Joi.array().items(Joi.number()),
     vendor: Joi.number(),
     brand: Joi.number(),
     maxPrice: Joi.number(),
