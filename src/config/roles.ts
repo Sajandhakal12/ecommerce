@@ -147,6 +147,14 @@ const allRoles: any = {
         req.body.customer = req.user.id;
         return true;
       },
+      'getAll:cart': (req: Request) => {
+        req.query.user = req.user.id as any;
+        return true;
+      },
+      'getAll:wishList': (req: Request) => {
+        req.query.user = req.user.id as any;
+        return true;
+      },
     },
   },
 };
