@@ -34,7 +34,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   console.log(filter.category);
 
   if (filter.category && filter.category.length > 0) {
-    filter.category = { id: In(filter.category) };
+    filter.category = filter.category.map((id: number) => ({ id }));
   }
 
   if (filter.brand && filter.brand.length > 0) {
