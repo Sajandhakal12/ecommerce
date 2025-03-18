@@ -12,7 +12,8 @@ const getBrands = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name', 'type']);
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
-  }
+  } else delete filter.name;
+
   if (filter.type === 'published') {
     filter.isPublished = true;
   } else if (filter.type === 'unpublished') {
