@@ -34,11 +34,11 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   console.log(filter.category);
 
   if (filter.category && filter.category.length > 0) {
-    filter.category = In(filter.category);
+    filter.category = { id: In(filter.category) };
   }
 
   if (filter.brand && filter.brand.length > 0) {
-    filter.brand = In(filter.brand);
+    filter.brand = { id: In(filter.brand) };
   }
 
   if (filter.variation && filter.variation.length > 0) {
@@ -54,8 +54,6 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   `,
       )
       .join(' AND ');
-
-    console.log(conditions);
 
     filter.variation = Raw(() => conditions);
   }
