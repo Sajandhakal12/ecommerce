@@ -12,7 +12,6 @@ import menuRoute from './menu.route';
 import blogRoute from './blog.route';
 import testimonialRoute from './testimonial.route';
 import questionRoute from './question.route';
-import config from '../../config/config';
 import cartRoute from './cart.route';
 import fileUploadRoute from './fileupload.route';
 import privacyPolicyRoute from './privacyPolicy.route';
@@ -20,6 +19,7 @@ import wishListRoute from './wishList.route';
 import collectionRoute from './collection.route';
 import orderRoute from './order.route';
 import reviewRoute from './review.route';
+import configRoute from './config.route';
 
 const router = express.Router();
 
@@ -99,6 +99,10 @@ const defaultRoutes = [
   {
     path: '/review',
     route: reviewRoute,
+  },
+  {
+    path: '/config',
+    route: configRoute,
   },
 ];
 

@@ -1,0 +1,23 @@
+import { Entity, Column } from 'typeorm';
+import { CoreEntity } from './coreEntity.entity';
+
+@Entity()
+export class Config extends CoreEntity {
+  @Column({ type: 'text', nullable: true })
+  copyrightText: string;
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  logoUrl: string;
+
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  phoneNumber: string;
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  email: string;
+
+  @Column({ type: 'json', nullable: true })
+  socialMediaLinks: { name: string; url: string; icon: string }[];
+
+  @Column({ type: 'json', nullable: true })
+  quickLinks: { label: string; url: string }[];
+}
