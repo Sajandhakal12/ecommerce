@@ -102,11 +102,7 @@ const allRoles: any = {
       'update:privacyPolicy',
       'delete:privacyPolicy',
 
-      'getAll:socialMedia',
-      'create:socialMedia',
-      'get:socialMedia',
-      'update:socialMedia',
-      'delete:socialMedia',
+      'create:config',
     ],
     dynamic: {},
   },
