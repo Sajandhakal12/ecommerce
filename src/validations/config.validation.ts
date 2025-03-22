@@ -6,8 +6,24 @@ const createConfig = {
     logoUrl: Joi.string(),
     phoneNumber: Joi.string(),
     email: Joi.string(),
-    socialMediaLinks: Joi.array(),
-    quickLinks: Joi.array(),
+    socialMediaLinks: Joi.array().items(
+      Joi.object({
+        name: Joi.string(),
+        url: Joi.string(),
+        icon: Joi.string(),
+      }),
+    ),
+    quickLinks: Joi.array().items(Joi.object({ label: Joi.string(), url: Joi.string() })),
+    heroSection: Joi.array().items(
+      Joi.object({
+        backgroundImage: Joi.string(),
+        image: Joi.string(),
+        title: Joi.string(),
+        subTitle: Joi.string(),
+        link: Joi.string(),
+        buttonText: Joi.string(),
+      }),
+    ),
   }),
 };
 

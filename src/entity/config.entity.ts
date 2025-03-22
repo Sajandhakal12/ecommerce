@@ -20,4 +20,14 @@ export class Config extends CoreEntity {
 
   @Column({ type: 'json', nullable: true })
   quickLinks: { label: string; url: string }[];
+
+  @Column({ type: 'json', nullable: true })
+  heroSection: {
+    backgroundImage: string;
+    image: string;
+    title: string;
+    subTitle: string;
+    link: string;
+    buttonText: string;
+  }[];
 }
