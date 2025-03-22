@@ -1,7 +1,7 @@
 import { Entity, Column } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('coupon')
 export class Coupon extends CoreEntity {
   @Column({ unique: true })
   code: string;

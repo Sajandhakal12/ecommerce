@@ -1,12 +1,9 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
+import { Entity, Column, ManyToOne } from 'typeorm';
 import { Product } from './product.entity';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('wholeSalePrice')
 export class WholeSalePrice extends CoreEntity {
-  @PrimaryGeneratedColumn()
-  id: number;
-
   @ManyToOne(() => Product, (product) => product.wholeSalePrices, { onDelete: 'CASCADE' })
   product: Product;
 

@@ -1,7 +1,7 @@
 import { Entity, Column } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('page')
 export class Page extends CoreEntity {
   @Column({ unique: true })
   slug: string;

@@ -1,7 +1,7 @@
 import { Entity, Column } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 
-@Entity()
+@Entity('config')
 export class Config extends CoreEntity {
   @Column({ type: 'text', nullable: true })
   copyrightText: string;

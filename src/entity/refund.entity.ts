@@ -9,7 +9,7 @@ export enum RefundStatus {
   COMPLETED = 'completed',
 }
 
-@Entity()
+@Entity('refund')
 export class Refund extends CoreEntity {
   //   @ManyToOne(() => Payment, (payment) => payment.refunds, { onDelete: 'CASCADE' })
   //   payment: Payment;
