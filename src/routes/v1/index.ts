@@ -20,6 +20,7 @@ import collectionRoute from './collection.route';
 import orderRoute from './order.route';
 import reviewRoute from './review.route';
 import configRoute from './config.route';
+import pageRoute from './page.route';
 
 const router = express.Router();
 
@@ -103,6 +104,10 @@ const defaultRoutes = [
   {
     path: '/config',
     route: configRoute,
+  },
+  {
+    path: '/page',
+    route: pageRoute,
   },
 ];
 

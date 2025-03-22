@@ -103,6 +103,12 @@ const allRoles: any = {
       'delete:privacyPolicy',
 
       'create:config',
+
+      'getAll:page',
+      'create:page',
+      'get:page',
+      'update:page',
+      'delete:page',
     ],
     dynamic: {},
   },

@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { Column, Entity } from 'typeorm';
 import { IAttribute, AttributeType } from '../interfaces';
 import { CoreEntity } from './coreEntity.entity';
 

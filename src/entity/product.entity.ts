@@ -1,4 +1,4 @@
-import { BeforeInsert, BeforeUpdate, Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { IProduct } from '../interfaces';
 import { Brand } from './brand.entity';
 import { Category } from './category.entity';
@@ -9,6 +9,7 @@ import { Collection } from './collection.entity';
 import { Order } from './order.entity';
 import { Review } from './review.entity';
 import { Menu } from './menu.entity';
+import { WholeSalePrice } from './wholeSalePrice.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
@@ -108,6 +109,9 @@ export class Product extends CoreEntity implements IProduct {
 
   @Column('decimal', { precision: 10, scale: 2, nullable: true })
   averageRating: number;
+
+  @OneToMany(() => WholeSalePrice, (tier) => tier.product, { cascade: true })
+  wholeSalePrices: WholeSalePrice[];
 
   // type: Type;
   // type_id: number;

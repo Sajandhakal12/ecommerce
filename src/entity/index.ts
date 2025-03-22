@@ -19,6 +19,8 @@ import { Order } from './order.entity';
 import { OrderStatus } from './orderStatus.entity';
 import { Review } from './review.entity';
 import { Config } from './config.entity';
+import { Page } from './page.entity';
+import { WholeSalePrice } from './wholeSalePrice.entity';
 
 export default {
   User,
@@ -42,6 +44,8 @@ export default {
   OrderStatus,
   Review,
   Config,
+  Page,
+  WholeSalePrice,
 };
 
 export {
@@ -66,4 +70,6 @@ export {
   OrderStatus,
   Review,
   Config,
+  Page,
+  WholeSalePrice,
 };
