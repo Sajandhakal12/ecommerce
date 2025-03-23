@@ -10,6 +10,6 @@ export class WholeSalePrice extends CoreEntity {
   @Column()
   minQuantity: number;
 
-  @Column('decimal', { precision: 10, scale: 2 })
+  @Column('decimal', { precision: 10, scale: 2, default: 0 })
   price: number;
 }

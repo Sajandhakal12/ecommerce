@@ -9,7 +9,7 @@ import { Collection } from './collection.entity';
 import { Order } from './order.entity';
 import { Review } from './review.entity';
 import { Menu } from './menu.entity';
-import { WholeSalePrice } from './wholeSalePrice.entity';
+import { WholeSalePrice } from './wholesalePrice.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
