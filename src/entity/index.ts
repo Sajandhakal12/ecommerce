@@ -20,7 +20,7 @@ import { OrderStatus } from './orderStatus.entity';
 import { Review } from './review.entity';
 import { Config } from './config.entity';
 import { Page } from './page.entity';
-import { WholeSalePrice } from './wholeSalePrice.entity';
+import { WholeSalePrice } from './wholesalePrice.entity';
 
 export default {
   User,
