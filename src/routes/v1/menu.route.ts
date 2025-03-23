@@ -117,6 +117,11 @@ export default router;
  *           minimum: 1
  *           default: 1
  *         description: Page number
+ *       - in: query
+ *         name: parent
+ *         schema:
+ *           type: boolean
+ *         description: parent
  *     responses:
  *       "200":
  *         description: OK
