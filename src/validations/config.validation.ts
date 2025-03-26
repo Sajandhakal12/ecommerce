@@ -20,7 +20,7 @@ const createConfig = {
           .items(
             Joi.object({
               label: Joi.string().required(),
-              url: Joi.string().uri().required(),
+              url: Joi.string().required(),
             }),
           )
           .required(),
