@@ -5,7 +5,6 @@ export interface IProduct {
   id: number;
   name: string;
   price: number;
-  description: string;
   quantity: number;
   slug: string;
   brand: number;
@@ -18,7 +17,6 @@ export interface IProduct {
 export interface IProductUpdate {
   name?: string;
   price?: number;
-  description?: string;
   quantity?: number;
   slug?: string;
   brand?: number;
