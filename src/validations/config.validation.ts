@@ -13,7 +13,19 @@ const createConfig = {
         icon: Joi.string(),
       }),
     ),
-    quickLinks: Joi.array().items(Joi.object({ label: Joi.string(), url: Joi.string() })),
+    quickLinks: Joi.array().items(
+      Joi.object({
+        name: Joi.string().required(),
+        lists: Joi.array()
+          .items(
+            Joi.object({
+              label: Joi.string().required(),
+              url: Joi.string().uri().required(),
+            }),
+          )
+          .required(),
+      }),
+    ),
     heroSection: Joi.array().items(
       Joi.object({
         backgroundImage: Joi.string(),

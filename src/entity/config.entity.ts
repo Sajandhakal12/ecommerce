@@ -19,7 +19,7 @@ export class Config extends CoreEntity {
   socialMediaLinks: { name: string; url: string; icon: string }[];
 
   @Column({ type: 'json', nullable: true })
-  quickLinks: { label: string; url: string }[];
+  quickLinks: { name: string; lists: { label: string; url: string }[] }[];
 
   @Column({ type: 'json', nullable: true })
   heroSection: {
