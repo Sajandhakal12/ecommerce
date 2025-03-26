@@ -23,7 +23,7 @@ export class Product extends CoreEntity implements IProduct {
   salePrice: number;
 
   @Column({ type: 'jsonb', nullable: true })
-  descriptions: { title: string; content: string }[];
+  description: { title: string; content: string }[];
 
   @Column()
   quantity: number;
