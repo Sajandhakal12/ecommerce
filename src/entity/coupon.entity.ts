@@ -21,6 +21,6 @@ export class Coupon extends CoreEntity {
   @Column('int', { default: 1 })
   maxUsagePerUser: number;
 
-  @Column({ type: 'timestamp', nullable: true })
-  expiresAt: Date | null;
+  @Column({ nullable: true })
+  expiresAt: string | null;
 }

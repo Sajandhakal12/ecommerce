@@ -6,7 +6,7 @@ export interface ICoupon {
   minPurchaseAmount: number;
   maxUsage: number;
   maxUsagePerUser: number;
-  expiresAt: Date | null;
+  expiresAt: string | null;
 }
 
 export interface ICouponUpdate {
@@ -16,5 +16,5 @@ export interface ICouponUpdate {
   minPurchaseAmount?: number;
   maxUsage?: number;
   maxUsagePerUser?: number;
-  expiresAt?: Date | null;
+  expiresAt?: string | null;
 }

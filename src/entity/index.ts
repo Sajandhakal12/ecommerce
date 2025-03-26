@@ -22,6 +22,7 @@ import { Config } from './config.entity';
 import { Page } from './page.entity';
 import { WholeSalePrice } from './wholesalePrice.entity';
 import { OrderItem } from './orderItems.entity';
+import { Coupon } from './coupon.entity';
 
 export default {
   User,
@@ -48,6 +49,7 @@ export default {
   Page,
   WholeSalePrice,
   OrderItem,
+  Coupon,
 };
 
 export {
@@ -75,4 +77,5 @@ export {
   Page,
   WholeSalePrice,
   OrderItem,
+  Coupon,
 };

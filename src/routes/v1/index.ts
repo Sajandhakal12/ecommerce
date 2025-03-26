@@ -21,6 +21,7 @@ import orderRoute from './order.route';
 import reviewRoute from './review.route';
 import configRoute from './config.route';
 import pageRoute from './page.route';
+import couponRoute from './coupon.route';
 
 const router = express.Router();
 
@@ -108,6 +109,10 @@ const defaultRoutes = [
   {
     path: '/page',
     route: pageRoute,
+  },
+  {
+    path: '/coupon',
+    route: couponRoute,
   },
 ];
 

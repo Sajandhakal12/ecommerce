@@ -19,6 +19,7 @@ import { IPrivacyPolicy, IPrivacyPolicyUpdate } from './IPrivacyPolicy';
 import { PaymentGatewayType, OrderStatusType, PaymentStatusType, IOrder, IOrderUpdate } from './IOrder';
 import { IReview, IReviewUpdate } from './IReview';
 import { IPage, IPageUpdate } from './IPage';
+import { ICoupon, ICouponUpdate } from './ICoupon';
 
 export {
   IUser,
@@ -66,4 +67,6 @@ export {
   IReviewUpdate,
   IPage,
   IPageUpdate,
+  ICoupon,
+  ICouponUpdate,
 };
