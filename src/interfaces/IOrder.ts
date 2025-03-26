@@ -37,7 +37,6 @@ export interface IOrderStatus {
 export interface IOrder {
   id: number;
   customer: User;
-  products: Product[];
   orderStatus: IOrderStatus[];
   paymentStatus: string;
   paymentGateway: string;

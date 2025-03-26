@@ -6,10 +6,10 @@ import { Question } from './question.entity';
 import { CoreEntity } from './coreEntity.entity';
 import { Wishlist } from './wishlist.entity';
 import { Collection } from './collection.entity';
-import { Order } from './order.entity';
 import { Review } from './review.entity';
 import { Menu } from './menu.entity';
 import { WholeSalePrice } from './wholesalePrice.entity';
+import { OrderItem } from './orderItems.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
@@ -92,9 +92,6 @@ export class Product extends CoreEntity implements IProduct {
   @ManyToMany(() => Collection, (collection) => collection.products)
   collections: Collection[];
 
-  @ManyToMany(() => Order, (order) => order.products)
-  orders: Order[];
-
   @OneToMany(() => Review, (review) => review.product)
   reviews: Review[];
 
@@ -112,6 +109,9 @@ export class Product extends CoreEntity implements IProduct {
 
   @OneToMany(() => WholeSalePrice, (tier) => tier.product, { cascade: true })
   wholeSalePrices: WholeSalePrice[];
+
+  @OneToMany(() => OrderItem, (orderItem) => orderItem.product, { cascade: true })
+  orderItems: OrderItem[];
 
   // type: Type;
   // type_id: number;

@@ -1,9 +1,9 @@
-import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
 import { IOrder, PaymentGatewayType, PaymentStatusType } from '../interfaces';
 import { User } from './user.entity';
 import { OrderStatus } from './orderStatus.entity';
-import { Product } from './product.entity';
+import { OrderItem } from './orderItems.entity';
 
 @Entity('order')
 export class Order extends CoreEntity implements IOrder {
@@ -43,9 +43,8 @@ export class Order extends CoreEntity implements IOrder {
   @Column({ nullable: true })
   deliveryFee?: number;
 
-  @ManyToMany(() => Product, (product) => product.orders, { onDelete: 'CASCADE' })
-  @JoinTable()
-  products: Product[];
+  @OneToMany(() => OrderItem, (orderItem) => orderItem.order, { cascade: true })
+  orderItems: OrderItem[];
 
   @Column({ nullable: true })
   billingAddress: String;
