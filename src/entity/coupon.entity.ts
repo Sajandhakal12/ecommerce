@@ -15,6 +15,9 @@ export class Coupon extends CoreEntity {
   @Column('decimal', { precision: 10, scale: 2, default: 0 })
   minPurchaseAmount: number;
 
+  @Column('decimal', { precision: 10, scale: 2, default: 0 })
+  maxPurchaseAmount: number;
+
   @Column('int', { default: 1 })
   maxUsage: number;
 
