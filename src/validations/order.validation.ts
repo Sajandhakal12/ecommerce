@@ -1,4 +1,4 @@
-import { OrderStatusType, PaymentGatewayType } from 'src/interfaces';
+import { OrderStatusType, PaymentGatewayType } from '../interfaces';
 
 const Joi = require('joi');
 
