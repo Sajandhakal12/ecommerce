@@ -1,5 +1,5 @@
 import { status as httpStatus } from 'http-status';
-import { Order, OrderStatus } from '../entity';
+import { Coupon, Order, OrderItem, OrderStatus, Product } from '../entity';
 import ApiError from '../utils/ApiError';
 import { IOrder, IOrderUpdate, OrderStatusType } from '../interfaces';
 import { AppDataSource } from '../db';
@@ -52,9 +52,53 @@ const getOrders = async (
  * @returns {Promise<Order>}
  */
 const createOrder = async (orderBody: any): Promise<IOrder> => {
-  const userRepository = AppDataSource.getRepository(Order);
+  const orderRepository = AppDataSource.getRepository(Order);
+  // const orderItemRepository = AppDataSource.getRepository(OrderItem);
+  const productRepository = AppDataSource.getRepository(Product);
   const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
+  const couponRepository = AppDataSource.getRepository(Coupon);
   const order = new Order();
+
+  let totalAmount = 0;
+  let discountAmount = 0;
+  let finalAmount = 0;
+  let orderItems = [];
+  for (const item of orderBody.products) {
+    const product = await productRepository.findOne({ where: { id: item.productId } });
+
+    if (!product) {
+      throw new Error(`Product with ID ${item.productId} not found`);
+    }
+
+    const productTotal = product.price * item.quantity;
+    totalAmount += productTotal;
+
+    const orderItem = new OrderItem();
+    orderItem.order = order;
+    orderItem.product = product;
+    orderItem.quantity = item.quantity;
+    orderItem.unitPrice = product.price;
+    orderItem.total = productTotal;
+    orderItems.push(orderItem);
+  }
+  orderBody.orderItems = orderItems;
+
+  // Apply coupon discount if provided
+  if (orderBody.coupon) {
+    const coupon = await couponRepository.findOne({ where: { id: orderBody.coupon } });
+
+    if (coupon) {
+      if (coupon.discountAmount) {
+        discountAmount = coupon.discountAmount;
+      } else if (coupon.discountPercentage) {
+        discountAmount = (totalAmount * coupon.discountPercentage) / 100;
+      }
+    }
+  }
+
+  // Final amount calculation
+  finalAmount = totalAmount - discountAmount + (orderBody.deliveryFee || 0);
+
   if (orderBody.orderStatus) {
     const orderStatus = new OrderStatus();
     orderStatus.name = orderBody.orderStatus;
@@ -67,7 +111,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   }
 
   Object.assign(order, orderBody);
-  await userRepository.save(order);
+  await orderRepository.save(order);
 
   return order;
 };

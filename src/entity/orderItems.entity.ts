@@ -13,9 +13,6 @@ export class OrderItem extends CoreEntity {
   @JoinColumn({ name: 'product_id' })
   product: Product;
 
-  @Column()
-  productId: number;
-
   @Column({ type: 'integer' })
   quantity: number;
 

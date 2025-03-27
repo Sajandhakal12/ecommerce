@@ -1,3 +1,5 @@
+import { OrderStatusType, PaymentGatewayType } from 'src/interfaces';
+
 const Joi = require('joi');
 
 const getOrders = {
@@ -10,18 +12,31 @@ const getOrders = {
 
 const createOrder = {
   body: Joi.object().keys({
-    customer: Joi.number().required(),
-    paymentStatus: Joi.string().required(),
-    amount: Joi.number().required(),
-    paidTotal: Joi.number().required(),
-    paymentGateway: Joi.string().required(),
-    coupon: Joi.number(),
-    shop: Joi.number(),
-    discount: Joi.number(),
-    deliveryFee: Joi.number(),
-    products: Joi.array(),
-    billingAddress: Joi.string(),
-    orderStatus: Joi.string(),
+    customer: Joi.number().required(), // Assuming customer is stored as a user ID
+    amount: Joi.number().positive().required(),
+    paidTotal: Joi.number().positive().required(),
+    paymentId: Joi.string().optional().allow(null),
+    paymentGateway: Joi.string()
+      .valid(...Object.values(PaymentGatewayType))
+      .required(),
+    coupon: Joi.number().optional().allow(null),
+    shop: Joi.number().optional().allow(null),
+    discount: Joi.number().min(0).optional().allow(null),
+    deliveryFee: Joi.number().min(0).optional().allow(null),
+    products: Joi.array()
+      .items(
+        Joi.object({
+          productId: Joi.number().required(),
+          quantity: Joi.number().min(1).required(),
+          selectedVariation: Joi.object().optional(), // If product variations exist
+        }),
+      )
+      .min(1)
+      .required(),
+    billingAddress: Joi.string().optional().allow(null),
+    orderStatus: Joi.string()
+      .valid(...Object.values(OrderStatusType))
+      .required(),
   }),
 };
 
@@ -37,18 +52,27 @@ const updateOrder = {
   }),
   body: Joi.object()
     .keys({
-      customer: Joi.number(),
-      paymentStatus: Joi.string(),
-      amount: Joi.number(),
-      paidTotal: Joi.number(),
-      paymentGateway: Joi.string(),
-      coupon: Joi.number(),
-      shop: Joi.number(),
-      discount: Joi.number(),
-      deliveryFee: Joi.number(),
-      products: Joi.array(),
-      billingAddress: Joi.string(),
-      orderStatus: Joi.string(),
+      customer: Joi.number().required(),
+      amount: Joi.number().positive().required(),
+      paidTotal: Joi.number().positive().required(),
+      paymentId: Joi.string().optional().allow(null),
+      paymentGateway: Joi.string().valid('CASH_ON_DELIVERY', 'CREDIT_CARD', 'PAYPAL').required(),
+      coupon: Joi.number().optional().allow(null),
+      shop: Joi.number().optional().allow(null),
+      discount: Joi.number().min(0).optional().allow(null),
+      deliveryFee: Joi.number().min(0).optional().allow(null),
+      products: Joi.array()
+        .items(
+          Joi.object({
+            product: Joi.number().required(),
+            quantity: Joi.number().min(1).required(),
+            variation: Joi.object().optional(),
+          }),
+        )
+        .min(1)
+        .required(),
+      billingAddress: Joi.string().optional().allow(null),
+      orderStatus: Joi.string().required(),
     })
     .min(1),
 };
