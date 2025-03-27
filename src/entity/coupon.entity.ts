@@ -25,5 +25,8 @@ export class Coupon extends CoreEntity {
   maxUsagePerUser: number;
 
   @Column({ nullable: true })
+  activeFrom: string;
+
+  @Column({ nullable: true })
   expiresAt: string | null;
 }

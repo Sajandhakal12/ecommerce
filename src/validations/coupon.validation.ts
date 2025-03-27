@@ -18,6 +18,7 @@ const createCoupon = {
     maxPurchaseAmount: Joi.number(),
     maxUsage: Joi.number(),
     maxUsagePerUser: Joi.number(),
+    activeFrom: Joi.string(),
     expiresAt: Joi.string(),
   }),
 };
@@ -41,6 +42,7 @@ const updateCoupon = {
       maxPurchaseAmount: Joi.number(),
       maxUsage: Joi.number(),
       maxUsagePerUser: Joi.number(),
+      activeFrom: Joi.string(),
       expiresAt: Joi.string(),
     })
     .min(1),
