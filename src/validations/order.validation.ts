@@ -23,7 +23,7 @@ const createOrder = {
     shop: Joi.number().optional().allow(null),
     discount: Joi.number().min(0).optional().allow(null),
     deliveryFee: Joi.number().min(0).optional().allow(null),
-    products: Joi.array()
+    orderItems: Joi.array()
       .items(
         Joi.object({
           product: Joi.number().required(),
