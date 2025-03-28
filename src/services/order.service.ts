@@ -70,14 +70,14 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
       throw new Error(`Product with ID ${item.productId} not found`);
     }
 
-    const productTotal = product.price * item.quantity;
+    const productTotal = product.salePrice * (item.quantity || 1);
     totalAmount += productTotal;
 
     const orderItem = new OrderItem();
     orderItem.order = order;
     orderItem.product = product;
-    orderItem.quantity = item.quantity;
-    orderItem.unitPrice = product.price;
+    orderItem.quantity = item.quantity || 1;
+    orderItem.unitPrice = product.salePrice || 0;
     orderItem.total = productTotal;
     orderItems.push(orderItemRepository.save(orderItem));
   }
