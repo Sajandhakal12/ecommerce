@@ -53,7 +53,7 @@ const getOrders = async (
  */
 const createOrder = async (orderBody: any): Promise<IOrder> => {
   const orderRepository = AppDataSource.getRepository(Order);
-  // const orderItemRepository = AppDataSource.getRepository(OrderItem);
+  const orderItemRepository = AppDataSource.getRepository(OrderItem);
   const productRepository = AppDataSource.getRepository(Product);
   const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
   const couponRepository = AppDataSource.getRepository(Coupon);
@@ -79,9 +79,10 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
     orderItem.quantity = item.quantity;
     orderItem.unitPrice = product.price;
     orderItem.total = productTotal;
-    orderItems.push(orderItem);
+    orderItems.push(orderItemRepository.save(orderItem));
   }
-  orderBody.orderItems = orderItems;
+  await Promise.all(orderItems);
+  // orderBody.orderItems = orderItems;
 
   // Apply coupon discount if provided
   if (orderBody.coupon) {
