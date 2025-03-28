@@ -35,7 +35,7 @@ const getOrders = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
-    relations: ['customer', 'products', 'orderStatus'],
+    relations: ['customer', 'orderItems.product', 'orderStatus'],
   });
   return {
     results: orders,
@@ -53,7 +53,7 @@ const getOrders = async (
  */
 const createOrder = async (orderBody: any): Promise<IOrder> => {
   const orderRepository = AppDataSource.getRepository(Order);
-  const orderItemRepository = AppDataSource.getRepository(OrderItem);
+  // const orderItemRepository = AppDataSource.getRepository(OrderItem);
   const productRepository = AppDataSource.getRepository(Product);
   const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
   const couponRepository = AppDataSource.getRepository(Coupon);
@@ -130,7 +130,7 @@ const getOrderById = async (id: number): Promise<Order> => {
   const orderRepository = AppDataSource.getRepository(Order);
   const order = await orderRepository.findOne({
     where: { id },
-    relations: ['customer', 'products', 'orderStatus'],
+    relations: ['customer', 'orderItems.product', 'orderStatus'],
   });
   return order;
 };
