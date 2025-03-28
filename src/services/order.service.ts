@@ -82,7 +82,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
     console.log(orderItem);
     orderItems.push(orderItemRepository.save(orderItem));
   }
-  console.log(orderItems);
+  delete orderBody.orderItems;
   await Promise.all(orderItems);
   // orderBody.orderItems = orderItems;
 
