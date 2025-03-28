@@ -99,6 +99,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   // Final amount calculation
   finalAmount = totalAmount - discountAmount + (orderBody.deliveryFee || 0);
   order.amount = finalAmount;
+  order.paidTotal = 0;
 
   if (orderBody.orderStatus) {
     const orderStatus = new OrderStatus();
