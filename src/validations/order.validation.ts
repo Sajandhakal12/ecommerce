@@ -34,9 +34,7 @@ const createOrder = {
       .min(1)
       .required(),
     billingAddress: Joi.string().optional().allow(null),
-    orderStatus: Joi.string()
-      .valid(...Object.values(OrderStatusType))
-      .required(),
+    orderStatus: Joi.string().valid(...Object.values(OrderStatusType)),
   }),
 };
 
