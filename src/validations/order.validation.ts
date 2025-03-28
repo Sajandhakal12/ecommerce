@@ -13,8 +13,8 @@ const getOrders = {
 const createOrder = {
   body: Joi.object().keys({
     customer: Joi.number().required(), // Assuming customer is stored as a user ID
-    amount: Joi.number().positive().required(),
-    paidTotal: Joi.number().positive().required(),
+    // amount: Joi.number().positive().required(),
+    // paidTotal: Joi.number().positive().required(),
     paymentId: Joi.string().optional().allow(null),
     paymentGateway: Joi.string()
       .valid(...Object.values(PaymentGatewayType))
@@ -26,9 +26,9 @@ const createOrder = {
     products: Joi.array()
       .items(
         Joi.object({
-          productId: Joi.number().required(),
+          product: Joi.number().required(),
           quantity: Joi.number().min(1).required(),
-          selectedVariation: Joi.object().optional(), // If product variations exist
+          variation: Joi.object().optional(), // If product variations exist
         }),
       )
       .min(1)
