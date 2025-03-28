@@ -67,7 +67,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
     const product = await productRepository.findOne({ where: { id: item.productId } });
 
     if (!product) {
-      throw new Error(`Product with ID ${item.productId} not found`);
+      continue;
     }
 
     const productTotal = product.salePrice * (item.quantity || 1);
@@ -79,6 +79,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
     orderItem.quantity = item.quantity || 1;
     orderItem.unitPrice = product.salePrice || 0;
     orderItem.total = productTotal;
+    console.log(orderItem);
     orderItems.push(orderItemRepository.save(orderItem));
   }
   console.log(orderItems);
