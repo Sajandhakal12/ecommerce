@@ -74,16 +74,16 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
     totalAmount += productTotal;
 
     const orderItem = new OrderItem();
-    orderItem.order = order;
+    orderItem.order = order.id;
     orderItem.product = product;
     orderItem.quantity = item.quantity || 1;
     orderItem.unitPrice = product.salePrice || 0;
     orderItem.total = productTotal;
     console.log(orderItem);
-    orderItems.push(orderItemRepository.save(orderItem));
+    orderItems.push(orderItem);
   }
-  delete orderBody.orderItems;
-  await Promise.all(orderItems);
+  orderBody.orderItems = orderItems;
+  // await Promise.all(orderItems);
   // orderBody.orderItems = orderItems;
 
   // Apply coupon discount if provided

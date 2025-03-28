@@ -7,7 +7,7 @@ import { Order } from './order.entity';
 export class OrderItem extends CoreEntity {
   @ManyToOne(() => Order, (order) => order.orderItems, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'order_id' })
-  order: Order;
+  order: number;
 
   @ManyToOne(() => Product, (product) => product.orderItems, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'product_id' })
