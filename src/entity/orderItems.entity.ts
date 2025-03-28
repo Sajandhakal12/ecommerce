@@ -13,7 +13,7 @@ export class OrderItem extends CoreEntity {
   @JoinColumn({ name: 'product_id' })
   product: Product;
 
-  @Column({ type: 'integer' })
+  @Column({ type: 'integer', default: 1 })
   quantity: number;
 
   @Column({ type: 'jsonb', nullable: true })
