@@ -81,6 +81,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
     orderItem.total = productTotal;
     orderItems.push(orderItemRepository.save(orderItem));
   }
+  console.log(orderItems);
   await Promise.all(orderItems);
   // orderBody.orderItems = orderItems;
 
