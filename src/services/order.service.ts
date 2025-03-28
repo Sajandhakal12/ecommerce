@@ -75,6 +75,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
 
     const orderItem = new OrderItem();
     orderItem.order = order.id;
+    orderItem.variation = item.variation;
     orderItem.product = product;
     orderItem.quantity = item.quantity || 1;
     orderItem.unitPrice = product.salePrice || 0;
