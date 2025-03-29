@@ -119,7 +119,7 @@ const allRoles: any = {
     dynamic: {},
   },
   user: {
-    static: ['getUsers'],
+    static: ['getUsers', 'getAll:coupon', 'get:coupon'],
     dynamic: {
       'create:review': (req: Request) => {
         req.body.user = req.user.id;
@@ -151,10 +151,6 @@ const allRoles: any = {
       },
       'update:cart': (req: Request) => {
         req.body.user = req.user.id;
-        return true;
-      },
-      'delete:cart': (req: Request) => {
-        req.query.user = req.user.id.toString();
         return true;
       },
       'create:question': (req: Request) => {

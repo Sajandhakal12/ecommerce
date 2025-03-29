@@ -54,10 +54,17 @@ const deleteCoupon = {
   }),
 };
 
+const statusCheck = {
+  query: Joi.object().keys({
+    code: Joi.string().required(),
+  }),
+};
+
 export default {
   getCoupons,
   createCoupon,
   getCoupon,
   updateCoupon,
   deleteCoupon,
+  statusCheck,
 };

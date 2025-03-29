@@ -66,6 +66,14 @@ const getCouponById = async (id: number): Promise<Coupon> => {
   return coupon;
 };
 
+const getCouponByCode = async (code: string): Promise<Coupon> => {
+  const couponRepository = AppDataSource.getRepository(Coupon);
+  const coupon = await couponRepository.findOne({
+    where: { code },
+  });
+  return coupon;
+};
+
 /**
  * Update Coupon by id
  * @param {ObjectId} CouponId
@@ -108,4 +116,5 @@ export default {
   getCouponById,
   updateCouponById,
   deleteCouponById,
+  getCouponByCode,
 };

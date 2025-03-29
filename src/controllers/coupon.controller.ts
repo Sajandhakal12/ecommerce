@@ -48,6 +48,14 @@ const getCoupon = catchAsync(async (req: Request, res: Response) => {
   res.send({ data: coupon, message: 'coupon detail' });
 });
 
+const statusCheck = catchAsync(async (req: Request, res: Response) => {
+  const coupon = await couponService.getCouponByCode(req.query.code as string);
+  if (!coupon) {
+    throw new ApiError(httpStatus.NOT_FOUND, 'coupon not found!');
+  }
+  res.send({ data: coupon, message: 'coupon detail' });
+});
+
 const updateCoupon = catchAsync(async (req: Request, res: Response) => {
   const coupon = await couponService.updateCouponById(parseInt(req.params.id), {
     ...req.body,
