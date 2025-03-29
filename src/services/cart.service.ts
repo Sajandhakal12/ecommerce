@@ -53,7 +53,7 @@ const getCarts = async (
  */
 const createCart = async (cartBody: ICartCreate): Promise<any> => {
   const cartRepository = AppDataSource.getRepository(Cart);
-  // const cartItemRepository = AppDataSource.getRepository(CartItem);
+  const cartItemRepository = AppDataSource.getRepository(CartItem);
   const productRepository = AppDataSource.getRepository(Product);
 
   // Fetch the product
@@ -73,9 +73,15 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
   // Check if the product is already in the cart
   let cartItemIndex = cart.items.findIndex((item) => item.product.id === product.id);
   if (cartItemIndex !== -1) {
-    // Update quantity and total
-    cart.items[cartItemIndex].quantity = cartBody.quantity;
-    cart.items[cartItemIndex].total = cart.items[cartItemIndex].quantity * cart.items[cartItemIndex].price;
+    // If quantity is 0, remove the item
+    if (cartBody.quantity === 0) {
+      await cartItemRepository.delete(cart.items[cartItemIndex].id);
+      cart.items.splice(cartItemIndex, 1);
+    } else {
+      // Update quantity and total
+      cart.items[cartItemIndex].quantity = cartBody.quantity;
+      cart.items[cartItemIndex].total = cart.items[cartItemIndex].quantity * cart.items[cartItemIndex].price;
+    }
   } else {
     // Create a new cart item
     const cartItem = new CartItem();
