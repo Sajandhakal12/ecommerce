@@ -1,7 +1,7 @@
 import { Strategy as JwtStrategy, ExtractJwt } from 'passport-jwt';
 import config from './config';
 import { tokenTypes } from './tokens';
-import redisClient from '../redis-client';
+// import redisClient from '../redis-client';
 import { AppDataSource } from '../db';
 import { User } from '../entity';
 import { IUser } from '../interfaces';
@@ -24,8 +24,7 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
     }
 
     // let user;
-    let cache = false;
-    console.log('userInfo', payload);
+    // let cache = false;
 
     // const userInfo = await redisClient.get(payload.sub);
     // if (userInfo) {

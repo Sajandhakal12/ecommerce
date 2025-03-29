@@ -12,6 +12,8 @@ import { authLimiter } from './middlewares/rateLimiter';
 import routes from './routes/v1';
 import { errorConverter, errorHandler } from './middlewares/error';
 import ApiError from './utils/ApiError';
+import { googleStrategy } from './config/passportGoogle';
+import tokenService from './services/token.service';
 
 const app = express();
 
@@ -41,7 +43,9 @@ app.options('*', cors());
 
 // jwt authentication
 app.use(passport.initialize());
+// app.use(passport.session());
 passport.use('jwt', jwtStrategy);
+passport.use('google', googleStrategy);
 
 // limit repeated failed requests to auth endpoints
 if (config.env === 'production') {
@@ -50,6 +54,19 @@ if (config.env === 'production') {
 
 // v1 api routes
 app.use('/v1', routes);
+app.get('/auth/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
+app.get(
+  '/auth/google/callback',
+  passport.authenticate('google', { failureRedirect: '/login', session: false }),
+  async (req, res) => {
+    const tokens = await tokenService.generateAuthTokens(req.user);
+    console.log(tokens, 'user');
+
+    res.redirect(
+      `http://avatartechsolutions.com/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+    );
+  },
+);
 
 // send back a 404 error for any unknown api request
 app.use((req, res, next) => {

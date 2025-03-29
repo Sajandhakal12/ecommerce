@@ -25,6 +25,9 @@ const getCart = {
 };
 
 const deleteCart = {
+  query: Joi.object().keys({
+    user: Joi.number(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),

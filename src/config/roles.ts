@@ -153,6 +153,10 @@ const allRoles: any = {
         req.body.user = req.user.id;
         return true;
       },
+      'delete:cart': (req: Request) => {
+        req.query.user = req.user.id.toString();
+        return true;
+      },
       'create:question': (req: Request) => {
         req.body.customer = req.user.id;
         return true;

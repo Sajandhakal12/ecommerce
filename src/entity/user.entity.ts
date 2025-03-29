@@ -14,8 +14,14 @@ export class User extends CoreEntity implements IUser {
   @Column({ type: 'varchar', length: 255, unique: true })
   email: string;
 
-  @Column({ type: 'varchar', select: false, length: 255 })
+  @Column({ type: 'varchar', select: false, length: 255, nullable: true })
   password: string;
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  googleId: string;
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  image: string;
 
   @Column({ type: 'varchar', select: false, length: 255, nullable: true })
   tempPassword: string;

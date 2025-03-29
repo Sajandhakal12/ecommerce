@@ -82,7 +82,7 @@ const verifyToken = async (token: string, type: string): Promise<Token> => {
  * @param {User} user
  * @returns {Promise<Object>}
  */
-const generateAuthTokens = async (user: IUser): Promise<object> => {
+const generateAuthTokens = async (user: IUser): Promise<any> => {
   const accessTokenExpires = moment().add(config.jwt.accessExpirationMinutes, 'minutes');
   const accessToken = generateToken(user.id, accessTokenExpires, tokenTypes.ACCESS);
 
