@@ -90,7 +90,7 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
   }
 
   // Recalculate the total price of the cart
-  cart.totalPrice = cart.items.reduce((sum, item) => sum + item.total, 0);
+  cart.totalPrice = cart.items.reduce((sum, item) => sum + (+item.total || 0), 0);
 
   console.log(cart);
 
