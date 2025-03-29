@@ -16,6 +16,7 @@ const getMenus = catchAsync(async (req: Request, res: Response) => {
 
   if (filter.parent) {
     filter.parent = null;
+    delete filter.parent;
   }
 
   if (filter.type === 'published') {
