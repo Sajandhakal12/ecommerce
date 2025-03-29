@@ -82,7 +82,7 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
     cartItem.cart = cart.id;
     cartItem.product = product;
     cartItem.quantity = cartBody.quantity;
-    cartItem.price = product.salePrice;
+    cartItem.price = product.salePrice || 0;
     cartItem.total = cartItem.quantity * cartItem.price;
     cartItem.variation = cartBody.variation;
 
@@ -91,6 +91,8 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
 
   // Recalculate the total price of the cart
   cart.totalPrice = cart.items.reduce((sum, item) => sum + item.total, 0);
+
+  console.log(cart);
 
   // Save the cart and items
   const savedCart = await cartRepository.save(cart);

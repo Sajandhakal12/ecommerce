@@ -80,7 +80,6 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
     orderItem.quantity = item.quantity || 1;
     orderItem.unitPrice = product.salePrice || 0;
     orderItem.total = productTotal;
-    console.log(orderItem);
     orderItems.push(orderItem);
   }
   orderBody.orderItems = orderItems;
@@ -104,6 +103,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   finalAmount = totalAmount - discountAmount + (orderBody.deliveryFee || 0);
   order.amount = finalAmount;
   order.paidTotal = 0;
+  order.discount = discountAmount;
 
   if (orderBody.orderStatus) {
     const orderStatus = new OrderStatus();
