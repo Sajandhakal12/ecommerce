@@ -9,7 +9,7 @@ import { ILike } from 'typeorm';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getOrders = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name']);
+  const filter = pick(req.query, ['name', 'customer']);
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
   }

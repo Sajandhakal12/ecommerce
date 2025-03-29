@@ -1,3 +1,4 @@
+import { custom } from 'joi';
 import { OrderStatusType, PaymentGatewayType } from '../interfaces';
 
 const Joi = require('joi');
@@ -7,6 +8,7 @@ const getOrders = {
     sortBy: Joi.string(),
     limit: Joi.number().integer().default(10),
     page: Joi.number().integer().default(1),
+    customer: Joi.number(),
   }),
 };
 
