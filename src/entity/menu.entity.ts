@@ -12,7 +12,7 @@ export class Menu extends CoreEntity implements IMenu {
   link: string;
 
   @ManyToOne(() => Menu, (menu) => menu.children, { nullable: true, onDelete: 'CASCADE' })
-  parent: Menu;
+  parent: Menu | null;
 
   @OneToMany(() => Menu, (menu) => menu.parent)
   children: Menu[];
