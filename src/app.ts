@@ -63,7 +63,7 @@ app.get(
     console.log(tokens, 'user');
 
     res.redirect(
-      `http://avatartechsolutions.com/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+      `http://localhost:3000/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
     );
   },
 );
