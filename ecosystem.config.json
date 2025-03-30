@@ -25,7 +25,7 @@
     },
     {
       "name": "nextjs-app",
-      "script": "dist/standalone/server.js",
+      "script": "./server.js",
       "cwd": "dist/standalone",
       "instances": 1,
       "autorestart": true,
