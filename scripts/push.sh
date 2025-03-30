@@ -19,6 +19,8 @@ git_push() {
         git pull origin master
         source ~/.nvm/nvm.sh
         npx pm2 restart all
+        systemctl restart nginx
+
 EOF
 
     echo "✅ Changes pushed successfully!"
