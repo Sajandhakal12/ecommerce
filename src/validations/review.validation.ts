@@ -20,12 +20,18 @@ const createReview = {
 };
 
 const getReview = {
+  query: Joi.object().keys({
+    user: Joi.number(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
 };
 
 const updateReview = {
+  query: Joi.object().keys({
+    user: Joi.number(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
@@ -42,6 +48,9 @@ const updateReview = {
 };
 
 const deleteReview = {
+  query: Joi.object().keys({
+    user: Joi.number(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),

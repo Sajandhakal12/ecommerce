@@ -12,10 +12,7 @@ router
   .get(auth('getAll:cart'), validate(cartValidation.getCarts), cartController.getCarts)
   .post(auth('create:cart'), validate(cartValidation.createCart), cartController.createCart);
 
-router
-  .route('/:id')
-  .get(auth('get:cart'), validate(cartValidation.getCart), cartController.getCart)
-  .delete(auth('delete:cart'), validate(cartValidation.deleteCart), cartController.deleteCart);
+router.route('/:id').get(auth('get:cart'), validate(cartValidation.getCart), cartController.getCart);
 
 export default router;
 

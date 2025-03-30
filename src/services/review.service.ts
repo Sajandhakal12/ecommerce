@@ -74,10 +74,19 @@ const createReview = async (reviewBody: IReview): Promise<IReview> => {
  * @param {ObjectId} id
  * @returns {Promise<Review>}
  */
-const getReviewById = async (id: number): Promise<Review> => {
+const getReviewById = async (id: number, user?: any): Promise<Review> => {
   const reviewRepository = AppDataSource.getRepository(Review);
+
+  const filter: any = {
+    id,
+  };
+
+  if (user) {
+    filter.user = { id: user };
+  }
+
   const review = await reviewRepository.findOne({
-    where: { id },
+    where: filter,
   });
   return review;
 };
@@ -88,12 +97,20 @@ const getReviewById = async (id: number): Promise<Review> => {
  * @param {Object} updateBody
  * @returns {Promise<Review>}
  */
-const updateReviewById = async (reviewId: number, updateBody: IReviewUpdate): Promise<IReview> => {
+const updateReviewById = async (reviewId: number, updateBody: IReviewUpdate, user?: any): Promise<IReview> => {
   const reviewRepository = AppDataSource.getRepository(Review);
   const productRepository = AppDataSource.getRepository(Product);
+
+  const filter: any = {
+    id: reviewId,
+  };
+  if (user) {
+    filter.user = { id: user };
+  }
   const review = await reviewRepository.findOne({
-    where: { id: reviewId },
+    where: filter,
   });
+
   if (!review) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Review not found!');
   }
@@ -117,13 +134,20 @@ const updateReviewById = async (reviewId: number, updateBody: IReviewUpdate): Pr
  * @param {ObjectId} reviewId
  * @returns {Promise<ANM>}
  */
-const deleteReviewById = async (reviewId: number) => {
+const deleteReviewById = async (reviewId: number, user?: any) => {
   const reviewRepository = AppDataSource.getRepository(Review);
   const productRepository = AppDataSource.getRepository(Product);
 
+  const filter: any = {
+    id: reviewId,
+  };
+  if (user) {
+    filter.user = { id: user };
+  }
   const review = await reviewRepository.findOne({
-    where: { id: reviewId },
+    where: filter,
   });
+
   if (!review) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Review not found');
   }

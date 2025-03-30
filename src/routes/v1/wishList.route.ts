@@ -15,7 +15,7 @@ router
 router
   .route('/:id')
   .get(auth('get:wishList'), validate(wishListValidation.getWishList), wishListController.getWishList)
-  .patch(auth('update:wishList'), validate(wishListValidation.updateWishList), wishListController.updateWishList)
+  // .patch(auth('update:wishList'), validate(wishListValidation.updateWishList), wishListController.updateWishList)
   .delete(auth('delete:wishList'), validate(wishListValidation.deleteWishList), wishListController.deleteWishList);
 
 export default router;

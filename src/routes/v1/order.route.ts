@@ -18,6 +18,10 @@ router
   .patch(auth('update:order'), validate(orderValidation.updateOrder), orderController.updateOrder)
   .delete(auth('delete:order'), validate(orderValidation.deleteOrder), orderController.deleteOrder);
 
+router
+  .route('/:id/changeStatus')
+  .patch(auth('update:order'), validate(orderValidation.changeStatus), orderController.updateOrder);
+
 export default router;
 
 /**

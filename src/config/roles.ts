@@ -126,7 +126,8 @@ const allRoles: any = {
         return true;
       },
       'update:review': (req: Request) => {
-        req.body.user = req.user.id;
+        req.query.user = req.user.id as any;
+        req.body.user = req.user.id as any;
         return true;
       },
       'create:order': (req: Request) => {
@@ -134,22 +135,15 @@ const allRoles: any = {
         return true;
       },
       'update:order': (req: Request) => {
-        req.body.customer = req.user.id;
+        req.query.customer = req.user.id as any;
+        req.body.customer = req.user.id as any;
         return true;
       },
       'create:wishList': (req: Request) => {
         req.body.user = req.user.id;
         return true;
       },
-      'update:wishList': (req: Request) => {
-        req.body.user = req.user.id;
-        return true;
-      },
       'create:cart': (req: Request) => {
-        req.body.user = req.user.id;
-        return true;
-      },
-      'update:cart': (req: Request) => {
         req.body.user = req.user.id;
         return true;
       },
@@ -158,7 +152,8 @@ const allRoles: any = {
         return true;
       },
       'update:question': (req: Request) => {
-        req.body.customer = req.user.id;
+        req.query.customer = req.user.id as any;
+        req.body.customer = req.user.id as any;
         return true;
       },
       'getAll:cart': (req: Request) => {

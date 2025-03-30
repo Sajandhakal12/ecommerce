@@ -17,12 +17,18 @@ const createQuestion = {
 };
 
 const getQuestion = {
+  query: Joi.object().keys({
+    customer: Joi.number(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
 };
 
 const updateQuestion = {
+  query: Joi.object().keys({
+    customer: Joi.number(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
@@ -30,6 +36,9 @@ const updateQuestion = {
 };
 
 const deleteQuestion = {
+  query: Joi.object().keys({
+    customer: Joi.number(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),

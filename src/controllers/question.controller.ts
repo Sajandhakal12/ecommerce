@@ -39,7 +39,7 @@ const createQuestion = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getQuestion = catchAsync(async (req: Request, res: Response) => {
-  const question = await questionService.getQuestionById(parseInt(req.params.id));
+  const question = await questionService.getQuestionById(parseInt(req.params.id), req.query.customer as any);
   if (!question) {
     throw new ApiError(httpStatus.NOT_FOUND, 'question not found!');
   }
@@ -47,17 +47,21 @@ const getQuestion = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateQuestion = catchAsync(async (req: Request, res: Response) => {
-  const question = await questionService.updateQuestionById(parseInt(req.params.id), {
-    ...req.body,
-    updatedBy: req.user.id,
-  });
+  const question = await questionService.updateQuestionById(
+    parseInt(req.params.id),
+    {
+      ...req.body,
+      updatedBy: req.user.id,
+    },
+    req.query.customer as any,
+  );
   // invalidate cache
   // await invalidateCache("question_*");
   res.send({ data: question, message: 'question updated' });
 });
 
 const deleteQuestion = catchAsync(async (req: Request, res: Response) => {
-  await questionService.deleteQuestionById(parseInt(req.params.id));
+  await questionService.deleteQuestionById(parseInt(req.params.id), req.query.customer as any);
   // invalidate cache
   // await invalidateCache("question_*");
   res.status(httpStatus.NO_CONTENT).send();

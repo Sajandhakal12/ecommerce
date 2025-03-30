@@ -42,7 +42,7 @@ const createOrder = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getOrder = catchAsync(async (req: Request, res: Response) => {
-  const order = await orderService.getOrderById(parseInt(req.params.id));
+  const order = await orderService.getOrderById(parseInt(req.params.id), req.query.customer as any);
   if (!order) {
     throw new ApiError(httpStatus.NOT_FOUND, 'order not found!');
   }
@@ -50,17 +50,21 @@ const getOrder = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateOrder = catchAsync(async (req: Request, res: Response) => {
-  const order = await orderService.updateOrderById(parseInt(req.params.id), {
-    ...req.body,
-    updatedBy: req.user.id,
-  });
+  const order = await orderService.updateOrderById(
+    parseInt(req.params.id),
+    {
+      ...req.body,
+      updatedBy: req.user.id,
+    },
+    req.query.customer as any,
+  );
   // invalidate cache
   // await invalidateCache("order_*");
   res.send({ data: order, message: 'order updated' });
 });
 
 const deleteOrder = catchAsync(async (req: Request, res: Response) => {
-  await orderService.deleteOrderById(parseInt(req.params.id));
+  await orderService.deleteOrderById(parseInt(req.params.id), req.query.customer as any);
   // invalidate cache
   // await invalidateCache("order_*");
   res.status(httpStatus.NO_CONTENT).send();

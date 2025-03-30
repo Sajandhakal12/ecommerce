@@ -63,10 +63,12 @@ const createQuestion = async (questionBody: IQuestion): Promise<IQuestion> => {
  * @param {ObjectId} id
  * @returns {Promise<Question>}
  */
-const getQuestionById = async (id: number): Promise<Question> => {
+const getQuestionById = async (id: number, customerId?: number): Promise<Question> => {
   const questionRepository = AppDataSource.getRepository(Question);
+  const filter: any = { id };
+  if (customerId) filter.customer = customerId;
   const question = await questionRepository.findOne({
-    where: { id },
+    where: filter,
   });
   return question;
 };
@@ -77,10 +79,17 @@ const getQuestionById = async (id: number): Promise<Question> => {
  * @param {Object} updateBody
  * @returns {Promise<Question>}
  */
-const updateQuestionById = async (questionId: number, updateBody: IQuestionUpdate): Promise<IQuestion> => {
+const updateQuestionById = async (
+  questionId: number,
+  updateBody: IQuestionUpdate,
+  customerId?: number,
+): Promise<IQuestion> => {
   const questionRepository = AppDataSource.getRepository(Question);
+
+  const filter: any = { id: questionId };
+  if (customerId) filter.customer = customerId;
   const question = await questionRepository.findOne({
-    where: { id: questionId },
+    where: filter,
   });
   if (!question) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Question not found!');
@@ -95,10 +104,12 @@ const updateQuestionById = async (questionId: number, updateBody: IQuestionUpdat
  * @param {ObjectId} questionId
  * @returns {Promise<ANM>}
  */
-const deleteQuestionById = async (questionId: number) => {
+const deleteQuestionById = async (questionId: number, customerId?: number) => {
   const questionRepository = AppDataSource.getRepository(Question);
+  const filter: any = { id: questionId };
+  if (customerId) filter.customer = customerId;
   const question = await questionRepository.findOne({
-    where: { id: questionId },
+    where: filter,
   });
   if (!question) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Question not found');

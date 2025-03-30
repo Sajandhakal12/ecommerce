@@ -127,10 +127,12 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
  * @param {ObjectId} id
  * @returns {Promise<Order>}
  */
-const getOrderById = async (id: number): Promise<Order> => {
+const getOrderById = async (id: number, customerId?: number): Promise<Order> => {
   const orderRepository = AppDataSource.getRepository(Order);
+  const filter: any = { id };
+  if (customerId) filter.customer = customerId;
   const order = await orderRepository.findOne({
-    where: { id },
+    where: filter,
     relations: ['customer', 'orderItems.product', 'orderStatus'],
   });
   return order;
@@ -142,12 +144,16 @@ const getOrderById = async (id: number): Promise<Order> => {
  * @param {Object} updateBody
  * @returns {Promise<Order>}
  */
-const updateOrderById = async (orderId: number, updateBody: any): Promise<IOrder> => {
+const updateOrderById = async (orderId: number, updateBody: any, customerId?: number): Promise<IOrder> => {
   const orderRepository = AppDataSource.getRepository(Order);
   const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
+
+  const filter: any = { id: orderId };
+  if (customerId) filter.customer = customerId;
   const order = await orderRepository.findOne({
-    where: { id: orderId },
+    where: filter,
   });
+
   if (!order) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Order not found!');
   }
@@ -172,10 +178,13 @@ const updateOrderById = async (orderId: number, updateBody: any): Promise<IOrder
  * @param {ObjectId} orderId
  * @returns {Promise<ANM>}
  */
-const deleteOrderById = async (orderId: number) => {
+const deleteOrderById = async (orderId: number, customerId?: number) => {
   const orderRepository = AppDataSource.getRepository(Order);
+
+  const filter: any = { id: orderId };
+  if (customerId) filter.customer = customerId;
   const order = await orderRepository.findOne({
-    where: { id: orderId },
+    where: filter,
   });
   if (!order) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Order not found');

@@ -1,5 +1,6 @@
 import { custom } from 'joi';
 import { OrderStatusType, PaymentGatewayType } from '../interfaces';
+import { query } from 'express';
 
 const Joi = require('joi');
 
@@ -47,6 +48,9 @@ const getOrder = {
 };
 
 const updateOrder = {
+  query: Joi.object().keys({
+    customer: Joi.number().required(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
@@ -77,7 +81,24 @@ const updateOrder = {
     .min(1),
 };
 
+const changeStatus = {
+  query: Joi.object().keys({
+    customer: Joi.number().required(),
+  }),
+  params: Joi.object().keys({
+    id: Joi.number().required(),
+  }),
+  body: Joi.object()
+    .keys({
+      orderStatus: Joi.string().required(),
+    })
+    .min(1),
+};
+
 const deleteOrder = {
+  query: Joi.object().keys({
+    customer: Joi.number().required(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
@@ -89,4 +110,5 @@ export default {
   getOrder,
   updateOrder,
   deleteOrder,
+  changeStatus,
 };

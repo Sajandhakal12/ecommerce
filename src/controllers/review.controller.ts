@@ -39,7 +39,7 @@ const createReview = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getReview = catchAsync(async (req: Request, res: Response) => {
-  const review = await reviewService.getReviewById(parseInt(req.params.id));
+  const review = await reviewService.getReviewById(parseInt(req.params.id), req.query.user as any);
   if (!review) {
     throw new ApiError(httpStatus.NOT_FOUND, 'review not found!');
   }
@@ -47,17 +47,21 @@ const getReview = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateReview = catchAsync(async (req: Request, res: Response) => {
-  const review = await reviewService.updateReviewById(parseInt(req.params.id), {
-    ...req.body,
-    updatedBy: req.user.id,
-  });
+  const review = await reviewService.updateReviewById(
+    parseInt(req.params.id),
+    {
+      ...req.body,
+      updatedBy: req.user.id,
+    },
+    req.query.user as any,
+  );
   // invalidate cache
   // await invalidateCache("review_*");
   res.send({ data: review, message: 'review updated' });
 });
 
 const deleteReview = catchAsync(async (req: Request, res: Response) => {
-  await reviewService.deleteReviewById(parseInt(req.params.id));
+  await reviewService.deleteReviewById(parseInt(req.params.id), req.query.user as any);
   // invalidate cache
   // await invalidateCache("review_*");
   res.status(httpStatus.NO_CONTENT).send();
