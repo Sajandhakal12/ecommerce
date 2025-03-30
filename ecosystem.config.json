@@ -13,8 +13,8 @@
     },
     {
       "name": "nextjs-app",
-      "script": "server.js",
-      "cwd": "storefront",
+      "script": "dist/standalone/server.js",
+      "cwd": "dist/standalone",
       "instances": 1,
       "autorestart": true,
       "watch": false,
