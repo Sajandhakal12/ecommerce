@@ -12,6 +12,18 @@
       }
     },
     {
+      "name": "app",
+      "script": "src/index.ts",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 3001
+      }
+    },
+    {
       "name": "nextjs-app",
       "script": "dist/standalone/server.js",
       "cwd": "dist/standalone",
