@@ -12,7 +12,7 @@
       }
     },
     {
-      "name": "app",
+      "name": "app2",
       "script": "src/index.ts",
       "instances": 1,
       "autorestart": true,

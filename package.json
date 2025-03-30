@@ -18,7 +18,8 @@
     "crud": "node ./src/crud-generator.js",
     "postinstall": "$(yarn bin)/pm2 install typescript",
     "push:all": "sh scripts/push.sh",
-    "log": "sh scripts/log.sh"
+    "log": "sh scripts/log.sh",
+    "status": "sh scripts/pm2status.sh"
   },
   "dependencies": {
     "@types/passport-google-oauth20": "^2.0.16",
