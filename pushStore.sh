@@ -1,0 +1,13 @@
+scp -r ./frontEnd.zip ecom:/home/avatartech-backend/
+
+echo "Deploying..."
+
+    ssh ecom <<EOF
+        rm -rf /home/avatartech-backend/dist.bak
+        mv /home/avatartech-backend/dist /home/avatartech-backend/dist.bak
+        unzip /home/avatartech-backend/frontEnd.zip -d /home/avatartech-backend/
+        source ~/.nvm/nvm.sh
+        npx pm2 restart all
+        systemctl restart nginx
+EOF
+echo "Completed!"
