@@ -9,7 +9,7 @@ const storeFile = catchAsync(async (req: Request, res: Response) => {
   const { file } = req;
   if (file) {
     res.send({
-      data: `${req.protocol}://${req.hostname}/api/${file.path}`,
+      data: `https://${req.hostname}/api/${file.path}`,
     });
   } else {
     res.send({});
