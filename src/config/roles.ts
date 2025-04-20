@@ -115,6 +115,8 @@ const allRoles: any = {
       'get:coupon',
       'update:coupon',
       'delete:coupon',
+
+      'get:dashboard',
     ],
     dynamic: {},
   },
