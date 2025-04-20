@@ -7,7 +7,9 @@ import dashboardController from '../../controllers/dashboard.controller';
 
 const router = express.Router();
 
-router.route('/').get(validate(dashboardValidation.getDashboard), dashboardController.getDashboardStats);
+router
+  .route('/')
+  .get(auth('get:dashboard'), validate(dashboardValidation.getDashboard), dashboardController.getDashboardStats);
 
 export default router;
 
