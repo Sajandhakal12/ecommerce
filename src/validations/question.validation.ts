@@ -32,7 +32,9 @@ const updateQuestion = {
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
-  body: Joi.object().keys({ question: Joi.string(), customer: Joi.number(), product: Joi.number() }).min(1),
+  body: Joi.object()
+    .keys({ question: Joi.string(), customer: Joi.number(), product: Joi.number(), answer: Joi.string() })
+    .min(1),
 };
 
 const deleteQuestion = {
