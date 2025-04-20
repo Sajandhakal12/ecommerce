@@ -3,7 +3,7 @@ import { AppDataSource } from '../db';
 import { Order } from '../entity';
 import { Product } from '../entity';
 import { User } from '../entity';
-import catchAsync from 'src/utils/catchAsync';
+import catchAsync from '../utils/catchAsync';
 import { Request, Response } from 'express';
 
 const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
