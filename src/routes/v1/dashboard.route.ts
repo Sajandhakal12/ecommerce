@@ -29,6 +29,12 @@ export default router;
  *     tags: [Dashboard]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: name
+ *         schema:
+ *           type: string
+ *         description: User name
  *     responses:
  *       "200":
  *         description: OK
