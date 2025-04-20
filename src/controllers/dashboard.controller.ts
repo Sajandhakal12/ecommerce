@@ -52,9 +52,10 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
 
       orderRepo
         .createQueryBuilder('order')
-        .select('AVG(sub.count)', 'avg')
-        .from((qb) => qb.select('customer').addSelect('COUNT(*)', 'count').from(Order, 'order').groupBy('customer'), 'sub')
-        .getRawOne(),
+        .select('order.customer', 'customerId')
+        .addSelect('COUNT(order.id)', 'orderCount')
+        .groupBy('order.customer')
+        .getRawMany(),
 
       productRepo
         .createQueryBuilder('product')
@@ -76,6 +77,10 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
       parseFloat(salesData.revenueLastMonth || 1)) *
     100;
 
+  const totalCustomers = ordersPerCustomer.length;
+  const totalOrders = ordersPerCustomer.reduce((sum, row) => sum + parseInt(row.orderCount, 10), 0);
+  const avgOrdersPerCustomer = totalCustomers > 0 ? totalOrders / totalCustomers : 0;
+
   res.json({
     sales: {
       totalRevenueToday: parseFloat(salesData.revenueToday || 0),
@@ -96,7 +101,7 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
     customers: {
       total: parseInt(customerStats.total),
       newThisMonth: parseInt(customerStats.newThisMonth),
-      avgOrdersPerCustomer: parseFloat(ordersPerCustomer.avg || 0),
+      avgOrdersPerCustomer: avgOrdersPerCustomer,
       churnRate: 0,
     },
     products: {
