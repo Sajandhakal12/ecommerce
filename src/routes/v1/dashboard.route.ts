@@ -41,10 +41,6 @@ export default router;
  *             schema:
  *               type: object
  *               properties:
- *                 results:
- *                   type: array
- *                   items:
- *                     $ref: '#/components/schemas/Dashboard'
  *                 page:
  *                   type: integer
  *                   example: 1

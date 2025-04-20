@@ -53,10 +53,7 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
       orderRepo
         .createQueryBuilder('order')
         .select('AVG(sub.count)', 'avg')
-        .from(
-          (qb) => qb.select('customerId').addSelect('COUNT(*)', 'count').from(Order, 'order').groupBy('customerId'),
-          'sub',
-        )
+        .from((qb) => qb.select('customer').addSelect('COUNT(*)', 'count').from(Order, 'order').groupBy('customer'), 'sub')
         .getRawOne(),
 
       productRepo
