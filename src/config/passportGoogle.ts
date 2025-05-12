@@ -15,9 +15,9 @@ const googleStrategy = new GoogleStrategy(
     console.log(profile, 'profile');
     console.log(accessToken, 'accessToken');
     console.log(refreshToken, 'refreshToken');
-    const userRepository = AppDataSource.getRepository(User);
-    let user = await userRepository.findOne({ where: { googleId: profile.id } });
     const userData = profile._json;
+    const userRepository = AppDataSource.getRepository(User);
+    let user = await userRepository.findOne({ where: { email: userData.email } });
 
     if (!user) {
       user = new User();
