@@ -36,18 +36,18 @@ const getCollections = async (
     take: options.limit,
     skip: (options.page - 1) * options.limit,
     relations: ['products'],
-    select: {
-      products: {
-        id: true,
-        name: true,
-        slug: true,
-        price: true,
-        image: true,
-        category: true,
-        brand: true,
-        salePrice: true,
-      },
-    },
+    // select: {
+    //   products: {
+    //     id: true,
+    //     name: true,
+    //     slug: true,
+    //     price: true,
+    //     image: true,
+    //     category: true,
+    //     brand: true,
+    //     salePrice: true,
+    //   },
+    // },
   });
   return {
     results: collections,
@@ -81,18 +81,18 @@ const getCollectionById = async (id: number): Promise<Collection> => {
   const collection = await collectionRepository.findOne({
     where: { id },
     relations: ['products'],
-    select: {
-      products: {
-        id: true,
-        name: true,
-        slug: true,
-        price: true,
-        image: true,
-        category: true,
-        brand: true,
-        salePrice: true,
-      },
-    },
+    // select: {
+    //   products: {
+    //     id: true,
+    //     name: true,
+    //     slug: true,
+    //     price: true,
+    //     image: true,
+    //     category: true,
+    //     brand: true,
+    //     salePrice: true,
+    //   },
+    // },
   });
   return collection;
 };
