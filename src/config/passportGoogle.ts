@@ -12,12 +12,10 @@ const googleStrategy = new GoogleStrategy(
     callbackURL: 'http://avatartechsolutions.com/auth/google/callback',
   },
   async (accessToken: string, refreshToken: string, profile: any, done: any) => {
-    console.log(profile, 'profile');
-    console.log(accessToken, 'accessToken');
-    console.log(refreshToken, 'refreshToken');
     const userData = profile._json;
     const userRepository = AppDataSource.getRepository(User);
     let user = await userRepository.findOne({ where: { email: userData.email } });
+    console.log(user, 'user');
 
     if (!user) {
       user = new User();
@@ -35,6 +33,7 @@ const googleStrategy = new GoogleStrategy(
       });
       await userRepository.save(user);
     }
+    console.log(user, 'user');
     return done(null, user);
   },
 );
