@@ -1,4 +1,3 @@
-import passport from 'passport';
 import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import { AppDataSource } from '../db';
 import { User } from '../entity/user.entity';
@@ -9,7 +8,7 @@ const googleStrategy = new GoogleStrategy(
     clientID: googleAuth.web.client_id,
     clientSecret: googleAuth.web.client_secret,
     // callbackURL: 'https://avatartechsolutions.com/auth/google/callback',
-    callbackURL: 'http://avatartechsolutions.com/auth/google/callback',
+    callbackURL: 'http://avatartechsolutions.com/google/callback',
   },
   async (accessToken: string, refreshToken: string, profile: any, done: any) => {
     const userData = profile._json;
