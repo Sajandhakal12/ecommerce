@@ -11,10 +11,11 @@ const googleStrategy = new GoogleStrategy(
     callbackURL: 'http://avatartechsolutions.com/auth/google/callback',
   },
   async (accessToken: string, refreshToken: string, profile: any, done: any) => {
+    console.log(profile, 'user');
+
     const userData = profile._json;
     const userRepository = AppDataSource.getRepository(User);
     let user = await userRepository.findOne({ where: { email: userData.email } });
-    console.log(user, 'user');
 
     if (!user) {
       user = new User();
