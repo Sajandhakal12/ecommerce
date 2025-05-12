@@ -60,10 +60,8 @@ app.get(
   passport.authenticate('google', { failureRedirect: '/login', session: false }),
   async (req, res) => {
     const tokens = await tokenService.generateAuthTokens(req.user);
-    console.log(tokens, 'user');
-
     res.redirect(
-      `http://localhost:3000/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+      `https://${req.hostname}/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
     );
   },
 );
