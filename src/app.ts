@@ -62,13 +62,13 @@ app.get(
     console.log(req.user, 'req.user');
     const tokens = await tokenService.generateAuthTokens(req.user);
     console.log(tokens, 'tokens');
-    // res.redirect(
-    //   `https://demo.${req.hostname}/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
-    // );
-
     res.redirect(
-      `http://localhost:3000/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+      `https://demo.${req.hostname}/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
     );
+
+    // res.redirect(
+    //   `http://localhost:3000/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+    // );
   },
 );
 
