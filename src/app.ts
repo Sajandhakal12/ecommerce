@@ -61,7 +61,7 @@ app.get(
   async (req, res) => {
     const tokens = await tokenService.generateAuthTokens(req.user);
     res.redirect(
-      `https://${req.hostname}/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+      `https://demo.${req.hostname}/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
     );
   },
 );
