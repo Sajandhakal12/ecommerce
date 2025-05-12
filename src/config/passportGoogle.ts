@@ -8,6 +8,7 @@ const googleStrategy = new GoogleStrategy(
   {
     clientID: googleAuth.web.client_id,
     clientSecret: googleAuth.web.client_secret,
+    // callbackURL: 'https://avatartechsolutions.com/auth/google/callback',
     callbackURL: 'https://avatartechsolutions.com/auth/google/callback',
   },
   async (accessToken: string, refreshToken: string, profile: any, done: any) => {
