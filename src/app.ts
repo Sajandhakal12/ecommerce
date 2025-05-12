@@ -59,16 +59,20 @@ app.get(
   '/auth/google/callback',
   passport.authenticate('google', { failureRedirect: '/login', session: false }),
   async (req, res) => {
-    console.log(req.user, 'req.user');
-    const tokens = await tokenService.generateAuthTokens(req.user);
-    console.log(tokens, 'tokens');
-    // res.redirect(
-    //   `https://demo.${req.hostname}/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
-    // );
+    try {
+      console.log(req.user, 'req.user');
+      const tokens = await tokenService.generateAuthTokens(req.user);
+      console.log(tokens, 'tokens');
+      // res.redirect(
+      //   `https://demo.${req.hostname}/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+      // );
 
-    res.redirect(
-      `https://localhost:3000/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
-    );
+      res.redirect(
+        `https://localhost:3000/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+      );
+    } catch (e) {
+      console.log(e);
+    }
   },
 );
 
