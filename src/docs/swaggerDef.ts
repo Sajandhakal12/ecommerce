@@ -9,7 +9,7 @@ const swaggerDef = {
   },
   servers: [
     {
-      url: `http://157.180.36.77/v1`,
+      url: `http://avatartechsolutions.com/v1`,
     },
     {
       url: `http://localhost:${config.port}/v1`,
