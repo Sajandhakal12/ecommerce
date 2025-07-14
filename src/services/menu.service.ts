@@ -35,7 +35,7 @@ const getMenus = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
-    relations: ['children', 'children.children', 'parent', 'products', 'children.products'],
+    relations: ['children', 'children.children', 'parent', 'products', 'children.products', 'children.children.products'],
   });
   return {
     results: menus,
