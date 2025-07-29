@@ -63,4 +63,11 @@ export class User extends CoreEntity implements IUser {
       });
     });
   }
+
+  public async checkEmail(email: string) {
+    if (email === this.email) {
+      return true;
+    }
+    return false;
+  }
 }

@@ -10,9 +10,9 @@ import { AppDataSource } from '../db';
  * @returns {Promise<User>}
  */
 const createUser = async (userBody: IUser): Promise<User> => {
-  // if (await User.isEmailTaken(userBody.email)) {
-  //   throw new ApiError(httpStatus.BAD_REQUEST, 'Email already taken');
-  // }
+  if (userBody.email && (await getUserByEmail(userBody.email))) {
+    throw new ApiError(httpStatus.BAD_REQUEST, 'Email already taken');
+  }
 
   const userRepository = AppDataSource.getRepository(User);
   const user = new User();
