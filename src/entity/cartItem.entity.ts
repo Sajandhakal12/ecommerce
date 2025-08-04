@@ -8,7 +8,7 @@ export class CartItem extends CoreEntity {
   @ManyToOne(() => Cart, (cart) => cart.items, { onDelete: 'CASCADE' })
   cart: number;
 
-  @ManyToOne(() => Product, { eager: true })
+  @ManyToOne(() => Product, { onDelete: 'CASCADE' })
   product: Product;
 
   @Column('int')
