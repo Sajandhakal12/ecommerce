@@ -72,7 +72,10 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
   }
 
   // Check if the product is already in the cart
+  console.log(cart, 'cart');
   let cartItemIndex = cart.items.findIndex((item) => item.product.id === product.id);
+  console.log('test ss');
+
   if (cartItemIndex !== -1) {
     // If quantity is 0, remove the item
     if (cartBody.quantity === 0) {
