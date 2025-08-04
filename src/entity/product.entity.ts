@@ -34,7 +34,7 @@ export class Product extends CoreEntity implements IProduct {
   @Column()
   sku: string;
 
-  @ManyToOne(() => Brand, (brand) => brand, { cascade: true, onDelete: 'CASCADE', onUpdate: 'CASCADE' })
+  @ManyToOne(() => Brand, (brand) => brand, { cascade: true })
   brand: Brand;
 
   @ManyToMany(() => Category, (category) => category.products, { cascade: true })
