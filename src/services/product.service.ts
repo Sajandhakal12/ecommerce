@@ -80,10 +80,6 @@ const getProducts = async (
     take: options.limit,
     skip: (options.page - 1) * options.limit,
     relations: ['category', 'brand'],
-    select: {
-      brand: true,
-      category: true,
-    },
   });
   return {
     results: products,

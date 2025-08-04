@@ -34,8 +34,8 @@ export class Product extends CoreEntity implements IProduct {
   @Column()
   sku: string;
 
-  @ManyToOne(() => Brand, (brand) => brand.id, { cascade: true, onDelete: 'CASCADE', onUpdate: 'CASCADE' })
-  brand: number;
+  @ManyToOne(() => Brand, (brand) => brand, { cascade: true, onDelete: 'CASCADE', onUpdate: 'CASCADE' })
+  brand: Brand;
 
   @ManyToMany(() => Category, (category) => category.products, { cascade: true })
   @JoinTable()
@@ -112,20 +112,4 @@ export class Product extends CoreEntity implements IProduct {
 
   @OneToMany(() => OrderItem, (orderItem) => orderItem.product, { cascade: true })
   orderItems: OrderItem[];
-
-  // type: Type;
-  // type_id: number;
-  // product_type: ProductType;
-  // tags?: Tag[];
-  // variations?: AttributeValue[];
-  // variation_options?: Variation[];
-  // pivot?: OrderProductPivot;
-  // orders?: Order[];
-  // shop: Shop;
-  // shop_id: number;
-  // in_stock: boolean;
-  // is_taxable: boolean;
-  // status: ProductStatus;
-  // my_review?: Review[];
-  // visibility?: string;
 }

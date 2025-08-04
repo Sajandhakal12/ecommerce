@@ -7,7 +7,7 @@ export interface IProduct {
   price: number;
   quantity: number;
   slug: string;
-  brand: number;
+  brand: any;
   category: ICategory[];
   gallery: string[];
   menus: IMenu[];
@@ -19,7 +19,7 @@ export interface IProductUpdate {
   price?: number;
   quantity?: number;
   slug?: string;
-  brand?: number;
+  brand?: any;
   category?: ICategory[];
   gallery?: string[];
   menus?: IMenu[];
