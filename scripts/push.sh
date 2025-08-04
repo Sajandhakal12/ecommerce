@@ -18,6 +18,7 @@ git_push() {
         cd /home/avatartech-backend/
         git pull origin master
         source ~/.nvm/nvm.sh
+        yarn install
         npx pm2 restart all
         systemctl restart nginx
 
