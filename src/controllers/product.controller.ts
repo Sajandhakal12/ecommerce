@@ -105,7 +105,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
 
   if (filter.brand) {
     try {
-      const brand = JSON.parse(filter.category);
+      const brand = JSON.parse(filter.brand);
       if (brand.length > 0) {
         filter.brand = In(brand);
         // where.push({
