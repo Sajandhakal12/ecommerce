@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
+import { Column, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { IProduct } from '../interfaces';
 import { Brand } from './brand.entity';
 import { Category } from './category.entity';
@@ -34,8 +34,15 @@ export class Product extends CoreEntity implements IProduct {
   @Column()
   sku: string;
 
-  @ManyToOne(() => Brand, (brand) => brand, { cascade: true, nullable: true })
+  @ManyToOne(() => Brand, {
+    nullable: true,
+    onDelete: 'SET NULL',
+  })
+  @JoinColumn({ name: 'brandId' }) // Optional, for explicit FK column
   brand: Brand;
+
+  @Column({ nullable: true })
+  brandId: number;
 
   @ManyToMany(() => Category, (category) => category.products, { cascade: true })
   @JoinTable()
