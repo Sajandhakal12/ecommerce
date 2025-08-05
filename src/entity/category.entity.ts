@@ -23,7 +23,7 @@ export class Category extends CoreEntity implements ICategory {
   @Column()
   type: string;
 
-  @ManyToOne(() => Category, (category) => category, { nullable: true, cascade: true })
+  @ManyToOne(() => Category, (category) => category, { nullable: true })
   parentCategory: Category;
 
   @Column({ type: 'boolean', default: false })
