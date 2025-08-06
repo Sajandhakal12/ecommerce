@@ -15,7 +15,7 @@ const createMenu = {
   body: Joi.object().keys({
     title: Joi.string().required(),
     link: Joi.string().required(),
-    parent: Joi.number(),
+    parent: Joi.number().allow(null),
     order: Joi.number(),
     products: Joi.array().items(Joi.number()),
     isPublished: Joi.boolean(),
@@ -36,7 +36,7 @@ const updateMenu = {
     .keys({
       title: Joi.string(),
       link: Joi.string(),
-      parent: Joi.number(),
+      parent: Joi.number().allow(null),
       order: Joi.number(),
       products: Joi.array().items(Joi.number()),
       isPublished: Joi.boolean(),

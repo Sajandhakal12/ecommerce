@@ -34,17 +34,21 @@ export class Product extends CoreEntity implements IProduct {
   @Column()
   sku: string;
 
+  // ✅ Safe deletion of brand
   @ManyToOne(() => Brand, {
     nullable: true,
     onDelete: 'SET NULL',
   })
-  @JoinColumn({ name: 'brandId' }) // Optional, for explicit FK column
+  @JoinColumn({ name: 'brandId' })
   brand: Brand;
 
   @Column({ nullable: true })
   brandId: number;
 
-  @ManyToMany(() => Category, (category) => category.products, { cascade: true })
+  // ✅ Safe deletion of category - handled on owning side
+  @ManyToMany(() => Category, (category) => category.products, {
+    onDelete: 'CASCADE', // Ensures product_category join rows are deleted
+  })
   @JoinTable()
   category: Category[];
 
@@ -56,7 +60,10 @@ export class Product extends CoreEntity implements IProduct {
   })
   variation: Array<any>;
 
-  @ManyToMany(() => Product, (product) => product, { nullable: true })
+  // ✅ Safe deletion of relatedProducts entries in join table
+  @ManyToMany(() => Product, {
+    onDelete: 'CASCADE',
+  })
   @JoinTable()
   relatedProducts: Product[];
 
@@ -90,22 +97,37 @@ export class Product extends CoreEntity implements IProduct {
   @Column({ type: 'boolean', default: false })
   isPublished?: boolean;
 
-  @OneToMany(() => Question, (question) => question.product)
+  // ✅ Safe if product is deleted — questions will also be deleted
+  @OneToMany(() => Question, (question) => question.product, {
+    cascade: true,
+    onDelete: 'CASCADE',
+  })
   questions: Question[];
 
-  @OneToMany(() => Wishlist, (wishlist) => wishlist.product)
+  @OneToMany(() => Wishlist, (wishlist) => wishlist.product, {
+    cascade: true,
+    onDelete: 'CASCADE',
+  })
   wishlists: Wishlist[];
 
-  @ManyToMany(() => Collection, (collection) => collection.products)
+  @ManyToMany(() => Collection, (collection) => collection.products, {
+    onDelete: 'CASCADE',
+  })
   collections: Collection[];
 
-  @OneToMany(() => Review, (review) => review.product)
+  @OneToMany(() => Review, (review) => review.product, {
+    cascade: true,
+    onDelete: 'CASCADE',
+  })
   reviews: Review[];
 
   @Column({ type: 'float', default: 0 })
   deliveryFee: number;
 
-  @ManyToMany(() => Menu, (menu) => menu.products)
+  // ✅ Safe deletion of join table when product or menu is deleted
+  @ManyToMany(() => Menu, (menu) => menu.products, {
+    onDelete: 'CASCADE',
+  })
   menus: Menu[];
 
   @Column({ nullable: true })
@@ -114,9 +136,17 @@ export class Product extends CoreEntity implements IProduct {
   @Column('decimal', { precision: 10, scale: 2, nullable: true })
   averageRating: number;
 
-  @OneToMany(() => WholeSalePrice, (tier) => tier.product, { cascade: true })
+  // ✅ Safe deletion of product removes wholesale prices
+  @OneToMany(() => WholeSalePrice, (tier) => tier.product, {
+    cascade: true,
+    onDelete: 'CASCADE',
+  })
   wholeSalePrices: WholeSalePrice[];
 
-  @OneToMany(() => OrderItem, (orderItem) => orderItem.product, { cascade: true })
+  // ✅ Safe deletion of product removes order items
+  @OneToMany(() => OrderItem, (orderItem) => orderItem.product, {
+    cascade: true,
+    onDelete: 'CASCADE',
+  })
   orderItems: OrderItem[];
 }
