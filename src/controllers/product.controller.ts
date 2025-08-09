@@ -204,6 +204,10 @@ const updateProduct = catchAsync(async (req: Request, res: Response) => {
   if (body.category?.length) {
     body.category = body.category.map((id: number) => ({ id }));
   }
+  if (body.brand) {
+    body.brandId = body.brand;
+    delete body.brand;
+  }
   if (body.relatedProducts?.length) {
     body.relatedProducts = body.relatedProducts.map((id: number) => ({ id }));
   }
