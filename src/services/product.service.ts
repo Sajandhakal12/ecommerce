@@ -79,7 +79,7 @@ const getProducts = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
-    relations: ['category', 'brandId'],
+    relations: ['category', 'brand'],
   });
   return {
     results: products,
