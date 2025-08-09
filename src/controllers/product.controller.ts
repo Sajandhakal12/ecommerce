@@ -173,8 +173,8 @@ const createProduct = catchAsync(async (req: Request, res: Response) => {
     body.category = body.category.map((id: number) => ({ id }));
   }
   if (body.brand) {
-    body.brand = { id: body.brand };
-    body.brandId = body.brand.id;
+    body.brandId = body.brand;
+    delete body.brand;
   }
   if (body.relatedProducts?.length) {
     body.relatedProducts = body.relatedProducts.map((id: number) => ({ id }));
