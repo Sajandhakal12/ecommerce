@@ -48,4 +48,28 @@ export class Order extends CoreEntity implements IOrder {
 
   @Column({ nullable: true })
   billingAddress: String;
+
+  @Column({ nullable: true })
+  fullName: String;
+
+  @Column({ nullable: true })
+  region: String;
+
+  @Column({ nullable: true })
+  phone: String;
+
+  @Column({ nullable: true })
+  city: String;
+
+  @Column({ nullable: true })
+  buildingNo: String;
+
+  @Column({ nullable: true })
+  area: String;
+
+  @Column({ nullable: true })
+  colony: String;
+
+  @Column({ nullable: true })
+  email: String;
 }

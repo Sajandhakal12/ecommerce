@@ -1,6 +1,4 @@
-import { custom } from 'joi';
 import { OrderStatusType, PaymentGatewayType } from '../interfaces';
-import { query } from 'express';
 
 const Joi = require('joi');
 
@@ -38,6 +36,14 @@ const createOrder = {
       .required(),
     billingAddress: Joi.string().optional().allow(null),
     orderStatus: Joi.string().valid(...Object.values(OrderStatusType)),
+    fullName: Joi.string().allow(''),
+    region: Joi.string().allow(''),
+    phone: Joi.strng().allow(''),
+    city: Joi.string().allow(''),
+    buildingNo: Joi.string().allow(''),
+    area: Joi.string().allow(''),
+    colony: Joi.string().allow(''),
+    email: Joi.strng().allow(''),
   }),
 };
 
@@ -77,6 +83,14 @@ const updateOrder = {
         .required(),
       billingAddress: Joi.string().optional().allow(null),
       orderStatus: Joi.string().required(),
+      fullName: Joi.string().allow(''),
+      region: Joi.string().allow(''),
+      phone: Joi.strng().allow(''),
+      city: Joi.string().allow(''),
+      buildingNo: Joi.string().allow(''),
+      area: Joi.string().allow(''),
+      colony: Joi.string().allow(''),
+      email: Joi.strng().allow(''),
     })
     .min(1),
 };
