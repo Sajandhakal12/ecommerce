@@ -38,12 +38,12 @@ const createOrder = {
     orderStatus: Joi.string().valid(...Object.values(OrderStatusType)),
     fullName: Joi.string().allow(''),
     region: Joi.string().allow(''),
-    phone: Joi.strng().allow(''),
+    phone: Joi.string().allow(''),
     city: Joi.string().allow(''),
     buildingNo: Joi.string().allow(''),
     area: Joi.string().allow(''),
     colony: Joi.string().allow(''),
-    email: Joi.strng().allow(''),
+    email: Joi.string().allow(''),
   }),
 };
 
@@ -85,12 +85,12 @@ const updateOrder = {
       orderStatus: Joi.string().required(),
       fullName: Joi.string().allow(''),
       region: Joi.string().allow(''),
-      phone: Joi.strng().allow(''),
+      phone: Joi.string().allow(''),
       city: Joi.string().allow(''),
       buildingNo: Joi.string().allow(''),
       area: Joi.string().allow(''),
       colony: Joi.string().allow(''),
-      email: Joi.strng().allow(''),
+      email: Joi.string().allow(''),
     })
     .min(1),
 };
