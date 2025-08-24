@@ -64,7 +64,7 @@ const updateOrder = {
     .keys({
       customer: Joi.number().required(),
       amount: Joi.number().positive().required(),
-      paidTotal: Joi.number().positive().required(),
+      paidTotal: Joi.number().required(),
       paymentId: Joi.string().optional().allow(null),
       paymentGateway: Joi.string().valid('CASH_ON_DELIVERY', 'CREDIT_CARD', 'PAYPAL').required(),
       coupon: Joi.number().optional().allow(null),
