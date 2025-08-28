@@ -57,7 +57,7 @@ const updateWishList = catchAsync(async (req: Request, res: Response) => {
 });
 
 const deleteWishList = catchAsync(async (req: Request, res: Response) => {
-  await wishListService.deleteWishListById(parseInt(req.params.id), req.query.user);
+  await wishListService.deleteWishListById(parseInt(req.params.id), req.query.user as any);
   // invalidate cache
   // await invalidateCache("wishList_*");
   res.status(httpStatus.NO_CONTENT).send();
