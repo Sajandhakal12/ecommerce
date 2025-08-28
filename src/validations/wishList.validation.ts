@@ -28,6 +28,9 @@ const updateWishList = {
 };
 
 const deleteWishList = {
+  query: Joi.object().keys({
+    user: Joi.number(),
+  }),
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),

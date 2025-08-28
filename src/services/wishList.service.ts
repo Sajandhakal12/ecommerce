@@ -97,10 +97,18 @@ const updateWishListById = async (wishListId: number, updateBody: IWishListUpdat
  * @param {ObjectId} wishListId
  * @returns {Promise<ANM>}
  */
-const deleteWishListById = async (wishListId: number) => {
+const deleteWishListById = async (wishListId: number, userId?: number) => {
   const wishListRepository = AppDataSource.getRepository(Wishlist);
+
+  const condition: any = {
+    id: wishListId,
+  };
+
+  if (userId) {
+    condition.user = userId;
+  }
   const wishList = await wishListRepository.findOne({
-    where: { id: wishListId },
+    where: condition,
   });
   if (!wishList) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Wishlist not found');

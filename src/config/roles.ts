@@ -166,6 +166,10 @@ const allRoles: any = {
         req.query.user = req.user.id as any;
         return true;
       },
+      'delete:wishList': (req: Request) => {
+        req.query.user = req.user.id as any;
+        return true;
+      },
       'getAll:order': (req: Request) => {
         req.query.customer = req.user.id as any;
         return true;
