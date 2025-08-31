@@ -84,22 +84,26 @@ const getProducts = async (
     relations: ['category', 'brand'],
   });
 
-  // fetch only this user's wishlist for these products
-  const wishlistProducts = await wishlistRepository.find({
-    where: {
-      user: { id },
-      product: In(products.map((p) => p.id)),
-    },
-    select: { product: { id: true } },
-    relations: ['product'],
-  });
+  let results = products;
 
-  const wishlistProductIds = new Set(wishlistProducts.map((w) => w.product.id));
+  if (id) {
+    // fetch only this user's wishlist for these products
+    const wishlistProducts = await wishlistRepository.find({
+      where: {
+        user: { id },
+        product: In(products.map((p) => p.id)),
+      },
+      select: { product: { id: true } },
+      relations: ['product'],
+    });
 
-  const results = products.map((product) => ({
-    ...product,
-    isInWishlist: wishlistProductIds.has(product.id),
-  }));
+    const wishlistProductIds = new Set(wishlistProducts.map((w) => w.product.id));
+
+    results = products.map((product) => ({
+      ...product,
+      isInWishlist: wishlistProductIds.has(product.id),
+    }));
+  }
 
   return {
     results: results,
