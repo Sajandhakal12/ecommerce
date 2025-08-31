@@ -3,5 +3,5 @@
 ssh ecom <<EOF
         cd /home/avatartech-backend/
         source ~/.nvm/nvm.sh
-        npx pm2 logs 
+        npx pm2 logs -f
 EOF

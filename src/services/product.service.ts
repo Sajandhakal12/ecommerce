@@ -86,8 +86,9 @@ const getProducts = async (
 
   let results: ObjectLiteral[] = [];
 
+  console.log(id, 'id');
+
   if (id) {
-    console.log(id, 'id');
     // fetch only this user's wishlist for these products
     const wishlistProducts = await wishlistRepository.find({
       where: {
