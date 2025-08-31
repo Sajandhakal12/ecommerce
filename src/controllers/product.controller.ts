@@ -159,7 +159,10 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   //   res.send({ data: result, message: "product lists", cache:true});
   //   return;
   // }else{
-  const result = await productService.getProducts(filter, options, req.user?.id);
+
+  const user: number = req.query?.user ? parseInt(req.query.user as string) : 0;
+
+  const result = await productService.getProducts(filter, options, user);
   // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
   res.send({ data: result, message: 'product lists' });
   // }

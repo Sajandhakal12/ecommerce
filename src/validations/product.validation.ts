@@ -14,6 +14,7 @@ const getProducts = {
     minPrice: Joi.number(),
     variation: Joi.string(),
     status: Joi.string(),
+    user: Joi.number(),
   }),
 };
 
