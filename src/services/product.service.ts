@@ -84,9 +84,10 @@ const getProducts = async (
     relations: ['category', 'brand'],
   });
 
-  let results = products;
+  let results: ObjectLiteral[] = [];
 
   if (id) {
+    console.log(id, 'id');
     // fetch only this user's wishlist for these products
     const wishlistProducts = await wishlistRepository.find({
       where: {
@@ -97,12 +98,16 @@ const getProducts = async (
       relations: ['product'],
     });
 
+    console.log(wishlistProducts, 'wishlistProducts');
+
     const wishlistProductIds = new Set(wishlistProducts.map((w) => w.product.id));
 
     results = products.map((product) => ({
       ...product,
       isInWishlist: wishlistProductIds.has(product.id),
     }));
+  } else {
+    results = products;
   }
 
   return {
