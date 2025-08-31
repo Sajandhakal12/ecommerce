@@ -3,7 +3,7 @@ import { Coupon, Order, OrderItem, OrderStatus, Product } from '../entity';
 import ApiError from '../utils/ApiError';
 import { IOrder, IOrderUpdate, OrderStatusType } from '../interfaces';
 import { AppDataSource } from '../db';
-import { ObjectLiteral } from 'typeorm';
+import { In, IsNull, Not, ObjectLiteral } from 'typeorm';
 
 /**
  * Query for order
@@ -31,7 +31,12 @@ const getOrders = async (
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
   }
   const [orders, total] = await orderRepository.findAndCount({
-    where: filter,
+    where: {
+      ...filter,
+      orderItems: {
+        id: Not(IsNull()), // only orders with at least one item
+      },
+    },
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,

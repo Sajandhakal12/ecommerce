@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import { Product } from '../entity';
+import { Product, Wishlist } from '../entity';
 import ApiError from '../utils/ApiError';
 import { IProduct, IProductUpdate } from '../interfaces';
 import { AppDataSource } from '../db';
-import { ObjectLiteral } from 'typeorm';
+import { In, ObjectLiteral } from 'typeorm';
 
 /**
  * Query for product
@@ -17,6 +17,7 @@ import { ObjectLiteral } from 'typeorm';
 const getProducts = async (
   filter: any,
   options: { sortBy?: string; limit?: number; page?: number; filterBY?: string },
+  id: number,
 ): Promise<{
   results: ObjectLiteral[];
   page: number;
@@ -27,6 +28,7 @@ const getProducts = async (
   // const { sortBy, limit, page } = options;
 
   const productRepository = AppDataSource.getRepository(Product);
+  const wishlistRepository = AppDataSource.getRepository(Wishlist);
   let order;
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
@@ -81,8 +83,26 @@ const getProducts = async (
     skip: (options.page - 1) * options.limit,
     relations: ['category', 'brand'],
   });
+
+  // fetch only this user's wishlist for these products
+  const wishlistProducts = await wishlistRepository.find({
+    where: {
+      user: { id },
+      product: In(products.map((p) => p.id)),
+    },
+    select: { product: { id: true } },
+    relations: ['product'],
+  });
+
+  const wishlistProductIds = new Set(wishlistProducts.map((w) => w.product.id));
+
+  const results = products.map((product) => ({
+    ...product,
+    isInWishlist: wishlistProductIds.has(product.id),
+  }));
+
   return {
-    results: products,
+    results: results,
     page: options.page,
     limit: options.limit,
     totalPages: Math.ceil(total / options.limit),
