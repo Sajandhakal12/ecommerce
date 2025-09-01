@@ -86,8 +86,6 @@ const getProducts = async (
 
   let results: ObjectLiteral[] = [];
 
-  console.log(id, 'id');
-
   if (id) {
     // fetch only this user's wishlist for these products
     const wishlistProducts = await wishlistRepository.find({
@@ -138,12 +136,34 @@ const createProduct = async (productBody: IProduct): Promise<IProduct> => {
  * @param {ObjectId} id
  * @returns {Promise<Product>}
  */
-const getProductById = async (id: number): Promise<Product> => {
+const getProductById = async (id: number, userId: number): Promise<Product> => {
   const productRepository = AppDataSource.getRepository(Product);
+  const wishlistRepository = AppDataSource.getRepository(Wishlist);
+
   const product = await productRepository.findOne({
     where: { id },
     relations: ['brand', 'category', 'relatedProducts', 'reviews', 'reviews.user', 'questions', 'questions.customer'],
   });
+
+  let results = {
+    ...product,
+    isInWishlist: false,
+  };
+
+  if (userId) {
+    // fetch only this user's wishlist for these products
+    const wishlistProducts = await wishlistRepository.find({
+      where: {
+        user: { id: userId },
+        product: { id },
+      },
+      select: { product: { id: true } },
+    });
+    if (product) {
+      results.isInWishlist = wishlistProducts.length > 0;
+    }
+  }
+
   return product;
 };
 

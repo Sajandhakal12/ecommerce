@@ -1,3 +1,5 @@
+import { query } from 'express';
+
 const Joi = require('joi');
 
 const getProducts = {
@@ -48,6 +50,9 @@ const createProduct = {
 const getProduct = {
   params: Joi.object().keys({
     id: Joi.number().required(),
+  }),
+  query: Joi.object().keys({
+    user: Joi.number(),
   }),
 };
 
