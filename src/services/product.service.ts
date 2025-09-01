@@ -162,7 +162,7 @@ const getProductById = async (id: number, userId?: number): Promise<Product> => 
     }
   }
 
-  return product;
+  return results;
 };
 
 /**
