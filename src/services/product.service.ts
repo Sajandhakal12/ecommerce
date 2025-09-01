@@ -136,7 +136,7 @@ const createProduct = async (productBody: IProduct): Promise<IProduct> => {
  * @param {ObjectId} id
  * @returns {Promise<Product>}
  */
-const getProductById = async (id: number, userId: number): Promise<Product> => {
+const getProductById = async (id: number, userId?: number): Promise<Product> => {
   const productRepository = AppDataSource.getRepository(Product);
   const wishlistRepository = AppDataSource.getRepository(Wishlist);
 
