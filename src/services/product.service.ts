@@ -149,7 +149,6 @@ const getProductById = async (id: number, userId?: number): Promise<Product> => 
     ...product,
     isInWishlist: false,
   };
-  console.log(userId, 'userId');
   if (userId) {
     // fetch only this user's wishlist for these products
     const wishlistProducts = await wishlistRepository.find({
