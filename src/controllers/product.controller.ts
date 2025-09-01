@@ -193,6 +193,7 @@ const createProduct = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getProduct = catchAsync(async (req: Request, res: Response) => {
+  console.log(req.params.id, 'req.params.id');
   const product = await productService.getProductById(
     parseInt(req.params.id, req.query?.user ? parseInt(req.query.user as string) : 0),
   );
