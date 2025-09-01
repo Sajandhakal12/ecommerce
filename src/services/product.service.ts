@@ -157,7 +157,6 @@ const getProductById = async (id: number, userId?: number): Promise<Product> => 
         user: { id: userId },
         product: { id },
       },
-      select: { product: { id: true } },
     });
     if (product) {
       results.isInWishlist = wishlistProducts.length > 0;
