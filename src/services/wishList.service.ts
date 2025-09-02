@@ -52,10 +52,21 @@ const getWishLists = async (
  * @returns {Promise<Wishlist>}
  */
 const createWishList = async (wishListBody: IWishList): Promise<IWishList> => {
-  const userRepository = AppDataSource.getRepository(Wishlist);
-  const wishList = new Wishlist();
-  Object.assign(wishList, wishListBody);
-  await userRepository.save(wishList);
+  const wishlistRepository = AppDataSource.getRepository(Wishlist);
+
+  const existing = await wishlistRepository.findOne({
+    where: {
+      user: { id: wishListBody.user.id },
+      product: { id: wishListBody.product.id },
+    },
+  });
+
+  if (existing) {
+    return existing; // or throw an error like "Already in wishlist"
+  }
+
+  const wishList = wishlistRepository.create(wishListBody);
+  await wishlistRepository.save(wishList);
   return wishList;
 };
 

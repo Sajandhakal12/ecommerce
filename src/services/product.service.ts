@@ -97,13 +97,12 @@ const getProducts = async (
       relations: ['product'],
     });
 
-    console.log(wishlistProducts, 'wishlistProducts');
-
     const wishlistProductIds = new Set(wishlistProducts.map((w) => w.product.id));
 
     results = products.map((product) => ({
       ...product,
       isInWishlist: wishlistProductIds.has(product.id),
+      wishlistId: wishlistProductIds.has(product.id) ? wishlistProducts.find((w) => w.product.id === product.id)?.id : null,
     }));
   } else {
     results = products;
@@ -145,9 +144,8 @@ const getProductById = async (id: number, userId?: number): Promise<Product> => 
     relations: ['brand', 'category', 'relatedProducts', 'reviews', 'reviews.user', 'questions', 'questions.customer'],
   });
 
-  let results = {
+  let results: any = {
     ...product,
-    isInWishlist: false,
   };
   if (userId) {
     // fetch only this user's wishlist for these products
@@ -159,6 +157,7 @@ const getProductById = async (id: number, userId?: number): Promise<Product> => 
     });
     if (product) {
       results.isInWishlist = wishlistProducts.length > 0;
+      results.wishlistId = wishlistProducts.length > 0 ? wishlistProducts[0].id : null;
     }
   }
 
