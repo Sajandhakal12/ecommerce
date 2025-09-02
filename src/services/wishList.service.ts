@@ -56,8 +56,8 @@ const createWishList = async (wishListBody: IWishList): Promise<IWishList> => {
 
   const existing = await wishlistRepository.findOne({
     where: {
-      user: { id: wishListBody.user.id },
-      product: { id: wishListBody.product.id },
+      user: { id: wishListBody.user } as any,
+      product: { id: wishListBody.product } as any,
     },
   });
 
