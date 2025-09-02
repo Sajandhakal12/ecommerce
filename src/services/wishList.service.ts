@@ -59,6 +59,7 @@ const createWishList = async (wishListBody: IWishList): Promise<IWishList> => {
       user: { id: wishListBody.user } as any,
       product: { id: wishListBody.product } as any,
     },
+    relations: ['user', 'product'],
   });
 
   if (existing) {
