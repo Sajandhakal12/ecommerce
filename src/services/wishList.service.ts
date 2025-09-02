@@ -65,7 +65,8 @@ const createWishList = async (wishListBody: IWishList): Promise<IWishList> => {
     return existing; // or throw an error like "Already in wishlist"
   }
 
-  const wishList = wishlistRepository.create(wishListBody);
+  const wishList = new Wishlist();
+  Object.assign(wishList, wishListBody);
   await wishlistRepository.save(wishList);
   return wishList;
 };
