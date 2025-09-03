@@ -36,8 +36,8 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
           `COUNT(CASE WHEN order.createdAt >= :today THEN 1 END) AS totalToday`,
           `COUNT(CASE WHEN order.createdAt >= :month THEN 1 END) AS totalMonth`,
           `COUNT(CASE WHEN status.name = 'order-pending' THEN 1 END) AS pending`,
-          `COUNT(CASE WHEN status.name = 'order-success' THEN 1 END) AS delivered`,
-          `COUNT(CASE WHEN status.name = 'order-reversal' THEN 1 END) AS cancelled`,
+          `COUNT(CASE WHEN status.name = 'order-completed' THEN 1 END) AS delivered`,
+          `COUNT(CASE WHEN status.name = 'order-cancelled' THEN 1 END) AS cancelled`,
         ])
         .setParameters({ today: startOfToday, month: startOfMonth })
         .getRawOne(),
