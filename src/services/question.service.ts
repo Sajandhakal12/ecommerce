@@ -35,6 +35,7 @@ const getQuestions = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
+    relations: ['product', 'customer'],
   });
   return {
     results: questions,
@@ -69,6 +70,7 @@ const getQuestionById = async (id: number, customerId?: number): Promise<Questio
   if (customerId) filter.customer = customerId;
   const question = await questionRepository.findOne({
     where: filter,
+    relations: ['product', 'customer'],
   });
   return question;
 };
