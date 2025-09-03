@@ -157,6 +157,7 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
   if (customerId) filter.customer = customerId;
   const order = await orderRepository.findOne({
     where: filter,
+    relations: ['orderStatus'],
   });
 
   if (!order) {
