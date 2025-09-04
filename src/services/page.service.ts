@@ -102,10 +102,19 @@ const deletePageById = async (pageId: number) => {
   return page;
 };
 
+const getPageBySlug = async (slug: string) => {
+  const pageRepository = AppDataSource.getRepository(Page);
+  const page = await pageRepository.findOne({
+    where: { slug },
+  });
+  return page;
+};
+
 export default {
   getPages,
   createPage,
   getPageById,
   updatePageById,
   deletePageById,
+  getPageBySlug,
 };

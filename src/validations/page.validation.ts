@@ -23,6 +23,12 @@ const getPage = {
   }),
 };
 
+const getPageBySlug = {
+  params: Joi.object().keys({
+    id: Joi.number().required(),
+  }),
+};
+
 const updatePage = {
   params: Joi.object().keys({
     id: Joi.number().required(),
@@ -42,4 +48,5 @@ export default {
   getPage,
   updatePage,
   deletePage,
+  getPageBySlug,
 };

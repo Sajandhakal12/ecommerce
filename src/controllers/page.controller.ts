@@ -48,6 +48,14 @@ const getPage = catchAsync(async (req: Request, res: Response) => {
   res.send({ data: page, message: 'page detail' });
 });
 
+const getPageBySlug = catchAsync(async (req: Request, res: Response) => {
+  const page = await pageService.getPageBySlug(req.params.slug);
+  if (!page) {
+    throw new ApiError(httpStatus.NOT_FOUND, 'page not found!');
+  }
+  res.send({ data: page, message: 'page detail' });
+});
+
 const updatePage = catchAsync(async (req: Request, res: Response) => {
   const page = await pageService.updatePageById(parseInt(req.params.id), {
     ...req.body,
@@ -71,4 +79,5 @@ export default {
   getPage,
   updatePage,
   deletePage,
+  getPageBySlug,
 };

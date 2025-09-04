@@ -12,9 +12,11 @@ router
   .get(validate(pageValidation.getPages), pageController.getPages)
   .post(auth('create:page'), validate(pageValidation.createPage), pageController.createPage);
 
+router.route('/:slug').get(validate(pageValidation.getPageBySlug), pageController.getPageBySlug);
+
 router
   .route('/:id')
-  .get(auth('get:page'), validate(pageValidation.getPage), pageController.getPage)
+  .get(validate(pageValidation.getPage), pageController.getPage)
   .patch(auth('update:page'), validate(pageValidation.updatePage), pageController.updatePage)
   .delete(auth('delete:page'), validate(pageValidation.deletePage), pageController.deletePage);
 
