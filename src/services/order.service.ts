@@ -68,6 +68,9 @@ const getOrders = async (
   };
 };
 
+const toNum = (v: unknown): number => (typeof v === 'number' ? v : Number.parseFloat((v as any) ?? '0') || 0);
+
+const trunc2 = (n: number) => Math.trunc(n * 100) / 100;
 /**
  * Create a Order
  * @param {Object} orderBody
@@ -110,13 +113,62 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
 
   // Apply coupon discount if provided
   if (orderBody.coupon) {
+    const now = new Date();
     const coupon = await couponRepository.findOne({ where: { id: orderBody.coupon } });
 
     if (coupon) {
-      if (coupon.discountAmount) {
-        discountAmount = coupon.discountAmount;
-      } else if (coupon.discountPercentage) {
-        discountAmount = (totalAmount * coupon.discountPercentage) / 100;
+      const activeFrom = coupon.activeFrom ? new Date(coupon.activeFrom as any) : undefined;
+      const expiresAt = coupon.expiresAt ? new Date(coupon.expiresAt as any) : undefined;
+
+      if (activeFrom && now < activeFrom) throw new Error('COUPON_NOT_ACTIVE_YET');
+      if (expiresAt && now > expiresAt) throw new Error('COUPON_EXPIRED');
+
+      // 2) Numeric fields (your schema stores DECIMAL as strings like "5.00")
+      const minPurchaseAmount = toNum(coupon.minPurchaseAmount); // "5.00" -> 5
+      const maxPurchaseAmount = toNum(coupon.maxPurchaseAmount); // "0.00" -> 0 (no cap)
+      const fixedAmount = toNum(coupon.discountAmount); // "5.00"
+      const percent = toNum(coupon.discountPercentage); // "0.00"
+      const maxUsage = toNum(coupon.maxUsage) || null;
+      const maxUsagePerUser = toNum(coupon.maxUsagePerUser) || null;
+
+      // 3) Purchase amount constraints
+      if (minPurchaseAmount > 0 && totalAmount < minPurchaseAmount) {
+      } else if (maxPurchaseAmount > 0 && totalAmount > maxPurchaseAmount) {
+      } else {
+        // // 4) Usage limits (adjust WHERE to match your schema for “count as used”)
+        // // Example: count only orders that actually used this coupon and are not cancelled.
+        // const totalUsed = await orderRepository.count({
+        //   where: {
+        //     coupon: { id: coupon.id },
+        //     // Example if you keep a simple status column on Order:
+        //     // status: In(["order-pending","order-completed","order-success"])
+        //     // If you store statuses in a separate OrderStatus table, switch to QueryBuilder to count latest status only.
+        //   },
+        // });
+        // if (maxUsage && totalUsed >= maxUsage) throw new Error('COUPON_GLOBAL_USAGE_LIMIT_REACHED');
+
+        // const userUsed = await orderRepository.count({
+        //   where: {
+        //     coupon: { id: coupon.id },
+        //     customer: { id: customerId },
+        //     // Same status consideration as above
+        //   },
+        // });
+        // if (maxUsagePerUser && userUsed >= maxUsagePerUser) {
+        //   throw new Error('COUPON_USER_USAGE_LIMIT_REACHED');
+        // }
+
+        // 5) Calculate discount
+        // Priority: fixed amount if > 0, else percentage if > 0
+        if (fixedAmount > 0) {
+          discountAmount = fixedAmount;
+        } else if (percent > 0) {
+          discountAmount = (totalAmount * percent) / 100;
+        }
+
+        // Clamp to not exceed total and truncate to 2 decimals (no rounding)
+        discountAmount = Math.min(discountAmount, totalAmount);
+        discountAmount = trunc2(discountAmount);
       }
     }
   }
