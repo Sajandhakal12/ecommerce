@@ -129,7 +129,7 @@ const updateReviewById = async (reviewId: number, updateBody: IReviewUpdate, use
       .getRawOne();
 
     // Step 3: Update the product with the new average rating
-    await productRepository.update(review.product as any, { averageRating: avgRating });
+    await productRepository.update(review.product.id as any, { averageRating: avgRating });
   }
   return savedreview;
 };
