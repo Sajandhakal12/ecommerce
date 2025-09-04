@@ -20,13 +20,18 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
   const [salesData, orderStats, avgOrderValue, customerStats, ordersPerCustomer, productStats, topProducts] =
     await Promise.all([
       orderRepo
-        .createQueryBuilder('order')
+        .createQueryBuilder('o')
         .select([
-          `SUM(CASE WHEN order.createdAt >= :today THEN order.paidTotal ELSE 0 END) AS revenueToday`,
-          `SUM(CASE WHEN order.createdAt >= :month THEN order.paidTotal ELSE 0 END) AS revenueMonth`,
-          `SUM(CASE WHEN order.createdAt BETWEEN :lastMonthStart AND :lastMonthEnd THEN order.paidTotal ELSE 0 END) AS revenueLastMonth`,
+          `SUM(CASE WHEN o.createdAt >= :today THEN o.paidTotal ELSE 0 END) AS "revenueToday"`,
+          `SUM(CASE WHEN o.createdAt >= :month THEN o.paidTotal ELSE 0 END) AS "revenueMonth"`,
+          `SUM(CASE WHEN o.createdAt BETWEEN :lastMonthStart AND :lastMonthEnd THEN o.paidTotal ELSE 0 END) AS "revenueLastMonth"`,
         ])
-        .setParameters({ today: startOfToday, month: startOfMonth, lastMonthStart, lastMonthEnd })
+        .setParameters({
+          today: startOfToday.toISOString(), // ✅ make sure they’re strings
+          month: startOfMonth.toISOString(),
+          lastMonthStart: lastMonthStart.toISOString(),
+          lastMonthEnd: lastMonthEnd.toISOString(),
+        })
         .getRawOne(),
 
       orderRepo
