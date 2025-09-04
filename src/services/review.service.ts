@@ -115,7 +115,7 @@ const updateReviewById = async (reviewId: number, updateBody: IReviewUpdate, use
     throw new ApiError(httpStatus.NOT_FOUND, 'Review not found!');
   }
 
-  console.log(updateBody, 'review');
+  console.log(updateBody, review, 'review');
   Object.assign(review, updateBody);
   const savedreview = await reviewRepository.save(review);
 
