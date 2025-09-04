@@ -159,7 +159,7 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
 
   const order = await orderRepository.findOne({
     where: filter,
-    relations: ['orderStatus', 'products', 'products.product'],
+    relations: ['orderStatus', 'orderItems.product'],
   });
 
   if (!order) {
@@ -180,8 +180,8 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
     order.orderStatus.push(orderStatus);
 
     // Decrease product quantities when status changes to COMPLETED
-    if (isChangingToCompleted && !wasPreviouslyCompleted && order.products) {
-      for (const orderProduct of order.products as any) {
+    if (isChangingToCompleted && !wasPreviouslyCompleted && order.orderItems) {
+      for (const orderProduct of order.orderItems as any) {
         const product = await productRepository.findOne({
           where: { id: orderProduct.product.id },
         });
