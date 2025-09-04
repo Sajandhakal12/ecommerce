@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
 import { Coupon, Order, OrderItem, OrderStatus, Product } from '../entity';
 import ApiError from '../utils/ApiError';
-import { IOrder, IOrderUpdate, OrderStatusType } from '../interfaces';
+import { IOrder, OrderStatusType } from '../interfaces';
 import { AppDataSource } from '../db';
-import { In, IsNull, Not, ObjectLiteral } from 'typeorm';
+import { IsNull, Not, ObjectLiteral } from 'typeorm';
 
 /**
  * Query for order

@@ -13,6 +13,13 @@ const getWishLists = catchAsync(async (req: Request, res: Response) => {
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
   }
+
+  if (filter.user) {
+    filter.user = { id: filter.user };
+  }
+  if (filter.product) {
+    filter.product = { id: filter.product };
+  }
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "wishList_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
   // const cachedResult = await redisClient.get(cacheKey);
