@@ -151,6 +151,7 @@ const deleteReviewById = async (reviewId: number, user?: any) => {
   }
   const review = await reviewRepository.findOne({
     where: filter,
+    relations: ['product'],
   });
 
   if (!review) {
@@ -158,14 +159,16 @@ const deleteReviewById = async (reviewId: number, user?: any) => {
   }
   await reviewRepository.remove(review);
   // Step 2: Calculate the new average rating for the product
-  const { avgRating } = await reviewRepository
-    .createQueryBuilder('review')
-    .select('COALESCE(AVG(review.rating), 0)', 'avgRating')
-    .where('review.product = :product', { product: review.product })
-    .getRawOne();
+  if (review?.product) {
+    const { avgRating } = await reviewRepository
+      .createQueryBuilder('review')
+      .select('COALESCE(AVG(review.rating), 0)', 'avgRating')
+      .where('review.product = :product', { product: review.product.id })
+      .getRawOne();
 
-  // Step 3: Update the product with the new average rating
-  await productRepository.update(review.product as any, { averageRating: avgRating });
+    // Step 3: Update the product with the new average rating
+    await productRepository.update(review.product.id as any, { averageRating: avgRating });
+  }
   return review;
 };
 
