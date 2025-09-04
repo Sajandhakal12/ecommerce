@@ -8,7 +8,7 @@ const validate = (schema: any) => (req: Request, res: Response, next: NextFuncti
   const validSchema = pick(schema, ['params', 'query', 'body']);
   const object = pick(req, Object.keys(validSchema));
   const { value, error } = Joi.compile(validSchema)
-    .prefs({ errors: { label: 'key' }, abortEarly: false })
+    .prefs({ errors: { label: 'key' }, abortEarly: false, stripUnknown: true, allowUnknown: true })
     .validate(object);
 
   if (error) {
