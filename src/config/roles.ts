@@ -132,6 +132,10 @@ const allRoles: any = {
         req.body.user = req.user.id as any;
         return true;
       },
+      'delete:review': (req: Request) => {
+        req.query.user = req.user.id as any;
+        return true;
+      },
       'create:order': (req: Request) => {
         req.body.customer = req.user.id;
         return true;
