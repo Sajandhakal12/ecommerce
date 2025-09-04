@@ -71,13 +71,14 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
         .select(['COUNT(*) AS total', 'COUNT(CASE WHEN product.quantity = 0 THEN 1 END) AS outOfStock'])
         .getRawOne(),
 
-      await productRepo
+      productRepo
         .createQueryBuilder('product')
         .leftJoin('product.orderItems', 'item')
-        .leftJoin('order.orderStatus', 'status')
+        .leftJoin('item.order', 'order') // ✅ join order from orderItems
+        .leftJoin('order.orderStatus', 'status') // ✅ join orderStatus from order
         .select('product.id', 'id')
         .addSelect('product.name', 'name')
-        .addSelect("COALESCE(SUM(case when status.name = 'order-completed' then item.quantity  else 0 END), 0)", 'sold') // sum quantities safely
+        .addSelect("COALESCE(SUM(CASE WHEN status.name = 'order-completed' THEN item.quantity ELSE 0 END), 0)", 'sold')
         .groupBy('product.id')
         .addGroupBy('product.name')
         .orderBy('sold', 'DESC')
