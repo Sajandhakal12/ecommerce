@@ -25,7 +25,7 @@ const getPage = {
 
 const getPageBySlug = {
   params: Joi.object().keys({
-    slug: Joi.number().required(),
+    slug: Joi.string().required(),
   }),
 };
 
