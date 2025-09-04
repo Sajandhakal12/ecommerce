@@ -105,6 +105,8 @@ const changeStatus = {
   body: Joi.object()
     .keys({
       orderStatus: Joi.string().required(),
+      paidTotal: Joi.number().allow(null),
+      remark: Joi.string().allow(''),
     })
     .min(1),
 };

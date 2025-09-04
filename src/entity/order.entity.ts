@@ -72,4 +72,7 @@ export class Order extends CoreEntity implements IOrder {
 
   @Column({ nullable: true })
   email: String;
+
+  @Column({ nullable: true })
+  remark: String;
 }
