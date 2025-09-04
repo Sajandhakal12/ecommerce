@@ -44,7 +44,7 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
           `COUNT(CASE WHEN status.name = 'order-completed' THEN 1 END) AS delivered`,
           `COUNT(CASE WHEN status.name = 'order-cancelled' THEN 1 END) AS cancelled`,
         ])
-        .setParameters({ today: startOfToday, month: startOfMonth })
+        .setParameters({ today: startOfToday.toISOString(), month: startOfMonth.toISOString() })
         .getRawOne(),
 
       orderRepo.createQueryBuilder('order').select('AVG(order.paidTotal)', 'avg').getRawOne(),
