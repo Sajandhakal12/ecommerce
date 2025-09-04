@@ -12,7 +12,7 @@ router
   .get(validate(pageValidation.getPages), pageController.getPages)
   .post(auth('create:page'), validate(pageValidation.createPage), pageController.createPage);
 
-router.route('/:slug').get(validate(pageValidation.getPageBySlug), pageController.getPageBySlug);
+router.route('/slug/:slug').get(validate(pageValidation.getPageBySlug), pageController.getPageBySlug);
 
 router
   .route('/:id')
