@@ -75,4 +75,5 @@ export class Order extends CoreEntity implements IOrder {
 
   @Column({ nullable: true })
   remark: String;
+  products: boolean;
 }
