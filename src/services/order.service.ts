@@ -15,7 +15,7 @@ import { In, IsNull, Not, ObjectLiteral } from 'typeorm';
  * @returns {Promise<QueryResult>}
  */
 const getOrders = async (
-  filter: object,
+  filter: any,
   options: { sortBy?: string; limit?: number; page?: number },
 ): Promise<{
   results: ObjectLiteral[];
@@ -40,8 +40,19 @@ const getOrders = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
-    relations: ['customer', 'orderItems.product', 'orderStatus'],
+    relations: ['customer', 'orderItems.product', 'orderItems.product.reviews', 'orderStatus'],
   });
+
+  // ✅ If customerId is given, filter reviews in memory
+  if (filter?.customer?.id) {
+    orders.forEach((order) => {
+      order.orderItems.forEach((item) => {
+        if (item.product && item.product.reviews) {
+          item.product.reviews = item.product.reviews.filter((review) => review.user === filter?.customer?.id);
+        }
+      });
+    });
+  }
   return {
     results: orders,
     page: options.page,
