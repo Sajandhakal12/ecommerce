@@ -94,6 +94,7 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
     sales: {
       totalRevenueToday: parseFloat(salesData.revenueToday || 0),
       totalRevenueMonth: parseFloat(salesData.revenueMonth || 0),
+      totalRevenueLastMonth: parseFloat(salesData.revenueLastMonth || 0),
       revenueGrowth: parseFloat(revenueGrowth.toFixed(2)),
       averageOrderValue: parseFloat(avgOrderValue.avg || 0),
       refundRate: 0,
