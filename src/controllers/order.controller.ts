@@ -13,6 +13,9 @@ const getOrders = catchAsync(async (req: Request, res: Response) => {
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
   }
+  if (filter.customer) {
+    filter.customer = { id: filter.customer };
+  }
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "order_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
   // const cachedResult = await redisClient.get(cacheKey);
