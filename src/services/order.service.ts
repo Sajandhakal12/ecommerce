@@ -40,7 +40,13 @@ const getOrders = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
-    relations: ['customer', 'orderItems.product', 'orderItems.product.reviews', 'orderStatus'],
+    relations: [
+      'customer',
+      'orderItems.product',
+      'orderItems.product.reviews',
+      'orderItems.product.reviews.user',
+      'orderStatus',
+    ],
   });
 
   // ✅ If customerId is given, filter reviews in memory
@@ -48,7 +54,7 @@ const getOrders = async (
     orders.forEach((order) => {
       order.orderItems.forEach((item) => {
         if (item.product && item.product.reviews) {
-          item.product.reviews = item.product.reviews.filter((review) => review.user === filter?.customer?.id);
+          item.product.reviews = item.product.reviews.filter((review) => review?.user?.id === filter?.customer?.id);
         }
       });
     });
