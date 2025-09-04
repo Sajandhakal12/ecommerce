@@ -34,17 +34,20 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
         })
         .getRawOne(),
 
-      orderRepo
+      await orderRepo
         .createQueryBuilder('order')
         .leftJoin('order.orderStatus', 'status')
         .select([
-          `COUNT(CASE WHEN order.createdAt >= :today THEN 1 END) AS totalToday`,
-          `COUNT(CASE WHEN order.createdAt >= :month THEN 1 END) AS totalMonth`,
-          `COUNT(CASE WHEN status.name = 'order-pending' THEN 1 END) AS pending`,
-          `COUNT(CASE WHEN status.name = 'order-completed' THEN 1 END) AS delivered`,
-          `COUNT(CASE WHEN status.name = 'order-cancelled' THEN 1 END) AS cancelled`,
+          `SUM(CASE WHEN order.createdAt >= :today THEN 1 ELSE 0 END) AS "totalToday"`,
+          `SUM(CASE WHEN order.createdAt >= :month THEN 1 ELSE 0 END) AS "totalMonth"`,
+          `SUM(CASE WHEN status.name = 'order-pending' THEN 1 ELSE 0 END) AS "pending"`,
+          `SUM(CASE WHEN status.name = 'order-completed' THEN 1 ELSE 0 END) AS "delivered"`,
+          `SUM(CASE WHEN status.name = 'order-cancelled' THEN 1 ELSE 0 END) AS "cancelled"`,
         ])
-        .setParameters({ today: startOfToday.toISOString(), month: startOfMonth.toISOString() })
+        .setParameters({
+          today: startOfToday.toISOString(),
+          month: startOfMonth.toISOString(),
+        })
         .getRawOne(),
 
       orderRepo.createQueryBuilder('order').select('AVG(order.paidTotal)', 'avg').getRawOne(),
