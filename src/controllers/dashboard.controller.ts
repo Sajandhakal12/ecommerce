@@ -74,9 +74,10 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
       await productRepo
         .createQueryBuilder('product')
         .leftJoin('product.orderItems', 'item')
+        .leftJoin('order.orderStatus', 'status')
         .select('product.id', 'id')
         .addSelect('product.name', 'name')
-        .addSelect('COALESCE(SUM(item.quantity), 0)', 'sold') // sum quantities safely
+        .addSelect("COALESCE(SUM(case when status.name = 'order-completed' then item.quantity  else 0 END), 0)", 'sold') // sum quantities safely
         .groupBy('product.id')
         .addGroupBy('product.name')
         .orderBy('sold', 'DESC')
