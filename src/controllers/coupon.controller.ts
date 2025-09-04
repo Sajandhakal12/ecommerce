@@ -79,4 +79,5 @@ export default {
   getCoupon,
   updateCoupon,
   deleteCoupon,
+  statusCheck,
 };

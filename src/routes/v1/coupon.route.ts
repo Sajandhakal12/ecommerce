@@ -12,7 +12,7 @@ router
   .get(auth('getAll:coupon'), validate(couponValidation.getCoupons), couponController.getCoupons)
   .post(auth('create:coupon'), validate(couponValidation.createCoupon), couponController.createCoupon);
 
-router.route('/status/check').get(auth('get:coupon'), validate(couponValidation.statusCheck), couponController.getCoupon);
+router.route('/status/check').get(auth('get:coupon'), validate(couponValidation.statusCheck), couponController.statusCheck);
 
 router
   .route('/:id')
