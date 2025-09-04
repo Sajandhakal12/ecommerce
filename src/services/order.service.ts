@@ -167,8 +167,8 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
   }
 
   // Check if status is changing to COMPLETED
-  const isChangingToCompleted = updateBody.orderStatus === 'COMPLETED';
-  const wasPreviouslyCompleted = order.orderStatus?.some((status) => status.name === 'COMPLETED');
+  const isChangingToCompleted = updateBody.orderStatus === OrderStatusType.COMPLETED;
+  const wasPreviouslyCompleted = order.orderStatus?.some((status) => status.name === OrderStatusType.COMPLETED);
 
   if (updateBody.orderStatus) {
     const orderStatus = new OrderStatus();
