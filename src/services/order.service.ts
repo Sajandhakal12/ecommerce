@@ -152,31 +152,63 @@ const getOrderById = async (id: number, customerId?: number): Promise<Order> => 
 const updateOrderById = async (orderId: number, updateBody: any, customerId?: number): Promise<IOrder> => {
   const orderRepository = AppDataSource.getRepository(Order);
   const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
+  const productRepository = AppDataSource.getRepository(Product);
 
   const filter: any = { id: orderId };
   if (customerId) filter.customer = customerId;
+
   const order = await orderRepository.findOne({
     where: filter,
-    relations: ['orderStatus'],
+    relations: ['orderStatus', 'products', 'products.product'],
   });
 
   if (!order) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Order not found!');
   }
+
+  // Check if status is changing to COMPLETED
+  const isChangingToCompleted = updateBody.orderStatus === 'COMPLETED';
+  const wasPreviouslyCompleted = order.orderStatus?.some((status) => status.name === 'COMPLETED');
+
   if (updateBody.orderStatus) {
     const orderStatus = new OrderStatus();
     orderStatus.name = updateBody.orderStatus;
     orderStatus.order = order.id;
     await orderStatusRepository.save(orderStatus);
+
     if (!order.orderStatus) order.orderStatus = [];
     order.orderStatus.push(orderStatus);
+
+    // Decrease product quantities when status changes to COMPLETED
+    if (isChangingToCompleted && !wasPreviouslyCompleted && order.products) {
+      for (const orderProduct of order.products as any) {
+        const product = await productRepository.findOne({
+          where: { id: orderProduct.product.id },
+        });
+
+        if (product) {
+          if (product.quantity < orderProduct.quantity) {
+            throw new ApiError(
+              httpStatus.BAD_REQUEST,
+              `Insufficient stock for product: ${product.name}. Available: ${product.quantity}, Requested: ${orderProduct.quantity}`,
+            );
+          }
+
+          product.quantity -= orderProduct.quantity;
+
+          await productRepository.save(product);
+        }
+      }
+    }
+
     delete updateBody.orderStatus;
   } else {
     delete updateBody.orderStatus;
   }
+
   Object.assign(order, updateBody);
-  const savedorder = await orderRepository.save(order);
-  return savedorder;
+  const savedOrder = await orderRepository.save(order);
+  return savedOrder;
 };
 
 /**

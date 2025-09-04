@@ -42,6 +42,7 @@ export interface IOrder {
   paymentGateway: string;
   createdAt: Date;
   updatedAt: Date;
+  products?: any;
 }
 
 export interface IOrderUpdate {
