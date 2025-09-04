@@ -42,7 +42,7 @@ const updateReview = {
       order: Joi.number(),
       images: Joi.array(),
       rating: Joi.number(),
-      comment: Joi.string(),
+      comment: Joi.string().allow(''),
     })
     .min(1),
 };
