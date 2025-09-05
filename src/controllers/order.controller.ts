@@ -6,7 +6,7 @@ import catchAsync from '../utils/catchAsync';
 import orderService from '../services/order.service';
 import { ILike } from 'typeorm';
 import Email from '../services/email.service';
-import configService from 'src/services/config.service';
+import configService from '../services/config.service';
 import config from '../config/config';
 
 // import redisClient from '../redis-client';
