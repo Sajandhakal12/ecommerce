@@ -20,8 +20,8 @@ class Email {
     const html = pug.renderFile(`${__dirname}/../templates/${template}.pug`, {
       ...content,
     });
-    console.log(html);
     const mailOptions = {
+      to: this.to,
       from: config.email.from,
       subject,
       html,
