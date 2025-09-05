@@ -1,5 +1,3 @@
-import { add } from 'winston';
-
 const Joi = require('joi');
 
 const createConfig = {
