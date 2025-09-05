@@ -45,6 +45,7 @@ const getMenus = async (
       'children.categories',
       'children.children.categories',
       'collections',
+      'categories',
     ],
   });
   return {
