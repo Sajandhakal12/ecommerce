@@ -5,6 +5,10 @@ import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import orderService from '../services/order.service';
 import { ILike } from 'typeorm';
+import Email from '../services/email.service';
+import configService from 'src/services/config.service';
+import config from '../config/config';
+
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
 
@@ -40,6 +44,18 @@ const createOrder = catchAsync(async (req: Request, res: Response) => {
   });
   // invalidate cache
   // await invalidateCache("order_*");
+
+  const configData = await configService.getConfig();
+
+  await new Email(configData.salesEmail).prepareSend('order-sales', 'Order Created', {
+    appName: config.appName,
+    ...order,
+  });
+
+  await new Email(req.user.email).prepareSend('order-sales', 'Order Created', {
+    appName: config.appName,
+    ...order,
+  });
 
   res.status(httpStatus.CREATED).send({ data: order, message: 'order created' });
 });
