@@ -19,6 +19,9 @@ const createMenu = {
     order: Joi.number(),
     products: Joi.array().items(Joi.number()),
     isPublished: Joi.boolean(),
+    type: Joi.string().allow(''),
+    collections: Joi.array().items(Joi.number()),
+    categories: Joi.array().items(Joi.number()),
   }),
 };
 
@@ -40,6 +43,9 @@ const updateMenu = {
       order: Joi.number(),
       products: Joi.array().items(Joi.number()),
       isPublished: Joi.boolean(),
+      type: Joi.string().allow(''),
+      collections: Joi.array().items(Joi.number()),
+      categories: Joi.array().items(Joi.number()),
     })
     .min(1),
 };
