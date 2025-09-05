@@ -19,7 +19,7 @@ const getCollections = catchAsync(async (req: Request, res: Response) => {
     filter.isPublished = false;
   }
   if (filter.collectionType) {
-    filter.type = ILike(`${filter.collectionType}`);
+    filter.type = filter.collectionType;
     delete filter.collectionType;
   }
 
