@@ -202,10 +202,29 @@ const deleteProductById = async (productId: number) => {
   return product;
 };
 
+const topSelling = async () => {
+  const productRepo = AppDataSource.getRepository(Product);
+
+  return await productRepo
+    .createQueryBuilder('product')
+    .leftJoin('product.orderItems', 'item')
+    .leftJoin('item.order', 'order') // ✅ join order from orderItems
+    .leftJoin('order.orderStatus', 'status') // ✅ join orderStatus from order
+    .select('product.id', 'id')
+    .addSelect('product.name', 'name')
+    .addSelect("COALESCE(SUM(CASE WHEN status.name = 'order-completed' THEN item.quantity ELSE 0 END), 0)", 'sold')
+    .groupBy('product.id')
+    .addGroupBy('product.name')
+    .orderBy('sold', 'DESC')
+    .limit(10)
+    .getRawMany();
+};
+
 export default {
   getProducts,
   createProduct,
   getProductById,
   updateProductById,
   deleteProductById,
+  topSelling,
 };

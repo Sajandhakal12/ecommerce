@@ -20,6 +20,7 @@ const createCollection = {
     products: Joi.array(),
     isPublished: Joi.boolean(),
     type: Joi.string().allow(''),
+    subTitle: Joi.string().allow(''),
   }),
 };
 
@@ -42,6 +43,7 @@ const updateCollection = {
       products: Joi.array(),
       isPublished: Joi.boolean(),
       type: Joi.string().allow(''),
+      subTitle: Joi.string().allow(''),
     })
     .min(1),
 };

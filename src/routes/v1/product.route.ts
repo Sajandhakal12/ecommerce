@@ -12,6 +12,8 @@ router
   .get(validate(productValidation.getProducts), productController.getProducts)
   .post(auth('create:product'), validate(productValidation.createProduct), productController.createProduct);
 
+router.route('/topSelling').get(productController.topSelling);
+
 router
   .route('/:id')
   .get(validate(productValidation.getProduct), productController.getProduct)

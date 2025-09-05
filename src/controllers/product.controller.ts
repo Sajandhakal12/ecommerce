@@ -233,10 +233,16 @@ const deleteProduct = catchAsync(async (req: Request, res: Response) => {
   res.status(httpStatus.NO_CONTENT).send();
 });
 
+const topSelling = catchAsync(async (req: Request, res: Response) => {
+  const products = await productService.topSelling();
+  res.send({ data: products, message: 'product list' });
+});
+
 export default {
   getProducts,
   createProduct,
   getProduct,
   updateProduct,
   deleteProduct,
+  topSelling,
 };
