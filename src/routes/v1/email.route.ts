@@ -2,7 +2,7 @@ import express from 'express';
 import validate from '../../middlewares/validate';
 
 import Joi from 'joi';
-import Email from 'src/services/email.service';
+import Email from '../services/email.service';
 import configService from '../../services/config.service';
 
 const sendContactEmail = {
