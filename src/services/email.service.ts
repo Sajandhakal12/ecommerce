@@ -1,5 +1,5 @@
 import pug from 'pug';
-import htmlToText from 'html-to-text';
+import { convert } from 'html-to-text';
 
 import nodemailer from 'nodemailer';
 import config from '../config/config';
@@ -25,7 +25,7 @@ class Email {
       from: config.email.from,
       subject,
       html,
-      text: htmlToText.convert(html),
+      text: convert(html),
     };
 
     await this.send(mailOptions);
