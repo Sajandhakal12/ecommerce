@@ -39,6 +39,16 @@ const updateUser = {
     .min(1),
 };
 
+const updateMe = {
+  body: Joi.object()
+    .keys({
+      email: Joi.string().email(),
+      password: Joi.string().custom(password),
+      name: Joi.string(),
+    })
+    .min(1),
+};
+
 const deleteUser = {
   params: Joi.object().keys({
     userId: Joi.number(),
@@ -51,4 +61,5 @@ export default {
   getUser,
   updateUser,
   deleteUser,
+  updateMe,
 };

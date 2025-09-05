@@ -14,7 +14,7 @@ router
 router
   .route('/me')
   .get(auth(), userController.getMe)
-  .patch(auth(), validate(userValidation.updateUser), userController.updateUser);
+  .patch(auth(), validate(userValidation.updateMe), userController.updateMe);
 
 router
   .route('/:userId')
