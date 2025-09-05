@@ -1,0 +1,29 @@
+extends baseLayout
+
+block content
+    .container
+        // Header
+        .header
+        h1(style="margin: 0; font-size: 28px;") Verify Your Email Address
+        p(style="margin: 10px 0 0 0; opacity: 0.9;") Complete your registration with #{appName}
+
+        // Main Content
+        .content
+        p Thank you for creating an account with #{appName}! To complete your registration, please verify your email address by clicking the button below:
+
+        .text-center
+            a.button(href=verificationEmailUrl, target="_blank") Verify Email Address
+
+        p.text-center(style="margin: 10px 0;") Or copy and paste this URL into your browser:
+
+        .code-display
+            | #{verificationEmailUrl}
+
+        .info-box
+            h6(style="margin: 0 0 10px 0; color: #6c757d; font-size: 16px;") 🔒 Security Note:
+            p(style="margin: 0;") This verification link will expire in 24 hours. If you did not create an account with #{appName}, please ignore this email or contact our support team.
+
+        // Footer
+        .footer
+        p(style="margin: 0 0 10px 0;") This email was sent to #{userEmail} to verify your #{appName} account.
+        p(style="margin: 0 0 10px 0;") © #{new Date().getFullYear()} #{appName}. All rights reserved.

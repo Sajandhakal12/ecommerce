@@ -3,8 +3,9 @@ import catchAsync from '../utils/catchAsync';
 import authService from '../services/auth.service';
 import userService from '../services/user.service';
 import tokenService from '../services/token.service';
-import emailService from '../services/email.service';
+import Email from '../services/email.service';
 import { Request, Response } from 'express';
+import config from '../config/config';
 
 const register = catchAsync(async (req: Request, res: Response) => {
   const user = await userService.createUser(req.body);
@@ -30,8 +31,13 @@ const refreshTokens = catchAsync(async (req: Request, res: Response) => {
 });
 
 const forgotPassword = catchAsync(async (req: Request, res: Response) => {
-  const resetPasswordToken = await tokenService.generateResetPasswordToken(req.body.email);
-  await emailService.sendResetPasswordEmail(req.body.email, resetPasswordToken);
+  const { resetPasswordToken, user }: any = await tokenService.generateResetPasswordToken(req.body.email);
+  await new Email(req.body.email).prepareSend('forgot-password', 'Forget Password', {
+    appName: config.appName,
+    resetLink: `${config.weblink}/reset-password/${resetPasswordToken}`,
+    userName: user.name,
+    userEmail: req.body.email,
+  });
   res.status(httpStatus.NO_CONTENT).send();
 });
 
@@ -42,7 +48,12 @@ const resetPassword = catchAsync(async (req: Request, res: Response) => {
 
 const sendVerificationEmail = catchAsync(async (req: Request, res: Response) => {
   const verifyEmailToken = await tokenService.generateVerifyEmailToken(req.user);
-  if (req.user) await emailService.sendVerificationEmail(req.user.email, verifyEmailToken);
+  if (req.user)
+    await new Email(req.body.email).prepareSend('verify-email', 'Verify Email', {
+      appName: config.appName,
+      resetLink: `${config.weblink}/verify-email/${verifyEmailToken}`,
+      userEmail: req.body.email,
+    });
   res.status(httpStatus.NO_CONTENT).send();
 });
 

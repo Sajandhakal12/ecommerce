@@ -2,6 +2,7 @@ import { Column, Entity, ManyToMany, ManyToOne } from 'typeorm';
 import { ICategory } from '../interfaces';
 import { CoreEntity } from './coreEntity.entity';
 import { Product } from './product.entity';
+import { Menu } from './menu.entity';
 
 @Entity('category')
 export class Category extends CoreEntity implements ICategory {
@@ -31,4 +32,10 @@ export class Category extends CoreEntity implements ICategory {
 
   @ManyToMany(() => Product, (product) => product.category)
   products: Product[];
+
+  // ✅ Safe deletion of join table when product or menu is deleted
+  @ManyToMany(() => Menu, (menu) => menu.collections, {
+    onDelete: 'CASCADE',
+  })
+  menus: Menu[];
 }

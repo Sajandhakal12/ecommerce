@@ -15,6 +15,9 @@ export class Config extends CoreEntity {
   @Column({ type: 'varchar', length: 255, nullable: true })
   email: string;
 
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  salesEmail: string;
+
   @Column({ type: 'json', nullable: true })
   socialMediaLinks: { name: string; url: string; icon: string }[];
 

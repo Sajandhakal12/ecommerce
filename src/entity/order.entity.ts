@@ -4,6 +4,7 @@ import { IOrder, PaymentGatewayType, PaymentStatusType } from '../interfaces';
 import { User } from './user.entity';
 import { OrderStatus } from './orderStatus.entity';
 import { OrderItem } from './orderItems.entity';
+import { Vendor } from './vendors.entity';
 
 @Entity('order')
 export class Order extends CoreEntity implements IOrder {
@@ -76,4 +77,13 @@ export class Order extends CoreEntity implements IOrder {
   @Column({ nullable: true })
   remark: String;
   products: boolean;
+
+  @ManyToOne(() => Vendor, (vendor) => vendor.orders, { onDelete: 'CASCADE' })
+  vendor: Vendor;
+
+  @Column({ nullable: true })
+  deliveryName: string;
+
+  @Column({ nullable: true })
+  deliveryManPhone: string;
 }

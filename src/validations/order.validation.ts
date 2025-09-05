@@ -107,6 +107,9 @@ const changeStatus = {
       orderStatus: Joi.string().required(),
       paidTotal: Joi.number().allow(null),
       remark: Joi.string().allow(''),
+      vendor: Joi.number().allow(null),
+      deliveryName: Joi.string().allow(''),
+      deliveryManPhone: Joi.string().allow(''),
     })
     .min(1),
 };

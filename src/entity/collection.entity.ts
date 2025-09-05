@@ -2,6 +2,7 @@ import { Column, Entity, JoinTable, ManyToMany } from 'typeorm';
 import { Product } from './product.entity';
 import { CoreEntity } from './coreEntity.entity';
 import { ICollection } from '../interfaces';
+import { Menu } from './menu.entity';
 
 @Entity('collection')
 export class Collection extends CoreEntity implements ICollection {
@@ -17,10 +18,19 @@ export class Collection extends CoreEntity implements ICollection {
   @Column({ type: 'text', nullable: true })
   image: string;
 
+  @Column({ nullable: true })
+  type: string;
+
   @ManyToMany(() => Product, (product) => product.collections, { cascade: true })
   @JoinTable()
   products: Product[];
 
   @Column({ default: true })
   isPublished: boolean;
+
+  // ✅ Safe deletion of join table when product or menu is deleted
+  @ManyToMany(() => Menu, (menu) => menu.collections, {
+    onDelete: 'CASCADE',
+  })
+  menus: Menu[];
 }

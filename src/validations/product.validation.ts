@@ -1,5 +1,3 @@
-import { query } from 'express';
-
 const Joi = require('joi');
 
 const getProducts = {
@@ -11,7 +9,6 @@ const getProducts = {
     name: Joi.string().allow(''),
     category: Joi.string(),
     brand: Joi.string(),
-    vendor: Joi.number(),
     maxPrice: Joi.number(),
     minPrice: Joi.number(),
     variation: Joi.string(),

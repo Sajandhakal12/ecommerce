@@ -1,0 +1,84 @@
+extends baseLayout
+
+block content
+    main.container.py-4
+      .email-container.mx-auto.shadow
+        // Header
+        .header-bg.text-white.text-center.py-4.px-3
+          h1.h4.mb-1 Order Placed
+          p.mb-0 By #{order.customer.name}!
+
+        // Main Content
+        .bg-white.p-4
+          // Order Details
+          h5.h5.mb-3 Order Details
+          .card.mb-4
+            .card-body
+              .row.mb-2
+                .col-sm-4.text-muted Order Number:
+                .col-sm-8.fw-bold #{order.trackingNumber}
+              .row.mb-2
+                .col-sm-4.text-muted Order Date:
+                .col-sm-8 #{new Date(order.createdAt).toLocaleDateString()}
+              .row.mb-2
+                .col-sm-4.text-muted Total Amount:
+                .col-sm-8.fw-bold $#{order.amount}
+              .row.mb-2
+                .col-sm-4.text-muted Payment Method:
+                .col-sm-8 #{order.paymentGateway.replace(/_/g, ' ')}
+              .row
+                .col-sm-4.text-muted Payment Status:
+                .col-sm-8
+                  span.badge.rounded-pill(class=order.paymentStatus === 'payment-pending' ? 'bg-warning text-dark' : 'bg-success') 
+                    | #{order.paymentStatus.replace('payment-', '')}
+
+          // Order Status History
+          h5.h5.mb-3 Order Status History
+          .card.mb-4
+            .card-body
+              each status in order.orderStatus
+                .d-flex.justify-content-between.align-items-center.mb-2.pb-2.border-bottom
+                  div
+                    span.badge.rounded-pill.status-badge(class={
+                      'bg-warning text-dark': status.name === 'order-pending',
+                      'bg-info': status.name === 'order-processing',
+                      'bg-success': status.name === 'order-completed',
+                      'bg-danger': status.name === 'order-cancelled'
+                    }) 
+                      | #{status.name.replace('order-', '')}
+                  .text-muted.small
+                    | #{new Date(status.createdAt).toLocaleString()}
+
+          // Order Items
+          h5.h5.mb-3 Order Items
+          .card.mb-4
+            .card-body
+              each item in order.orderItems
+                .d-flex.mb-3.pb-3.border-bottom
+                  img.product-image.me-3(src=item.product.image, alt=item.product.name)
+                  .flex-grow-1
+                    h6.mb-1 #{item.product.name}
+                    .d-flex.justify-content-between
+                      span.text-muted Quantity: #{item.quantity}
+                      span.fw-bold $#{item.total}
+                    .text-muted Unit Price: $#{item.unitPrice}
+
+          // Shipping Information
+          h5.h5.mb-3 Shipping Information
+          .card.mb-4
+            .card-body
+              .row.mb-2
+                .col-sm-4.text-muted Shipping Address:
+                .col-sm-8 #{order.billingAddress}
+              if order.phone
+                .row.mb-2
+                  .col-sm-4.text-muted Phone:
+                  .col-sm-8 #{order.phone}
+              if order.email
+                .row.mb-2
+                  .col-sm-4.text-muted Email:
+                  .col-sm-8 #{order.email}
+              if order.remark
+                .row
+                  .col-sm-4.text-muted Order Note:
+                  .col-sm-8 #{order.remark}

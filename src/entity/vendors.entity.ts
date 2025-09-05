@@ -1,6 +1,7 @@
-import { Column, Entity } from 'typeorm';
+import { Column, Entity, OneToMany } from 'typeorm';
 import { IVendor } from '../interfaces';
 import { CoreEntity } from './coreEntity.entity';
+import { Order } from './order.entity';
 
 @Entity('vendor')
 export class Vendor extends CoreEntity implements IVendor {
@@ -30,10 +31,7 @@ export class Vendor extends CoreEntity implements IVendor {
 
   @Column({ default: true })
   isPublished: boolean;
-}
 
-// staffs?: User[];
-// orders_count: number;
-// products_count: number;
-// balance?: Balance;
-// settings?: ShopSettings;
+  @OneToMany(() => Order, (order) => order.vendor)
+  orders: Order[];
+}
