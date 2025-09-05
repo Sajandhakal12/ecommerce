@@ -6,7 +6,7 @@ import Email from '../../services/email.service';
 import configService from '../../services/config.service';
 
 const sendContactEmail = {
-  query: Joi.object().keys({
+  body: Joi.object().keys({
     name: Joi.string().required(),
     email: Joi.string().required(),
     message: Joi.string().required(),
