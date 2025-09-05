@@ -1,5 +1,5 @@
 import pug from 'pug';
-import { convert } from 'html-to-text';
+import { convert, htmlToText } from 'html-to-text';
 
 import nodemailer from 'nodemailer';
 import config from '../config/config';
