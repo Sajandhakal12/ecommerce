@@ -215,7 +215,7 @@ const topSelling = async () => {
     .addSelect('product.averageRating', 'averageRating')
     .addSelect('product.image', 'image')
     .addSelect('product.price', 'price')
-    .addSelect('product.salesPrice', 'salesPrice')
+    .addSelect('product.salePrice', 'salePrice')
     .addSelect("COALESCE(SUM(CASE WHEN status.name = 'order-completed' THEN item.quantity ELSE 0 END), 0)", 'sold')
     .groupBy('product.id')
     .addGroupBy('product.name')
