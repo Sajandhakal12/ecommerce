@@ -25,7 +25,7 @@ class Email {
       from: config.email.from,
       subject,
       html,
-      // text: htmlToText.convert(html),
+      text: htmlToText.convert(html),
     };
 
     await this.send(mailOptions);
