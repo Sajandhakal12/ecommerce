@@ -32,7 +32,7 @@ const refreshTokens = catchAsync(async (req: Request, res: Response) => {
 
 const forgotPassword = catchAsync(async (req: Request, res: Response) => {
   const { resetPasswordToken, user }: any = await tokenService.generateResetPasswordToken(req.body.email);
-  await new Email(req.body.email).prepareSend('forgot-password', 'Forget Password', {
+  await new Email(req.body.email).prepareSend('forget-password', 'Forget Password', {
     appName: config.appName,
     resetLink: `${config.weblink}/reset-password/${resetPasswordToken}`,
     userName: user.name,
