@@ -47,8 +47,6 @@ const createOrder = catchAsync(async (req: Request, res: Response) => {
 
   const configData = await configService.getConfig();
 
-  console.log(configData, 'configData', order);
-
   await new Email(configData.salesEmail).prepareSend('order-sales', 'Order Created', {
     appName: config.appName,
     order,
@@ -79,6 +77,17 @@ const updateOrder = catchAsync(async (req: Request, res: Response) => {
     },
     req.query.customer as any,
   );
+  const configData = await configService.getConfig();
+
+  await new Email(configData.salesEmail).prepareSend('order-sales', 'Order Update', {
+    appName: config.appName,
+    order,
+  });
+
+  await new Email(req.user.email).prepareSend('order-purchase', 'Order Update', {
+    appName: config.appName,
+    order,
+  });
   // invalidate cache
   // await invalidateCache("order_*");
   res.send({ data: order, message: 'order updated' });
