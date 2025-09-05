@@ -17,7 +17,7 @@ class Email {
   }
 
   async prepareSend(template: any, subject: any, content = {}) {
-    const html = pug.renderFile(`${__dirname}/../emails/${template}.pug`, {
+    const html = pug.renderFile(`${__dirname}/../templates/${template}.pug`, {
       ...content,
     });
     const mailOptions = {
