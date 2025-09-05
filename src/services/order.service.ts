@@ -191,9 +191,14 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   }
 
   Object.assign(order, orderBody);
-  await orderRepository.save(order);
+  const savedOrder = await orderRepository.save(order);
 
-  return order;
+  const orderWithCustomer = await orderRepository.findOne({
+    where: { id: savedOrder.id },
+    relations: ['customer'], // <- populate
+  });
+
+  return orderWithCustomer;
 };
 
 /**
