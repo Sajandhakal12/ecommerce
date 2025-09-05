@@ -2,10 +2,14 @@ const Joi = require('joi');
 
 const createConfig = {
   body: Joi.object().keys({
-    copyrightText: Joi.string(),
-    logoUrl: Joi.string(),
-    phoneNumber: Joi.string(),
-    email: Joi.string(),
+    copyrightText: Joi.string().allow(''),
+    logoUrl: Joi.string().allow(''),
+    phoneNumber: Joi.string().allow(''),
+    email: Joi.string().allow(''),
+    salesEmail: Joi.string().allow(''),
+    whatsapp: Joi.string().allow(''),
+    latitude: Joi.number().allow(null),
+    longitude: Joi.number().allow(null),
     socialMediaLinks: Joi.array().items(
       Joi.object({
         name: Joi.string(),

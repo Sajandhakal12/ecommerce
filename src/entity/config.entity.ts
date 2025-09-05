@@ -18,6 +18,15 @@ export class Config extends CoreEntity {
   @Column({ type: 'varchar', length: 255, nullable: true })
   salesEmail: string;
 
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  whatsapp: string;
+
+  @Column({ type: 'numeric', nullable: true })
+  latitude: number;
+
+  @Column({ type: 'numeric', nullable: true })
+  longitude: number;
+
   @Column({ type: 'json', nullable: true })
   socialMediaLinks: { name: string; url: string; icon: string }[];
 
