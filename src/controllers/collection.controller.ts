@@ -18,12 +18,13 @@ const getCollections = catchAsync(async (req: Request, res: Response) => {
   } else if (filter.type === 'unpublished') {
     filter.isPublished = false;
   }
+  delete filter.type;
+
   if (filter.collectionType) {
     filter.type = filter.collectionType;
     delete filter.collectionType;
   }
 
-  delete filter.type;
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "collection_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
   // const cachedResult = await redisClient.get(cacheKey);
