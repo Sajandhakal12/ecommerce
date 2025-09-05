@@ -9,7 +9,7 @@ import { ILike } from 'typeorm';
 // import invalidateCache from '../utils/invalidateCache';
 
 const getCollections = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type']);
+  const filter = pick(req.query, ['name', 'type', 'collectionType']);
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
   } else delete filter.name;
@@ -18,6 +18,11 @@ const getCollections = catchAsync(async (req: Request, res: Response) => {
   } else if (filter.type === 'unpublished') {
     filter.isPublished = false;
   }
+  if (filter.collectionType) {
+    filter.type = filter.collectionType;
+    delete filter.collectionType;
+  }
+
   delete filter.type;
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   // const cacheKey = "collection_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;

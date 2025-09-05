@@ -12,7 +12,7 @@ export class Collection extends CoreEntity implements ICollection {
   @Column({ type: 'text', nullable: true })
   description: string;
 
-  @Column({ type: 'integer' })
+  @Column({ type: 'integer', nullable: true })
   order: number;
 
   @Column({ type: 'text', nullable: true })

@@ -9,19 +9,19 @@ export class Category extends CoreEntity implements ICategory {
   @Column()
   name: string;
 
-  @Column()
+  @Column({ nullable: true })
   image: string;
 
-  @Column()
+  @Column({ nullable: true })
   details: string;
 
-  @Column()
+  @Column({ nullable: true })
   slug: string;
 
-  @Column()
+  @Column({ nullable: true })
   iconName: string;
 
-  @Column()
+  @Column({ nullable: true })
   type: string;
 
   @ManyToOne(() => Category, (category) => category, { nullable: true, onDelete: 'SET NULL' })

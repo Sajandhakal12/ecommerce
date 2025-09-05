@@ -10,7 +10,7 @@ export class Brand extends CoreEntity implements IBrand {
   @Column()
   description: string;
 
-  @Column()
+  @Column({ nullable: true })
   image: string;
 
   @Column()

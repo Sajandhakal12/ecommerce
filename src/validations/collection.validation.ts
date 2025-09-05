@@ -7,6 +7,7 @@ const getCollections = {
     page: Joi.number().integer().default(1),
     type: Joi.string().valid('all', 'published', 'unpublished'),
     name: Joi.string().allow(''),
+    collectionType: Joi.string().allow(''),
   }),
 };
 
@@ -18,6 +19,7 @@ const createCollection = {
     image: Joi.string(),
     products: Joi.array(),
     isPublished: Joi.boolean(),
+    type: Joi.string().allow(''),
   }),
 };
 
@@ -39,6 +41,7 @@ const updateCollection = {
       image: Joi.string(),
       products: Joi.array(),
       isPublished: Joi.boolean(),
+      type: Joi.string().allow(''),
     })
     .min(1),
 };
