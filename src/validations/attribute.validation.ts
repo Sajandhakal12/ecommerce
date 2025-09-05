@@ -1,6 +1,6 @@
 import { AttributeType } from '../interfaces';
 
-const Joi = require('joi');
+import Joi from 'joi';
 
 const getAttributes = {
   query: Joi.object().keys({

@@ -1,4 +1,4 @@
-const Joi = require('joi');
+import Joi from 'joi';
 
 const getBlogs = {
   query: Joi.object().keys({

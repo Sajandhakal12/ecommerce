@@ -1,0 +1,17 @@
+extends baseLayout
+
+block content
+    main.container
+      h1 New Contact Form Submission
+      .field
+        label Name:
+        span #{name}
+      .field
+        label Email:
+        span #{email}
+      .field
+        label Subject:
+        span #{subject && subject.length > 0 ? subject : 'N/A'}
+      .field
+        label Message:
+        .message-content #{message}

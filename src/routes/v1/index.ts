@@ -23,6 +23,7 @@ import configRoute from './config.route';
 import pageRoute from './page.route';
 import couponRoute from './coupon.route';
 import dashboardRoute from './dashboard.route';
+import emailRoute from './email.route';
 
 const router = express.Router();
 
@@ -118,6 +119,10 @@ const defaultRoutes = [
   {
     path: '/dashboard',
     route: dashboardRoute,
+  },
+  {
+    path: '/email',
+    route: emailRoute,
   },
 ];
 

@@ -1,6 +1,6 @@
 import { OrderStatusType, PaymentGatewayType } from '../interfaces';
 
-const Joi = require('joi');
+import Joi from 'joi';
 
 const getOrders = {
   query: Joi.object().keys({
