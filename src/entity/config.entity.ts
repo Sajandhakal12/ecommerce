@@ -12,6 +12,9 @@ export class Config extends CoreEntity {
   @Column({ type: 'varchar', length: 20, nullable: true })
   phoneNumber: string;
 
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  address: string;
+
   @Column({ type: 'varchar', length: 255, nullable: true })
   email: string;
 

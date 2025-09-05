@@ -1,3 +1,5 @@
+import { add } from 'winston';
+
 const Joi = require('joi');
 
 const createConfig = {
@@ -10,6 +12,7 @@ const createConfig = {
     whatsapp: Joi.string().allow(''),
     latitude: Joi.number().allow(null),
     longitude: Joi.number().allow(null),
+    address: Joi.string().allow(''),
     socialMediaLinks: Joi.array().items(
       Joi.object({
         name: Joi.string(),
