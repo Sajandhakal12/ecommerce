@@ -20,11 +20,12 @@ class Email {
     const html = pug.renderFile(`${__dirname}/../templates/${template}.pug`, {
       ...content,
     });
+    console.log(html);
     const mailOptions = {
       from: config.email.from,
       subject,
       html,
-      text: htmlToText.convert(html),
+      // text: htmlToText.convert(html),
     };
 
     await this.send(mailOptions);
