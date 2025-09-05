@@ -46,6 +46,7 @@ const getOrders = async (
       'orderItems.product.reviews',
       'orderItems.product.reviews.user',
       'orderStatus',
+      'vendor',
     ],
   });
 
@@ -212,7 +213,7 @@ const getOrderById = async (id: number, customerId?: number): Promise<Order> => 
   if (customerId) filter.customer = customerId;
   const order = await orderRepository.findOne({
     where: filter,
-    relations: ['customer', 'orderItems.product', 'orderStatus'],
+    relations: ['customer', 'orderItems.product', 'orderStatus', 'vendor'],
   });
   return order;
 };
