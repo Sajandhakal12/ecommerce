@@ -47,6 +47,8 @@ const createOrder = catchAsync(async (req: Request, res: Response) => {
 
   const configData = await configService.getConfig();
 
+  console.log(configData, 'configData', order);
+
   await new Email(configData.salesEmail).prepareSend('order-sales', 'Order Created', {
     appName: config.appName,
     ...order,
