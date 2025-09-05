@@ -49,15 +49,9 @@ const createOrder = catchAsync(async (req: Request, res: Response) => {
 
   console.log(configData, 'configData', order);
 
-  await new Email(configData.salesEmail).prepareSend('order-sales', 'Order Created', {
-    appName: config.appName,
-    ...order,
-  });
+  await new Email(configData.salesEmail).prepareSend('order-sales', 'Order Created', order);
 
-  await new Email(req.user.email).prepareSend('order-purchase', 'Order Created', {
-    appName: config.appName,
-    ...order,
-  });
+  await new Email(req.user.email).prepareSend('order-purchase', 'Order Created', order);
 
   res.status(httpStatus.CREATED).send({ data: order, message: 'order created' });
 });
