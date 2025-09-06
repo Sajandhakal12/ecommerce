@@ -138,14 +138,14 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
       } else {
         const totalUsed = await orderRepository.count({
           where: {
-            coupon: { id: coupon.id } as any,
+            coupon: coupon.id as any,
           },
         });
         if (maxUsage && totalUsed >= maxUsage) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon use limit exceeded');
 
         const userUsed = await orderRepository.count({
           where: {
-            coupon: { id: coupon.id } as any,
+            coupon: coupon.id as any,
             customer: { id: orderBody.customer } as any,
           },
         });

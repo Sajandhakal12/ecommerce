@@ -1,9 +1,9 @@
 import { Column, Entity, ManyToOne, OneToMany } from 'typeorm';
-import { CoreEntity } from './coreEntity.entity';
 import { IOrder, PaymentGatewayType, PaymentStatusType } from '../interfaces';
-import { User } from './user.entity';
-import { OrderStatus } from './orderStatus.entity';
+import { CoreEntity } from './coreEntity.entity';
 import { OrderItem } from './orderItems.entity';
+import { OrderStatus } from './orderStatus.entity';
+import { User } from './user.entity';
 import { Vendor } from './vendors.entity';
 
 @Entity('order')

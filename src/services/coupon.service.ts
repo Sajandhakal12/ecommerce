@@ -2,7 +2,7 @@ import { status as httpStatus } from 'http-status';
 import { ObjectLiteral } from 'typeorm';
 import { AppDataSource } from '../db';
 import { Coupon, Order } from '../entity';
-import { ICoupon, ICouponUpdate } from '../interfaces';
+import { ICoupon } from '../interfaces';
 import ApiError from '../utils/ApiError';
 import { toNum } from '../utils/methods';
 
@@ -88,14 +88,14 @@ const getCouponByCode = async (code: string, customer?: number): Promise<Coupon>
 
     const totalUsed = await orderRepository.count({
       where: {
-        coupon: { id: coupon.id } as any,
+        coupon: coupon.id as any,
       },
     });
     if (maxUsage && totalUsed >= maxUsage) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon use limit exceeded');
 
     const userUsed = await orderRepository.count({
       where: {
-        coupon: { id: coupon.id } as any,
+        coupon: coupon.id as any,
         customer: { id: customer } as any,
       },
     });
@@ -105,19 +105,6 @@ const getCouponByCode = async (code: string, customer?: number): Promise<Coupon>
     }
   }
   return coupon;
-};
-
-const updateCouponById = async (couponId: number, updateBody: ICouponUpdate): Promise<ICoupon> => {
-  const couponRepository = AppDataSource.getRepository(Coupon);
-  const coupon = await couponRepository.findOne({
-    where: { id: couponId },
-  });
-  if (!coupon) {
-    throw new ApiError(httpStatus.NOT_FOUND, 'Coupon not found!');
-  }
-  Object.assign(coupon, updateBody);
-  const savedcoupon = await couponRepository.save(coupon);
-  return savedcoupon;
 };
 
 /**
