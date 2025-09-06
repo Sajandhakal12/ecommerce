@@ -1,10 +1,10 @@
 import { status as httpStatus } from 'http-status';
-import { toNum } from 'src/utils/methods';
 import { ObjectLiteral } from 'typeorm';
 import { AppDataSource } from '../db';
 import { Coupon, Order } from '../entity';
 import { ICoupon, ICouponUpdate } from '../interfaces';
 import ApiError from '../utils/ApiError';
+import { toNum } from '../utils/methods';
 
 /**
  * Query for coupon
