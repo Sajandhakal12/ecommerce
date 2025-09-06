@@ -93,15 +93,17 @@ const getCouponByCode = async (code: string, customer?: number): Promise<Coupon>
     });
     if (maxUsage && totalUsed >= maxUsage) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon use limit exceeded');
 
-    const userUsed = await orderRepository.count({
-      where: {
-        coupon: coupon.id as any,
-        customer: { id: customer } as any,
-      },
-    });
+    if (customer && maxUsagePerUser) {
+      const userUsed = await orderRepository.count({
+        where: {
+          coupon: coupon.id as any,
+          customer: { id: customer } as any,
+        },
+      });
 
-    if (maxUsagePerUser && userUsed >= maxUsagePerUser) {
-      throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon user limit exceeded');
+      if (maxUsagePerUser && userUsed >= maxUsagePerUser) {
+        throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon user limit exceeded');
+      }
     }
   }
   return coupon;

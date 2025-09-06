@@ -111,7 +111,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   // orderBody.orderItems = orderItems;
 
   // Apply coupon discount if provided
-  if (orderBody.coupon && orderBody.customer) {
+  if (orderBody.coupon) {
     const now = new Date();
     const coupon = await couponRepository.findOne({ where: { id: orderBody.coupon } });
 
@@ -143,15 +143,17 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
         });
         if (maxUsage && totalUsed >= maxUsage) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon use limit exceeded');
 
-        const userUsed = await orderRepository.count({
-          where: {
-            coupon: coupon.id as any,
-            customer: { id: orderBody.customer } as any,
-          },
-        });
+        if (orderBody.customer && maxUsagePerUser) {
+          const userUsed = await orderRepository.count({
+            where: {
+              coupon: coupon.id as any,
+              customer: { id: orderBody.customer } as any,
+            },
+          });
 
-        if (maxUsagePerUser && userUsed >= maxUsagePerUser) {
-          throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon user limit exceeded');
+          if (maxUsagePerUser && userUsed >= maxUsagePerUser) {
+            throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon user limit exceeded');
+          }
         }
 
         // 5) Calculate discount
