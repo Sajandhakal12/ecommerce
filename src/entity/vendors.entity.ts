@@ -5,9 +5,6 @@ import { Order } from './order.entity';
 
 @Entity('vendor')
 export class Vendor extends CoreEntity implements IVendor {
-  @Column()
-  owner: string;
-
   @Column({ nullable: true, default: false })
   is_active: boolean;
 

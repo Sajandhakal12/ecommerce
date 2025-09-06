@@ -17,7 +17,6 @@ const createVendor = {
     description: Joi.string(),
     logo: Joi.string(),
     cover_image: Joi.string(),
-    owner: Joi.number().required(),
     isPublished: Joi.boolean(),
   }),
 };
@@ -39,7 +38,6 @@ const updateVendor = {
       description: Joi.string(),
       logo: Joi.string(),
       cover_image: Joi.string(),
-      owner: Joi.number(),
       isPublished: Joi.boolean(),
     })
     .min(1),
