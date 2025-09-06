@@ -1,9 +1,10 @@
 import { status as httpStatus } from 'http-status';
-import { Coupon } from '../entity';
-import ApiError from '../utils/ApiError';
-import { ICoupon, ICouponUpdate } from '../interfaces';
-import { AppDataSource } from '../db';
+import { toNum } from 'src/utils/methods';
 import { ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { Coupon, Order } from '../entity';
+import { ICoupon, ICouponUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Query for coupon
@@ -66,20 +67,46 @@ const getCouponById = async (id: number): Promise<Coupon> => {
   return coupon;
 };
 
-const getCouponByCode = async (code: string): Promise<Coupon> => {
+const getCouponByCode = async (code: string, customer?: number): Promise<Coupon> => {
   const couponRepository = AppDataSource.getRepository(Coupon);
+  const orderRepository = AppDataSource.getRepository(Order);
+
   const coupon = await couponRepository.findOne({
     where: { code },
   });
+  const now = new Date();
+
+  if (coupon) {
+    const activeFrom = coupon.activeFrom ? new Date(coupon.activeFrom as any) : undefined;
+    const expiresAt = coupon.expiresAt ? new Date(coupon.expiresAt as any) : undefined;
+
+    if (activeFrom && now < activeFrom) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon not active yet');
+    if (expiresAt && now > expiresAt) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon has already expired');
+
+    const maxUsage = toNum(coupon.maxUsage) || null;
+    const maxUsagePerUser = toNum(coupon.maxUsagePerUser) || null;
+
+    const totalUsed = await orderRepository.count({
+      where: {
+        coupon: { id: coupon.id } as any,
+      },
+    });
+    if (maxUsage && totalUsed >= maxUsage) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon use limit exceeded');
+
+    const userUsed = await orderRepository.count({
+      where: {
+        coupon: { id: coupon.id } as any,
+        customer: { id: customer } as any,
+      },
+    });
+
+    if (maxUsagePerUser && userUsed >= maxUsagePerUser) {
+      throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon user limit exceeded');
+    }
+  }
   return coupon;
 };
 
-/**
- * Update Coupon by id
- * @param {ObjectId} CouponId
- * @param {Object} updateBody
- * @returns {Promise<Coupon>}
- */
 const updateCouponById = async (couponId: number, updateBody: ICouponUpdate): Promise<ICoupon> => {
   const couponRepository = AppDataSource.getRepository(Coupon);
   const coupon = await couponRepository.findOne({

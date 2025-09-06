@@ -1,9 +1,10 @@
 import { status as httpStatus } from 'http-status';
-import { Coupon, Order, OrderItem, OrderStatus, Product } from '../entity';
-import ApiError from '../utils/ApiError';
-import { IOrder, OrderStatusType } from '../interfaces';
-import { AppDataSource } from '../db';
 import { IsNull, Not, ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { Coupon, Order, OrderItem, OrderStatus, Product } from '../entity';
+import { IOrder, OrderStatusType } from '../interfaces';
+import ApiError from '../utils/ApiError';
+import { toNum, trunc2 } from '../utils/methods';
 
 /**
  * Query for order
@@ -69,9 +70,6 @@ const getOrders = async (
   };
 };
 
-const toNum = (v: unknown): number => (typeof v === 'number' ? v : Number.parseFloat((v as any) ?? '0') || 0);
-
-const trunc2 = (n: number) => Math.trunc(n * 100) / 100;
 /**
  * Create a Order
  * @param {Object} orderBody
@@ -113,7 +111,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   // orderBody.orderItems = orderItems;
 
   // Apply coupon discount if provided
-  if (orderBody.coupon) {
+  if (orderBody.coupon && orderBody.customer) {
     const now = new Date();
     const coupon = await couponRepository.findOne({ where: { id: orderBody.coupon } });
 
@@ -121,8 +119,8 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
       const activeFrom = coupon.activeFrom ? new Date(coupon.activeFrom as any) : undefined;
       const expiresAt = coupon.expiresAt ? new Date(coupon.expiresAt as any) : undefined;
 
-      if (activeFrom && now < activeFrom) throw new Error('COUPON_NOT_ACTIVE_YET');
-      if (expiresAt && now > expiresAt) throw new Error('COUPON_EXPIRED');
+      if (activeFrom && now < activeFrom) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon not active yet');
+      if (expiresAt && now > expiresAt) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon has already expired');
 
       // 2) Numeric fields (your schema stores DECIMAL as strings like "5.00")
       const minPurchaseAmount = toNum(coupon.minPurchaseAmount); // "5.00" -> 5
@@ -134,30 +132,27 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
 
       // 3) Purchase amount constraints
       if (minPurchaseAmount > 0 && totalAmount < minPurchaseAmount) {
+        throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon minimum purchase amount not met');
       } else if (maxPurchaseAmount > 0 && totalAmount > maxPurchaseAmount) {
+        throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon maximum purchase amount exceeded');
       } else {
-        // // 4) Usage limits (adjust WHERE to match your schema for “count as used”)
-        // // Example: count only orders that actually used this coupon and are not cancelled.
-        // const totalUsed = await orderRepository.count({
-        //   where: {
-        //     coupon: { id: coupon.id },
-        //     // Example if you keep a simple status column on Order:
-        //     // status: In(["order-pending","order-completed","order-success"])
-        //     // If you store statuses in a separate OrderStatus table, switch to QueryBuilder to count latest status only.
-        //   },
-        // });
-        // if (maxUsage && totalUsed >= maxUsage) throw new Error('COUPON_GLOBAL_USAGE_LIMIT_REACHED');
+        const totalUsed = await orderRepository.count({
+          where: {
+            coupon: { id: coupon.id } as any,
+          },
+        });
+        if (maxUsage && totalUsed >= maxUsage) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon use limit exceeded');
 
-        // const userUsed = await orderRepository.count({
-        //   where: {
-        //     coupon: { id: coupon.id },
-        //     customer: { id: customerId },
-        //     // Same status consideration as above
-        //   },
-        // });
-        // if (maxUsagePerUser && userUsed >= maxUsagePerUser) {
-        //   throw new Error('COUPON_USER_USAGE_LIMIT_REACHED');
-        // }
+        const userUsed = await orderRepository.count({
+          where: {
+            coupon: { id: coupon.id } as any,
+            customer: { id: orderBody.customer } as any,
+          },
+        });
+
+        if (maxUsagePerUser && userUsed >= maxUsagePerUser) {
+          throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon user limit exceeded');
+        }
 
         // 5) Calculate discount
         // Priority: fixed amount if > 0, else percentage if > 0

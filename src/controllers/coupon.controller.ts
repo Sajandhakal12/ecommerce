@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import pick from '../utils/pick';
+import { ILike } from 'typeorm';
+import couponService from '../services/coupon.service';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
-import couponService from '../services/coupon.service';
-import { ILike } from 'typeorm';
+import pick from '../utils/pick';
 
 // import redisClient from '../redis-client';
 // import invalidateCache from '../utils/invalidateCache';
@@ -49,7 +49,7 @@ const getCoupon = catchAsync(async (req: Request, res: Response) => {
 });
 
 const statusCheck = catchAsync(async (req: Request, res: Response) => {
-  const coupon = await couponService.getCouponByCode(req.query.code as string);
+  const coupon = await couponService.getCouponByCode(req.query.code as string, req.user.id as number);
   if (!coupon) {
     throw new ApiError(httpStatus.NOT_FOUND, 'coupon not found!');
   }
