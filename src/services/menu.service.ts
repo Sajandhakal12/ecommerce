@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import { Menu } from '../entity';
-import ApiError from '../utils/ApiError';
-import { IMenu, IMenuUpdate } from '../interfaces';
-import { AppDataSource } from '../db';
 import { ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { Menu } from '../entity';
+import { IMenu, IMenuUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Query for menu
@@ -29,6 +29,8 @@ const getMenus = async (
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [menus, total] = await menuRepository.findAndCount({
     where: filter,

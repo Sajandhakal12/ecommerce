@@ -1,8 +1,8 @@
 import { status as httpStatus } from 'http-status';
-import { User } from '../entity';
-import ApiError from '../utils/ApiError';
-import { IUser, IUserUpdate } from '../interfaces';
 import { AppDataSource } from '../db';
+import { User } from '../entity';
+import { IUser, IUserUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Create a user
@@ -36,6 +36,8 @@ const queryUsers = async (filter: object, options: { sortBy?: string; limit?: nu
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [users, total] = await userRepository.findAndCount({
     where: filter,

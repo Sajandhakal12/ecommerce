@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import { Blog } from '../entity';
-import ApiError from '../utils/ApiError';
-import { IBlog, IBlogUpdate } from '../interfaces';
-import { AppDataSource } from '../db';
 import { ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { Blog } from '../entity';
+import { IBlog, IBlogUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Query for blog
@@ -29,6 +29,8 @@ const getBlogs = async (
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [blogs, total] = await blogRepository.findAndCount({
     where: filter,

@@ -30,6 +30,8 @@ const getOrders = async (
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [orders, total] = await orderRepository.findAndCount({
     where: {

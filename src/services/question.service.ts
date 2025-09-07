@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import { Question } from '../entity';
-import ApiError from '../utils/ApiError';
-import { IQuestion, IQuestionUpdate } from '../interfaces';
-import { AppDataSource } from '../db';
 import { ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { Question } from '../entity';
+import { IQuestion, IQuestionUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Query for question
@@ -29,6 +29,8 @@ const getQuestions = async (
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [questions, total] = await questionRepository.findAndCount({
     where: filter,

@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import { Faq } from '../entity';
-import ApiError from '../utils/ApiError';
-import { IFaq, IFaqUpdate } from '../interfaces';
-import { AppDataSource } from '../db';
 import { ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { Faq } from '../entity';
+import { IFaq, IFaqUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Query for faq
@@ -29,6 +29,8 @@ const getFaqs = async (
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [faqs, total] = await faqRepository.findAndCount({
     where: filter,

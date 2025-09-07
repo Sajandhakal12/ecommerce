@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import { Wishlist } from '../entity';
-import ApiError from '../utils/ApiError';
-import { IWishList, IWishListUpdate } from '../interfaces';
-import { AppDataSource } from '../db';
 import { ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { Wishlist } from '../entity';
+import { IWishList, IWishListUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Query for wishList
@@ -29,6 +29,8 @@ const getWishLists = async (
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [wishLists, total] = await wishListRepository.findAndCount({
     where: filter,

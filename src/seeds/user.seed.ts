@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-import { User } from '../entity';
 import { AppDataSource } from '../db';
+import { User } from '../entity';
 
 export class SeedUser1590519635402 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<any> {

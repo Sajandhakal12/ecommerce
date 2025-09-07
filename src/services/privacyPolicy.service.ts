@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import { PrivacyPolicy } from '../entity';
-import ApiError from '../utils/ApiError';
-import { IPrivacyPolicy, IPrivacyPolicyUpdate } from '../interfaces';
-import { AppDataSource } from '../db';
 import { ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { PrivacyPolicy } from '../entity';
+import { IPrivacyPolicy, IPrivacyPolicyUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Query for privacyPolicy
@@ -29,6 +29,8 @@ const getPrivacyPolicys = async (
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [privacyPolicys, total] = await privacyPolicyRepository.findAndCount({
     where: filter,

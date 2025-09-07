@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import { Cart, CartItem, Product } from '../entity';
-import ApiError from '../utils/ApiError';
-import { ICartCreate, ICartUpdate } from '../interfaces';
-import { AppDataSource } from '../db';
 import { ObjectLiteral } from 'typeorm';
+import { AppDataSource } from '../db';
+import { Cart, CartItem, Product } from '../entity';
+import { ICartCreate, ICartUpdate } from '../interfaces';
+import ApiError from '../utils/ApiError';
 
 /**
  * Query for cart
@@ -29,6 +29,8 @@ const getCarts = async (
   if (options.sortBy) {
     const [key, orderOption] = options.sortBy.split(':');
     order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+  } else {
+    order = { createdAt: 'DESC' } as any;
   }
   const [carts, total] = await cartRepository.findAndCount({
     where: filter,
