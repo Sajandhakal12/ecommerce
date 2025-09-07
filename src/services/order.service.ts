@@ -90,7 +90,9 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   let finalAmount = 0;
   let orderItems = [];
   for (const item of orderBody.orderItems || []) {
-    const product = await productRepository.findOne({ where: { id: item.productId } });
+    const product = await productRepository.findOne({ where: { id: item.product } });
+
+    console.log(product, 'product');
 
     if (!product) {
       continue;

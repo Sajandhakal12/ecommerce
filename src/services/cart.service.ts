@@ -61,7 +61,6 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
   // Fetch the product
   const product = await productRepository.findOne({ where: { id: cartBody.product } });
   if (!product) throw new Error('Product not found');
-  console.log(product, 'product');
 
   // Find or create a cart for the user
   let cart = await cartRepository.findOne({ where: { user: cartBody.user }, relations: ['items', 'items.product'] });
@@ -72,9 +71,6 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
     cart.items = [];
     cart.totalPrice = 0;
   }
-
-  // Check if the product is already in the cart
-  console.log(cart.items, 'cart');
 
   let cartItemIndex = cart.items.findIndex((item) => item.product.id === product.id);
 
@@ -91,9 +87,7 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
   } else {
     // Create a new cart item
     const cartItem = new CartItem();
-    console.log('test');
     cartItem.cart = cart.id;
-    console.log('test 2');
 
     cartItem.product = product;
     cartItem.quantity = cartBody.quantity;
