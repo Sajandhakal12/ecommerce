@@ -61,6 +61,7 @@ const getOrders = async (
           item.product.reviews = item.product.reviews.filter((review) => review?.user?.id === filter?.customer?.id);
         }
       });
+      order.orderStatus = order.orderStatus?.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()) || [];
     });
   }
   return {
@@ -212,6 +213,8 @@ const getOrderById = async (id: number, customerId?: number): Promise<Order> => 
     where: filter,
     relations: ['customer', 'orderItems.product', 'orderStatus', 'vendor'],
   });
+  order.orderStatus = order.orderStatus?.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()) || [];
+
   return order;
 };
 
