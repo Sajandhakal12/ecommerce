@@ -92,23 +92,19 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   for (const item of orderBody.orderItems || []) {
     const product = await productRepository.findOne({ where: { id: item.product } });
 
-    console.log(product, 'product');
+    if (product) {
+      const productTotal = product.salePrice * (item.quantity || 1);
+      totalAmount += productTotal;
 
-    if (!product) {
-      continue;
+      const orderItem = new OrderItem();
+      orderItem.order = order.id;
+      orderItem.variation = item.variation;
+      orderItem.product = product;
+      orderItem.quantity = item.quantity || 1;
+      orderItem.unitPrice = product.salePrice || 0;
+      orderItem.total = productTotal;
+      orderItems.push(orderItem);
     }
-
-    const productTotal = product.salePrice * (item.quantity || 1);
-    totalAmount += productTotal;
-
-    const orderItem = new OrderItem();
-    orderItem.order = order.id;
-    orderItem.variation = item.variation;
-    orderItem.product = product;
-    orderItem.quantity = item.quantity || 1;
-    orderItem.unitPrice = product.salePrice || 0;
-    orderItem.total = productTotal;
-    orderItems.push(orderItem);
   }
   orderBody.orderItems = orderItems;
   // await Promise.all(orderItems);
