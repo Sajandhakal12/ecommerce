@@ -30,6 +30,10 @@ const getAreas = catchAsync(async (req: Request, res: Response) => {
 });
 
 const createArea = catchAsync(async (req: Request, res: Response) => {
+  const body = req.body;
+  if (body.city) {
+    body.city = body.city.map((id: number) => ({ id }));
+  }
   const area = await areaService.createArea({
     ...req.body,
     createdBy: req.user.id,
