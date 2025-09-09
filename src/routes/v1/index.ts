@@ -1,29 +1,31 @@
 import express from 'express';
-import authRoute from './auth.route';
-import userRoute from './user.route';
-import docsRoute from './docs.route';
-import categoryRoute from './category.route';
-import faqRoute from './faq.route';
+import areaRoute from './area.route';
 import attributeRoute from './attribute.route';
-import brandRoute from './brand.route';
-import vendorRoute from './vendor.route';
-import productRoute from './product.route';
-import menuRoute from './menu.route';
+import authRoute from './auth.route';
 import blogRoute from './blog.route';
-import testimonialRoute from './testimonial.route';
-import questionRoute from './question.route';
+import brandRoute from './brand.route';
 import cartRoute from './cart.route';
-import fileUploadRoute from './fileupload.route';
-import privacyPolicyRoute from './privacyPolicy.route';
-import wishListRoute from './wishList.route';
+import categoryRoute from './category.route';
+import cityRoute from './city.route';
 import collectionRoute from './collection.route';
-import orderRoute from './order.route';
-import reviewRoute from './review.route';
 import configRoute from './config.route';
-import pageRoute from './page.route';
 import couponRoute from './coupon.route';
 import dashboardRoute from './dashboard.route';
+import docsRoute from './docs.route';
 import emailRoute from './email.route';
+import faqRoute from './faq.route';
+import fileUploadRoute from './fileupload.route';
+import menuRoute from './menu.route';
+import orderRoute from './order.route';
+import pageRoute from './page.route';
+import privacyPolicyRoute from './privacyPolicy.route';
+import productRoute from './product.route';
+import questionRoute from './question.route';
+import reviewRoute from './review.route';
+import testimonialRoute from './testimonial.route';
+import userRoute from './user.route';
+import vendorRoute from './vendor.route';
+import wishListRoute from './wishList.route';
 
 const router = express.Router();
 
@@ -123,6 +125,14 @@ const defaultRoutes = [
   {
     path: '/email',
     route: emailRoute,
+  },
+  {
+    path: '/area',
+    route: areaRoute,
+  },
+  {
+    path: '/city',
+    route: cityRoute,
   },
 ];
 

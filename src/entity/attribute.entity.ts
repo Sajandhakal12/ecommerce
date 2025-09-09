@@ -1,5 +1,5 @@
 import { Column, Entity } from 'typeorm';
-import { IAttribute, AttributeType } from '../interfaces';
+import { AttributeType, IAttribute } from '../interfaces';
 import { CoreEntity } from './coreEntity.entity';
 
 @Entity('attribute')

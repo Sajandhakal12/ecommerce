@@ -117,6 +117,15 @@ const allRoles: any = {
       'delete:coupon',
 
       'get:dashboard',
+
+      'get:area',
+      'create:area',
+      'update:area',
+      'delete:area',
+      'get:city',
+      'create:city',
+      'update:city',
+      'delete:city',
     ],
     dynamic: {},
   },
@@ -185,4 +194,4 @@ const allRoles: any = {
 const roles = Object.keys(allRoles);
 const roleRights = allRoles;
 
-export { roles, roleRights };
+export { roleRights, roles };
