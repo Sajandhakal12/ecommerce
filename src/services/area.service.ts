@@ -29,6 +29,7 @@ const getAreas = async (
     order: options.sortBy ? { [options.sortBy]: options.sortBy.endsWith('DESC') ? 'DESC' : 'ASC' } : undefined,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
+    relations: ['city'],
   });
   return {
     results: areas,
@@ -61,6 +62,7 @@ const getAreaById = async (id: number): Promise<Area> => {
   const areaRepository = AppDataSource.getRepository(Area);
   const area = await areaRepository.findOne({
     where: { id },
+    relations: ['city'],
   });
   return area;
 };
