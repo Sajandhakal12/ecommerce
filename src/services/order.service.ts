@@ -92,9 +92,9 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   let finalAmount = 0;
   let orderItems = [];
   let deliveryFee = 0;
-  let areaName = '';
-  let cityName = '';
-  let Province = '';
+  // let areaName = '';
+  // let cityName = '';
+  // let Province = '';
   for (const item of orderBody.orderItems || []) {
     const product = await productRepository.findOne({ where: { id: item.product } });
 
@@ -118,15 +118,15 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
 
   if (orderBody.area) {
     const area = await areaRepository.findOne({
-      where: { name: orderBody.area },
+      where: { id: orderBody.area },
       relations: ['city'], // If you need city information
     });
 
     if (area) {
       deliveryFee = +area.deliveryFee || 0;
-      areaName = area.name || '';
-      cityName = area.city.name || '';
-      Province = area.city.province || '';
+      // areaName = area.name || '';
+      // cityName = area.city.name || '';
+      // Province = area.city.province || '';
     }
     orderBody.area = { id: orderBody.area };
     orderBody.city = { id: orderBody.city };
