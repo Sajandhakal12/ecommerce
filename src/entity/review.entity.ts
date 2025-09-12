@@ -1,8 +1,8 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn } from 'typeorm';
-import { User } from './user.entity';
-import { Product } from './product.entity';
-import { Order } from './order.entity';
+import { Column, Entity, ManyToOne } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
+import { Order } from './order.entity';
+import { Product } from './product.entity';
+import { User } from './user.entity';
 
 @Entity('review')
 export class Review extends CoreEntity {

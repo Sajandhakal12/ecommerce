@@ -37,6 +37,7 @@ const getReviews = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
+    relations: ['user', 'product'],
   });
   return {
     results: reviews,
@@ -89,6 +90,7 @@ const getReviewById = async (id: number, user?: any): Promise<Review> => {
 
   const review = await reviewRepository.findOne({
     where: filter,
+    relations: ['user', 'product'],
   });
   return review;
 };
