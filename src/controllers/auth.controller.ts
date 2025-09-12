@@ -1,11 +1,11 @@
-import { status as httpStatus } from 'http-status';
-import catchAsync from '../utils/catchAsync';
-import authService from '../services/auth.service';
-import userService from '../services/user.service';
-import tokenService from '../services/token.service';
-import Email from '../services/email.service';
 import { Request, Response } from 'express';
+import { status as httpStatus } from 'http-status';
 import config from '../config/config';
+import authService from '../services/auth.service';
+import Email from '../services/email.service';
+import tokenService from '../services/token.service';
+import userService from '../services/user.service';
+import catchAsync from '../utils/catchAsync';
 
 const register = catchAsync(async (req: Request, res: Response) => {
   const user = await userService.createUser(req.body);
@@ -49,10 +49,10 @@ const resetPassword = catchAsync(async (req: Request, res: Response) => {
 const sendVerificationEmail = catchAsync(async (req: Request, res: Response) => {
   const verifyEmailToken = await tokenService.generateVerifyEmailToken(req.user);
   if (req.user)
-    await new Email(req.body.email).prepareSend('verify-email', 'Verify Email', {
+    await new Email(req.user.email).prepareSend('verify-email', 'Verify Email', {
       appName: config.appName,
       resetLink: `${config.weblink}/verify-email/${verifyEmailToken}`,
-      userEmail: req.body.email,
+      userEmail: req.user.email,
     });
   res.status(httpStatus.NO_CONTENT).send();
 });

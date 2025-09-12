@@ -1,13 +1,13 @@
+import { status as httpStatus } from 'http-status';
 import jwt from 'jsonwebtoken';
 import moment, { Moment } from 'moment';
-import { status as httpStatus } from 'http-status';
 import config from '../config/config';
-import userService from './user.service';
-import { Token } from '../entity';
-import ApiError from '../utils/ApiError';
 import { tokenTypes } from '../config/tokens';
 import { AppDataSource } from '../db';
+import { Token } from '../entity';
 import { IUser } from '../interfaces';
+import ApiError from '../utils/ApiError';
+import userService from './user.service';
 
 /**
  * Generate token
