@@ -1,10 +1,10 @@
 import { status as httpStatus } from 'http-status';
-import tokenService from './token.service';
-import userService from './user.service';
-import { Token } from '../entity';
-import ApiError from '../utils/ApiError';
 import { tokenTypes } from '../config/tokens';
 import { AppDataSource } from '../db';
+import { Token } from '../entity';
+import ApiError from '../utils/ApiError';
+import tokenService from './token.service';
+import userService from './user.service';
 
 /**
  * Login with username and password

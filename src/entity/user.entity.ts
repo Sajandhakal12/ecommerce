@@ -1,10 +1,10 @@
+import bcrypt from 'bcryptjs';
 import { AfterLoad, BeforeInsert, BeforeUpdate, Column, Entity, OneToMany } from 'typeorm';
 import { IUser } from '../interfaces';
-import bcrypt from 'bcryptjs';
 import { CoreEntity } from './coreEntity.entity';
-import { Wishlist } from './wishlist.entity';
 import { Order } from './order.entity';
 import { Review } from './review.entity';
+import { Wishlist } from './wishlist.entity';
 
 @Entity('user')
 export class User extends CoreEntity implements IUser {
@@ -37,6 +37,9 @@ export class User extends CoreEntity implements IUser {
 
   @OneToMany(() => Review, (review) => review.user)
   reviews: Review[];
+
+  @Column({ type: 'boolean', default: false })
+  isEmailVerified: boolean;
 
   @AfterLoad()
   loadTempPassword() {
