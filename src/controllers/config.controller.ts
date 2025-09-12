@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import catchAsync from '../utils/catchAsync';
 import configService from '../services/config.service';
+import catchAsync from '../utils/catchAsync';
 
 const createConfig = catchAsync(async (req: Request, res: Response) => {
   const config = await configService.createConfig({

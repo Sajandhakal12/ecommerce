@@ -9,8 +9,8 @@ import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import pick from '../utils/pick';
 
-// import redisClient from '../redis-client';
-// import invalidateCache from '../utils/invalidateCache';
+import redisClient from '../redis-client';
+import invalidateCache from '../utils/invalidateCache';
 
 const getOrders = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name', 'customer']);
@@ -21,17 +21,17 @@ const getOrders = catchAsync(async (req: Request, res: Response) => {
     filter.customer = { id: filter.customer };
   }
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  // const cacheKey = "order_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
-  // const cachedResult = await redisClient.get(cacheKey);
-  // if (cachedResult) {
-  //   const result = JSON.parse(cachedResult);
-  //   res.send({ data: result, message: "order lists", cache:true});
-  //   return;
-  // }else{
-  const result = await orderService.getOrders(filter, options);
-  // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
-  res.send({ data: result, message: 'order lists' });
-  // }
+  const cacheKey = 'order_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
+  const cachedResult = await redisClient.get(cacheKey);
+  if (cachedResult) {
+    const result = JSON.parse(cachedResult);
+    res.send({ data: result, message: 'order lists', cache: true });
+    return;
+  } else {
+    const result = await orderService.getOrders(filter, options);
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+    res.send({ data: result, message: 'order lists' });
+  }
 });
 
 const createOrder = catchAsync(async (req: Request, res: Response) => {
@@ -43,7 +43,7 @@ const createOrder = catchAsync(async (req: Request, res: Response) => {
     createdBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("order_*");
+  await invalidateCache('order_*');
 
   const configData = await configService.getConfig();
 
@@ -89,14 +89,14 @@ const updateOrder = catchAsync(async (req: Request, res: Response) => {
     order,
   });
   // invalidate cache
-  // await invalidateCache("order_*");
+  await invalidateCache('order_*');
   res.send({ data: order, message: 'order updated' });
 });
 
 const deleteOrder = catchAsync(async (req: Request, res: Response) => {
   await orderService.deleteOrderById(parseInt(req.params.id), req.query.customer as any);
   // invalidate cache
-  // await invalidateCache("order_*");
+  await invalidateCache('order_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 

@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import pick from '../utils/pick';
+import { ILike, IsNull } from 'typeorm';
+import redisClient from '../redis-client';
+import menuService from '../services/menu.service';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
-import menuService from '../services/menu.service';
-import { IsNull, ILike } from 'typeorm';
-// import redisClient from '../redis-client';
-// import invalidateCache from '../utils/invalidateCache';
+import invalidateCache from '../utils/invalidateCache';
+import pick from '../utils/pick';
 
 const getMenus = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['title', 'type', 'parent']);
@@ -26,17 +26,17 @@ const getMenus = catchAsync(async (req: Request, res: Response) => {
   delete filter.type;
 
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  // const cacheKey = "menu_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
-  // const cachedResult = await redisClient.get(cacheKey);
-  // if (cachedResult) {
-  //   const result = JSON.parse(cachedResult);
-  //   res.send({ data: result, message: "menu lists", cache:true});
-  //   return;
-  // }else{
-  const result = await menuService.getMenus(filter, options);
-  // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
-  res.send({ data: result, message: 'menu lists' });
-  // }
+  const cacheKey = 'menu_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
+  const cachedResult = await redisClient.get(cacheKey);
+  if (cachedResult) {
+    const result = JSON.parse(cachedResult);
+    res.send({ data: result, message: 'menu lists', cache: true });
+    return;
+  } else {
+    const result = await menuService.getMenus(filter, options);
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+    res.send({ data: result, message: 'menu lists' });
+  }
 });
 
 const createMenu = catchAsync(async (req: Request, res: Response) => {
@@ -57,7 +57,7 @@ const createMenu = catchAsync(async (req: Request, res: Response) => {
     createdBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("menu_*");
+  await invalidateCache('menu_*');
 
   res.status(httpStatus.CREATED).send({ data: menu, message: 'menu created' });
 });
@@ -87,14 +87,14 @@ const updateMenu = catchAsync(async (req: Request, res: Response) => {
     updatedBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("menu_*");
+  await invalidateCache('menu_*');
   res.send({ data: menu, message: 'menu updated' });
 });
 
 const deleteMenu = catchAsync(async (req: Request, res: Response) => {
   await menuService.deleteMenuById(parseInt(req.params.id));
   // invalidate cache
-  // await invalidateCache("menu_*");
+  await invalidateCache('menu_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 

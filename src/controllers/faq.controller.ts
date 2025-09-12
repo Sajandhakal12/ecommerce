@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import pick from '../utils/pick';
+import { ILike } from 'typeorm';
+import redisClient from '../redis-client';
+import faqService from '../services/faq.service';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
-import faqService from '../services/faq.service';
-import { ILike } from 'typeorm';
-// import redisClient from '../redis-client';
-// import invalidateCache from '../utils/invalidateCache';
+import invalidateCache from '../utils/invalidateCache';
+import pick from '../utils/pick';
 
 const getFaqs = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name', 'type']);
@@ -20,17 +20,17 @@ const getFaqs = catchAsync(async (req: Request, res: Response) => {
   }
   delete filter.type;
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  // const cacheKey = "faq_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
-  // const cachedResult = await redisClient.get(cacheKey);
-  // if (cachedResult) {
-  //   const result = JSON.parse(cachedResult);
-  //   res.send({ data: result, message: "faq lists", cache:true});
-  //   return;
-  // }else{
-  const result = await faqService.getFaqs(filter, options);
-  // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
-  res.send({ data: result, message: 'faq lists' });
-  // }
+  const cacheKey = 'faq_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
+  const cachedResult = await redisClient.get(cacheKey);
+  if (cachedResult) {
+    const result = JSON.parse(cachedResult);
+    res.send({ data: result, message: 'faq lists', cache: true });
+    return;
+  } else {
+    const result = await faqService.getFaqs(filter, options);
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+    res.send({ data: result, message: 'faq lists' });
+  }
 });
 
 const createFaq = catchAsync(async (req: Request, res: Response) => {
@@ -39,7 +39,7 @@ const createFaq = catchAsync(async (req: Request, res: Response) => {
     createdBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("faq_*");
+  await invalidateCache('faq_*');
 
   res.status(httpStatus.CREATED).send({ data: faq, message: 'faq created' });
 });
@@ -58,14 +58,14 @@ const updateFaq = catchAsync(async (req: Request, res: Response) => {
     updatedBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("faq_*");
+  await invalidateCache('faq_*');
   res.send({ data: faq, message: 'faq updated' });
 });
 
 const deleteFaq = catchAsync(async (req: Request, res: Response) => {
   await faqService.deleteFaqById(parseInt(req.params.id));
   // invalidate cache
-  // await invalidateCache("faq_*");
+  await invalidateCache('faq_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 

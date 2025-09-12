@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import pick from '../utils/pick';
+import { ILike } from 'typeorm';
+import redisClient from '../redis-client';
+import wishListService from '../services/wishList.service';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
-import wishListService from '../services/wishList.service';
-import { ILike } from 'typeorm';
-// import redisClient from '../redis-client';
-// import invalidateCache from '../utils/invalidateCache';
+import invalidateCache from '../utils/invalidateCache';
+import pick from '../utils/pick';
 
 const getWishLists = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name', 'user', 'product']);
@@ -21,17 +21,17 @@ const getWishLists = catchAsync(async (req: Request, res: Response) => {
     filter.product = { id: filter.product };
   }
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  // const cacheKey = "wishList_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
-  // const cachedResult = await redisClient.get(cacheKey);
-  // if (cachedResult) {
-  //   const result = JSON.parse(cachedResult);
-  //   res.send({ data: result, message: "wishList lists", cache:true});
-  //   return;
-  // }else{
-  const result = await wishListService.getWishLists(filter, options);
-  // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
-  res.send({ data: result, message: 'wishList lists' });
-  // }
+  const cacheKey = 'wishList_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
+  const cachedResult = await redisClient.get(cacheKey);
+  if (cachedResult) {
+    const result = JSON.parse(cachedResult);
+    res.send({ data: result, message: 'wishList lists', cache: true });
+    return;
+  } else {
+    const result = await wishListService.getWishLists(filter, options);
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+    res.send({ data: result, message: 'wishList lists' });
+  }
 });
 
 const createWishList = catchAsync(async (req: Request, res: Response) => {
@@ -40,7 +40,7 @@ const createWishList = catchAsync(async (req: Request, res: Response) => {
     createdBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("wishList_*");
+  await invalidateCache('wishList_*');
 
   res.status(httpStatus.CREATED).send({ data: wishList, message: 'wishList created' });
 });
@@ -59,14 +59,14 @@ const updateWishList = catchAsync(async (req: Request, res: Response) => {
     updatedBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("wishList_*");
+  await invalidateCache('wishList_*');
   res.send({ data: wishList, message: 'wishList updated' });
 });
 
 const deleteWishList = catchAsync(async (req: Request, res: Response) => {
   await wishListService.deleteWishListById(parseInt(req.params.id), req.query.user as any);
   // invalidate cache
-  // await invalidateCache("wishList_*");
+  await invalidateCache('wishList_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 

@@ -6,8 +6,8 @@ import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import pick from '../utils/pick';
 
-// import redisClient from '../redis-client';
-// import invalidateCache from '../utils/invalidateCache';
+import invalidateCache from 'src/utils/invalidateCache';
+import redisClient from '../redis-client';
 
 const getAreas = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name']);
@@ -16,17 +16,17 @@ const getAreas = catchAsync(async (req: Request, res: Response) => {
   } else delete filter.name;
 
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  // const cacheKey = "area_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
-  // const cachedResult = await redisClient.get(cacheKey);
-  // if (cachedResult) {
-  //   const result = JSON.parse(cachedResult);
-  //   res.send({ data: result, message: "area lists", cache:true});
-  //   return;
-  // }else{
-  const result = await areaService.getAreas(filter, options);
-  // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
-  res.send({ data: result, message: 'area lists' });
-  // }
+  const cacheKey = 'area_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
+  const cachedResult = await redisClient.get(cacheKey);
+  if (cachedResult) {
+    const result = JSON.parse(cachedResult);
+    res.send({ data: result, message: 'area lists', cache: true });
+    return;
+  } else {
+    const result = await areaService.getAreas(filter, options);
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+    res.send({ data: result, message: 'area lists' });
+  }
 });
 
 const createArea = catchAsync(async (req: Request, res: Response) => {
@@ -39,7 +39,7 @@ const createArea = catchAsync(async (req: Request, res: Response) => {
     createdBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("area_*");
+  await invalidateCache('area_*');
 
   res.status(httpStatus.CREATED).send({ data: area, message: 'area created' });
 });
@@ -58,14 +58,14 @@ const updateArea = catchAsync(async (req: Request, res: Response) => {
     updatedBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("area_*");
+  await invalidateCache('area_*');
   res.send({ data: area, message: 'area updated' });
 });
 
 const deleteArea = catchAsync(async (req: Request, res: Response) => {
   await areaService.deleteAreaById(parseInt(req.params.id));
   // invalidate cache
-  // await invalidateCache("area_*");
+  await invalidateCache('area_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 

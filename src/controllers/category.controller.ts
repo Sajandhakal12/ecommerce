@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import pick from '../utils/pick';
+import { ILike } from 'typeorm';
+import redisClient from '../redis-client';
+import categoryService from '../services/category.service';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
-import categoryService from '../services/category.service';
-import { ILike } from 'typeorm';
-// import redisClient from '../redis-client';
-// import invalidateCache from '../utils/invalidateCache';
+import invalidateCache from '../utils/invalidateCache';
+import pick from '../utils/pick';
 
 const getCategorys = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name', 'type']);
@@ -21,17 +21,17 @@ const getCategorys = catchAsync(async (req: Request, res: Response) => {
   }
   delete filter.type;
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  // const cacheKey = "category_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
-  // const cachedResult = await redisClient.get(cacheKey);
-  // if (cachedResult) {
-  //   const result = JSON.parse(cachedResult);
-  //   res.send({ data: result, message: "category lists", cache:true});
-  //   return;
-  // }else{
-  const result = await categoryService.getCategorys(filter, options);
-  // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
-  res.send({ data: result, message: 'category lists' });
-  // }
+  const cacheKey = 'category_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
+  const cachedResult = await redisClient.get(cacheKey);
+  if (cachedResult) {
+    const result = JSON.parse(cachedResult);
+    res.send({ data: result, message: 'category lists', cache: true });
+    return;
+  } else {
+    const result = await categoryService.getCategorys(filter, options);
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+    res.send({ data: result, message: 'category lists' });
+  }
 });
 
 const createCategory = catchAsync(async (req: Request, res: Response) => {
@@ -40,7 +40,7 @@ const createCategory = catchAsync(async (req: Request, res: Response) => {
     createdBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("category_*");
+  await invalidateCache('category_*');
 
   res.status(httpStatus.CREATED).send({ data: category, message: 'category created' });
 });
@@ -59,14 +59,14 @@ const updateCategory = catchAsync(async (req: Request, res: Response) => {
     updatedBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("category_*");
+  await invalidateCache('category_*');
   res.send({ data: category, message: 'category updated' });
 });
 
 const deleteCategory = catchAsync(async (req: Request, res: Response) => {
   await categoryService.deleteCategoryById(parseInt(req.params.id));
   // invalidate cache
-  // await invalidateCache("category_*");
+  await invalidateCache('category_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 

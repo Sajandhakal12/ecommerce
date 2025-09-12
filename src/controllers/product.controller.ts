@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import pick from '../utils/pick';
+import { ILike, In, Raw } from 'typeorm';
+import redisClient from '../redis-client';
+import productService from '../services/product.service';
 import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
-import productService from '../services/product.service';
-import { ILike, In, Raw } from 'typeorm';
-// import redisClient from '../redis-client';
-// import invalidateCache from '../utils/invalidateCache';
+import invalidateCache from '../utils/invalidateCache';
+import pick from '../utils/pick';
 
 const getProducts = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, [
@@ -152,20 +152,19 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   // filter.where = where;
 
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  // const cacheKey = "product_filter_" + `${JSON.stringify(filter)}` + "_options_" + `${JSON.stringify(options)}`;
-  // const cachedResult = await redisClient.get(cacheKey);
-  // if (cachedResult) {
-  //   const result = JSON.parse(cachedResult);
-  //   res.send({ data: result, message: "product lists", cache:true});
-  //   return;
-  // }else{
+  const cacheKey = 'product_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
+  const cachedResult = await redisClient.get(cacheKey);
+  if (cachedResult) {
+    const result = JSON.parse(cachedResult);
+    res.send({ data: result, message: 'product lists', cache: true });
+    return;
+  } else {
+    const user: number = req.query?.user ? parseInt(req.query.user as string) : 0;
 
-  const user: number = req.query?.user ? parseInt(req.query.user as string) : 0;
-
-  const result = await productService.getProducts(filter, options, user);
-  // await redisClient.set(cacheKey, JSON.stringify(result), {EX: 60});
-  res.send({ data: result, message: 'product lists' });
-  // }
+    const result = await productService.getProducts(filter, options, user);
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+    res.send({ data: result, message: 'product lists' });
+  }
 });
 
 const createProduct = catchAsync(async (req: Request, res: Response) => {
@@ -187,7 +186,7 @@ const createProduct = catchAsync(async (req: Request, res: Response) => {
     createdBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("product_*");
+  await invalidateCache('product_*');
 
   res.status(httpStatus.CREATED).send({ data: product, message: 'product created' });
 });
@@ -222,14 +221,14 @@ const updateProduct = catchAsync(async (req: Request, res: Response) => {
     updatedBy: req.user.id,
   });
   // invalidate cache
-  // await invalidateCache("product_*");
+  await invalidateCache('product_*');
   res.send({ data: product, message: 'product updated' });
 });
 
 const deleteProduct = catchAsync(async (req: Request, res: Response) => {
   await productService.deleteProductById(parseInt(req.params.id));
   // invalidate cache
-  // await invalidateCache("product_*");
+  await invalidateCache('product_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 
