@@ -199,6 +199,9 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   order.paidTotal = 0;
   order.discount = discountAmount;
   order.deliveryFee = deliveryFee || 0;
+  delete orderBody.amount;
+  delete orderBody.discount;
+  delete orderBody.deliveryFee;
 
   if (orderBody.orderStatus) {
     const orderStatus = new OrderStatus();
