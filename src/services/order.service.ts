@@ -1,7 +1,7 @@
 import { status as httpStatus } from 'http-status';
 import { IsNull, Not, ObjectLiteral } from 'typeorm';
 import { AppDataSource } from '../db';
-import { Coupon, Order, OrderItem, OrderStatus, Product } from '../entity';
+import { Area, Coupon, Order, OrderItem, OrderStatus, Product } from '../entity';
 import { IOrder, OrderStatusType } from '../interfaces';
 import ApiError from '../utils/ApiError';
 import { toNum, trunc2 } from '../utils/methods';
@@ -84,12 +84,17 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   const productRepository = AppDataSource.getRepository(Product);
   const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
   const couponRepository = AppDataSource.getRepository(Coupon);
+  const areaRepository = AppDataSource.getRepository(Area);
   const order = new Order();
 
   let totalAmount = 0;
   let discountAmount = 0;
   let finalAmount = 0;
   let orderItems = [];
+  let deliveryFee = 0;
+  let areaName = '';
+  let cityName = '';
+  let Province = '';
   for (const item of orderBody.orderItems || []) {
     const product = await productRepository.findOne({ where: { id: item.product } });
 
@@ -110,6 +115,22 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   orderBody.orderItems = orderItems;
   // await Promise.all(orderItems);
   // orderBody.orderItems = orderItems;
+
+  if (orderBody.area) {
+    const area = await areaRepository.findOne({
+      where: { name: orderBody.area },
+      relations: ['city'], // If you need city information
+    });
+
+    if (area) {
+      deliveryFee = +area.deliveryFee || 0;
+      areaName = area.name || '';
+      cityName = area.city.name || '';
+      Province = area.city.province || '';
+    }
+    orderBody.area = { id: orderBody.area };
+    orderBody.city = { id: orderBody.city };
+  }
 
   // Apply coupon discount if provided
   if (orderBody.coupon) {
@@ -173,10 +194,11 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   }
 
   // Final amount calculation
-  finalAmount = totalAmount - discountAmount + (orderBody.deliveryFee || 0);
+  finalAmount = totalAmount - discountAmount + (deliveryFee || 0);
   order.amount = finalAmount;
   order.paidTotal = 0;
   order.discount = discountAmount;
+  order.deliveryFee = deliveryFee || 0;
 
   if (orderBody.orderStatus) {
     const orderStatus = new OrderStatus();
@@ -194,7 +216,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
 
   const orderWithCustomer = await orderRepository.findOne({
     where: { id: savedOrder.id },
-    relations: ['customer', 'orderItems.product', 'orderStatus'], // <- populate
+    relations: ['customer', 'orderItems.product', 'orderStatus', 'city', 'area'], // <- populate
   });
 
   return orderWithCustomer;
@@ -211,7 +233,7 @@ const getOrderById = async (id: number, customerId?: number): Promise<Order> => 
   if (customerId) filter.customer = customerId;
   const order = await orderRepository.findOne({
     where: filter,
-    relations: ['customer', 'orderItems.product', 'orderStatus', 'vendor'],
+    relations: ['customer', 'orderItems.product', 'orderStatus', 'vendor', 'city', 'area'],
   });
   order.orderStatus = order.orderStatus?.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()) || [];
 

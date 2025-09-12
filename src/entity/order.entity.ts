@@ -1,5 +1,7 @@
 import { Column, Entity, ManyToOne, OneToMany } from 'typeorm';
 import { IOrder, PaymentGatewayType, PaymentStatusType } from '../interfaces';
+import { Area } from './area.entity'; // Import Area entity
+import { City } from './city.entity'; // Import City entity
 import { CoreEntity } from './coreEntity.entity';
 import { OrderItem } from './orderItems.entity';
 import { OrderStatus } from './orderStatus.entity';
@@ -59,14 +61,24 @@ export class Order extends CoreEntity implements IOrder {
   @Column({ nullable: true })
   phone: String;
 
-  @Column({ nullable: true })
-  city: String;
+  // Replace string column with relation to City entity
+  @ManyToOne(() => City, (city) => city.orders, {
+    onDelete: 'SET NULL',
+    nullable: true,
+    eager: true, // Optional: automatically load city relation
+  })
+  city: City;
 
   @Column({ nullable: true })
   buildingNo: String;
 
-  @Column({ nullable: true })
-  area: String;
+  // Replace string column with relation to Area entity
+  @ManyToOne(() => Area, (area) => area.orders, {
+    onDelete: 'SET NULL',
+    nullable: true,
+    eager: true, // Optional: automatically load area relation
+  })
+  area: Area;
 
   @Column({ nullable: true })
   colony: String;

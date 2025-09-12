@@ -1,7 +1,8 @@
 // area.entity.ts
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { City } from './city.entity';
 import { CoreEntity } from './coreEntity.entity';
+import { Order } from './order.entity';
 
 @Entity()
 export class Area extends CoreEntity {
@@ -17,4 +18,7 @@ export class Area extends CoreEntity {
 
   @ManyToOne(() => City, (city) => city.areas, { onDelete: 'CASCADE' })
   city: City;
+
+  @OneToMany(() => Order, (order) => order.area)
+  orders: Order[];
 }

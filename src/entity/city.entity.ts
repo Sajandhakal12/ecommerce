@@ -2,6 +2,7 @@
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Area } from './area.entity';
 import { CoreEntity } from './coreEntity.entity';
+import { Order } from './order.entity';
 
 export enum Province {
   KOSHI = 'Koshi Province',
@@ -26,4 +27,7 @@ export class City extends CoreEntity {
 
   @Column({ type: 'enum', enum: Province })
   province: string;
+
+  @OneToMany(() => Order, (order) => order.city)
+  orders: Order[];
 }
