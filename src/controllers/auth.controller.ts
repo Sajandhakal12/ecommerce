@@ -51,7 +51,7 @@ const sendVerificationEmail = catchAsync(async (req: Request, res: Response) => 
   if (req.user)
     await new Email(req.user.email).prepareSend('verify-email', 'Verify Email', {
       appName: config.appName,
-      resetLink: `${config.weblink}/verify-email/${verifyEmailToken}`,
+      verificationEmailUrl: `${config.weblink}/verify-email/${verifyEmailToken}`,
       userEmail: req.user.email,
     });
   res.status(httpStatus.NO_CONTENT).send();
