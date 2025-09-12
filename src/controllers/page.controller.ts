@@ -6,8 +6,8 @@ import ApiError from '../utils/ApiError';
 import catchAsync from '../utils/catchAsync';
 import pick from '../utils/pick';
 
-import invalidateCache from 'src/utils/invalidateCache';
 import redisClient from '../redis-client';
+import invalidateCache from '../utils/invalidateCache';
 
 const getPages = catchAsync(async (req: Request, res: Response) => {
   const filter = pick(req.query, ['name']);
