@@ -13,7 +13,7 @@ import userService from './user.service';
  * @returns {Promise<User>}
  */
 const loginUserWithEmailAndPassword = async (email: string, password: string) => {
-  const user = await userService.getUserByEmail(email, ['password', 'id', 'name', 'role', 'email']);
+  const user = await userService.getUserByEmail(email, ['password', 'id', 'name', 'role', 'email', 'isEmailVerified']);
   if (!user || !(await user.checkPassword(password))) {
     throw new ApiError(httpStatus.UNAUTHORIZED, 'Incorrect email or password');
   }
