@@ -13,4 +13,5 @@ async function invalidateCache(pattern: any) {
     }
   } while (cursor !== 0);
 }
-export default invalidateCache;
+
+module.exports = invalidateCache;
