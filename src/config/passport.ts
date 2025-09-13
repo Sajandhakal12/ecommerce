@@ -44,6 +44,7 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
     user.cache = cache;
     done(null, user);
   } catch (error) {
+    console.log(error, 'error');
     done(error, false);
   }
 };
