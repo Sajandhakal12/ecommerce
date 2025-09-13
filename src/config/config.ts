@@ -6,11 +6,12 @@ const env = process.env.NODE_ENV || 'development';
 
 if (env === 'development') {
   dotenv.config({ path: path.join(__dirname, '../../.env.development') });
-} else dotenv.config({ path: path.join(__dirname, '../../.env.production') });
+} else if (env === 'dev') dotenv.config({ path: path.join(__dirname, '../../.env') });
+else dotenv.config({ path: path.join(__dirname, '../../.env.production') });
 
 const envVarsSchema = Joi.object()
   .keys({
-    NODE_ENV: Joi.string().valid('production', 'development', 'test').required(),
+    NODE_ENV: Joi.string().valid('production', 'development', 'test', 'dev').required(),
     PORT: Joi.number().default(3000),
     DB_USERNAME: Joi.string().required().description('DB username'),
     DB_PASSWORD: Joi.string().allow('').allow(null).description('DB password'),
