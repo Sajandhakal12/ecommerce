@@ -8,13 +8,26 @@
       "watch": false,
       "time": true,
       "env": {
-        "NODE_ENV": "development"
+        "NODE_ENV": "development",
+        "PORT": 3001
       }
     },
     {
-      "name": "nextjs-app",
+      "name": "app-prod",
+      "script": "src/index.ts",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 3000
+      }
+    },
+    {
+      "name": "nextjs-app-dev",
       "script": "./server.js",
-      "cwd": "dist/standalone",
+      "cwd": "dist-dev/standalone",
       "instances": 1,
       "autorestart": true,
       "watch": false,
@@ -25,7 +38,33 @@
       }
     },
     {
-      "name": "nextjs-admin",
+      "name": "nextjs-app-prod",
+      "script": "./server.js",
+      "cwd": "dist/standalone",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4001
+      }
+    },
+    {
+      "name": "nextjs-admin-dev",
+      "script": "./server.js",
+      "cwd": "admin/dist-dev/standalone",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4002
+      }
+    },
+    {
+      "name": "nextjs-admin-prod",
       "script": "./server.js",
       "cwd": "admin/dist/standalone",
       "instances": 1,
@@ -34,7 +73,7 @@
       "time": true,
       "env": {
         "NODE_ENV": "production",
-        "PORT": 4001
+        "PORT": 4003
       }
     }
   ]

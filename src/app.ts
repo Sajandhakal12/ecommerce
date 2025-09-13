@@ -1,19 +1,19 @@
 import express from 'express';
-import helmet from 'helmet';
-import xss from 'xss-clean';
+// import helmet from 'helmet';
 import compression from 'compression';
 import cors from 'cors';
-import passport from 'passport';
 import { status as httpStatus } from 'http-status';
+import passport from 'passport';
+import xss from 'xss-clean';
 import config from './config/config';
 import morgan from './config/morgan';
 import { jwtStrategy } from './config/passport';
+import { googleStrategy } from './config/passportGoogle';
+import { errorConverter, errorHandler } from './middlewares/error';
 import { authLimiter } from './middlewares/rateLimiter';
 import routes from './routes/v1';
-import { errorConverter, errorHandler } from './middlewares/error';
-import ApiError from './utils/ApiError';
-import { googleStrategy } from './config/passportGoogle';
 import tokenService from './services/token.service';
+import ApiError from './utils/ApiError';
 
 const app = express();
 
