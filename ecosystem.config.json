@@ -67,8 +67,8 @@
       "watch": false,
       "time": true,
       "env": {
-        "NODE_ENV": "production",
-        "NEXT_PUBLIC_REST_API_ENDPOINT": " https://demo.avatartechsolutions.com/v1",
+        "NODE_ENV": "development",
+        "NEXT_PUBLIC_REST_API_ENDPOINT": "https://demo.avatartechsolutions.com/v1",
         "PORT": 4000
       }
     },
@@ -82,7 +82,7 @@
       "time": true,
       "env": {
         "NODE_ENV": "production",
-        "NEXT_PUBLIC_REST_API_ENDPOINT": " https://avatartechsolutions.com/v1",
+        "NEXT_PUBLIC_REST_API_ENDPOINT": "https://avatartechsolutions.com/v1",
         "PORT": 4001
       }
     },
@@ -95,7 +95,7 @@
       "watch": false,
       "time": true,
       "env": {
-        "NODE_ENV": "production",
+        "NODE_ENV": "development",
         "PORT": 4002,
         "NEXT_PUBLIC_REST_API_ENDPOINT": "https://demo.avatartechsolutions.com/v1",
         "NEXT_PUBLIC_SHOP_URL": "https://demo.avatartechsolutions.com",
