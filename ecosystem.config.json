@@ -14,7 +14,7 @@
     },
     {
       "name": "app-prod",
-      "script": "src/index.ts",
+      "script": "build/src/index.ts",
       "instances": 1,
       "autorestart": true,
       "watch": false,
