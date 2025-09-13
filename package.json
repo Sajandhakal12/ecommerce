@@ -6,7 +6,6 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "type": "module",
   "scripts": {
     "start": "pm2 start ecosystem.config.json --no-daemon",
     "tsc": "tsc && cp .env.production ./build/.env.production && cp .env.development ./build/.env.development",

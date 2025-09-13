@@ -1,5 +1,5 @@
+import { convert } from 'html-to-text';
 import pug from 'pug';
-import { convert, htmlToText } from 'html-to-text';
 
 import nodemailer from 'nodemailer';
 import config from '../config/config';
@@ -17,7 +17,7 @@ class Email {
   }
 
   async prepareSend(template: any, subject: any, content = {}) {
-    const html = pug.renderFile(`${__dirname}/../templates/${template}.pug`, {
+    const html = pug.renderFile(`${__dirname}/../../templates/${template}.pug`, {
       ...content,
     });
     const mailOptions = {
