@@ -5,7 +5,7 @@ import cors from 'cors';
 import { status as httpStatus } from 'http-status';
 import passport from 'passport';
 import xss from 'xss-clean';
-import config from './config/config';
+import config, { configs } from './config/config';
 import morgan from './config/morgan';
 import { jwtStrategy } from './config/passport';
 import { googleStrategy } from './config/passportGoogle';
@@ -60,16 +60,11 @@ app.get(
   passport.authenticate('google', { failureRedirect: '/login', session: false }),
   async (req, res) => {
     try {
-      console.log(req.user, 'req.user');
       const tokens = await tokenService.generateAuthTokens(req.user);
       console.log(tokens, 'tokens');
       res.redirect(
-        `https://demo.${req.hostname}/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
+        `${configs.weblink}google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
       );
-
-      // res.redirect(
-      //   `http://localhost:3000/google/callback?accessToken=${tokens.access.token}&refreshToken=${tokens.refresh.token}`,
-      // );
     } catch (e) {
       console.log(e);
     }

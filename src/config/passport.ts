@@ -1,10 +1,10 @@
-import { Strategy as JwtStrategy, ExtractJwt } from 'passport-jwt';
-import config from './config';
-import { tokenTypes } from './tokens';
-// import redisClient from '../redis-client';
+import { ExtractJwt, Strategy as JwtStrategy } from 'passport-jwt';
 import { AppDataSource } from '../db';
 import { User } from '../entity';
 import { IUser } from '../interfaces';
+import redisClient from '../redis-client';
+import config from './config';
+import { tokenTypes } from './tokens';
 
 declare global {
   namespace Express {
@@ -23,25 +23,24 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
       throw new Error('Invalid token type');
     }
 
-    // let user;
-    // let cache = false;
+    let user;
+    let cache = false;
 
-    // const userInfo = await redisClient.get(payload.sub);
-    // if (userInfo) {
-    //   user = JSON.parse(userInfo);
-    //   cache = true;
-    // } else {
-    const userRepository = AppDataSource.getRepository(User);
-    const user = await userRepository.findOne({
-      where: { id: parseInt(payload.sub) },
-    });
-    // await redisClient.set(payload.sub, JSON.stringify(user), { EX: 60 });
-    // }
-    console.log(user);
+    const userInfo = await redisClient.get(payload.sub);
+    if (userInfo) {
+      user = JSON.parse(userInfo);
+      cache = true;
+    } else {
+      const userRepository = AppDataSource.getRepository(User);
+      const user = await userRepository.findOne({
+        where: { id: parseInt(payload.sub) },
+      });
+      await redisClient.set(payload.sub, JSON.stringify(user), { EX: 60 });
+    }
     if (!user) {
       return done(null, false);
     }
-    // user.cache = cache;
+    user.cache = cache;
     done(null, user);
   } catch (error) {
     done(error, false);

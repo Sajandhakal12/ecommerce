@@ -1,13 +1,14 @@
 import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import { AppDataSource } from '../db';
 import { User } from '../entity/user.entity';
+import configs from './config';
 import googleAuth from './googleAuth';
 
 const googleStrategy = new GoogleStrategy(
   {
     clientID: googleAuth.web.client_id,
     clientSecret: googleAuth.web.client_secret,
-    callbackURL: 'https://avatartechsolutions.com/auth/google/callback',
+    callbackURL: configs.weblink + 'auth/google/callback',
     // callbackURL: 'http://localhost:3000/auth/google/callback',
   },
   async (accessToken: string, refreshToken: string, profile: any, done: any) => {
@@ -23,6 +24,7 @@ const googleStrategy = new GoogleStrategy(
       user.name = userData.name;
       user.email = userData.email;
       user.image = userData.picture;
+      user.isEmailVerified = true;
       await userRepository.save(user);
     } else {
       Object.assign(user, {
@@ -30,10 +32,10 @@ const googleStrategy = new GoogleStrategy(
         name: userData.name,
         email: userData.email,
         image: userData.picture,
+        isEmailVerified: true,
       });
       await userRepository.save(user);
     }
-    console.log(user, 'user');
     return done(null, user);
   },
 );
