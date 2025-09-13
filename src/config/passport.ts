@@ -25,9 +25,9 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
 
     let user;
     let cache = false;
+    console.log(payload, 'userInfo');
 
     const userInfo = await redisClient.get(payload.sub);
-    console.log(userInfo, payload, 'userInfo');
     if (userInfo) {
       user = JSON.parse(userInfo);
       cache = true;
