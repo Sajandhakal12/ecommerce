@@ -1,6 +1,19 @@
 {
   "apps": [
     {
+      "name": "app",
+      "script": "src/index.ts",
+      "interpreter": "ts-node",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "development",
+        "PORT": 3001
+      }
+    },
+    {
       "name": "app-prod",
       "script": "build/src/index.js",
       "instances": 1,
