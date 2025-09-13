@@ -10,7 +10,7 @@
     "sourceMap": true,
     "noImplicitAny": true,
     "noImplicitReturns": true,
-    "rootDir": "./src",
+    "rootDir": ".",
     "outDir": "./build",
     "baseUrl": ".",
     "resolveJsonModule": true,

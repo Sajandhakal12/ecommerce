@@ -2,7 +2,7 @@
   "apps": [
     {
       "name": "app",
-      "script": "build/index.js",
+      "script": "build/src/index.js",
       "instances": 1,
       "autorestart": true,
       "watch": false,
@@ -14,7 +14,7 @@
     },
     {
       "name": "app-prod",
-      "script": "build/index.js",
+      "script": "build/src/index.js",
       "instances": 1,
       "autorestart": true,
       "watch": false,
@@ -34,6 +34,7 @@
       "time": true,
       "env": {
         "NODE_ENV": "production",
+        "NEXT_PUBLIC_REST_API_ENDPOINT": " https://demo.avatartechsolutions.com/v1",
         "PORT": 4000
       }
     },
@@ -47,6 +48,7 @@
       "time": true,
       "env": {
         "NODE_ENV": "production",
+        "NEXT_PUBLIC_REST_API_ENDPOINT": " https://avatartechsolutions.com/v1",
         "PORT": 4001
       }
     },
@@ -60,7 +62,14 @@
       "time": true,
       "env": {
         "NODE_ENV": "production",
-        "PORT": 4002
+        "PORT": 4002,
+        "NEXT_PUBLIC_REST_API_ENDPOINT": "https://demo.avatartechsolutions.com/v1",
+        "NEXT_PUBLIC_SHOP_URL": "https://demo.avatartechsolutions.com",
+        "NEXT_NODE_ENV": "production",
+        "NEXT_PUBLIC_DEFAULT_LANGUAGE": "en",
+        "NEXT_PUBLIC_ENABLE_MULTI_LANG": true,
+        "NEXT_PUBLIC_AVAILABLE_LANGUAGES": "en,fr,de",
+        "APPLICATION_MODE": "production"
       }
     },
     {
@@ -73,7 +82,14 @@
       "time": true,
       "env": {
         "NODE_ENV": "production",
-        "PORT": 4003
+        "PORT": 4003,
+        "NEXT_PUBLIC_REST_API_ENDPOINT": "https://avatartechsolutions.com/v1",
+        "NEXT_PUBLIC_SHOP_URL": "https://avatartechsolutions.com",
+        "NEXT_NODE_ENV": "production",
+        "NEXT_PUBLIC_DEFAULT_LANGUAGE": "en",
+        "NEXT_PUBLIC_ENABLE_MULTI_LANG": true,
+        "NEXT_PUBLIC_AVAILABLE_LANGUAGES": "en,fr,de",
+        "APPLICATION_MODE": "production"
       }
     }
   ]
