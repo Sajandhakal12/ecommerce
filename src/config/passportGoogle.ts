@@ -13,6 +13,7 @@ const googleStrategy = new GoogleStrategy(
   },
   async (accessToken: string, refreshToken: string, profile: any, done: any) => {
     console.log(profile, 'user');
+    console.log(configs.weblink, 'weblink');
 
     const userData = profile._json;
     const userRepository = AppDataSource.getRepository(User);
