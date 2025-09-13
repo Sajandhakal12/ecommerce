@@ -27,7 +27,7 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
     let cache = false;
     console.log(payload, 'userInfo');
 
-    const userInfo = await redisClient.get(payload.sub);
+    const userInfo = await redisClient.get(payload.sub?.toString());
     if (userInfo) {
       user = JSON.parse(userInfo);
       cache = true;
@@ -36,10 +36,10 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
       const user = await userRepository.findOne({
         where: { id: parseInt(payload.sub) },
       });
-      await redisClient.set(payload.sub, JSON.stringify(user), { EX: 60 });
-    }
-    if (!user) {
-      return done(null, false);
+      if (!user) {
+        return done(null, false);
+      }
+      await redisClient.set(payload.sub?.toString(), JSON.stringify(user), { EX: 60 });
     }
     user.cache = cache;
     done(null, user);
