@@ -28,5 +28,6 @@
       "./node_modules/@types", // Default location
       "./src/types" // Your custom types location
     ]
-  }
+  },
+  "include": ["./src/**/*"]
 }
