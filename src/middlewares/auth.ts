@@ -1,8 +1,8 @@
-import passport from 'passport';
-import { status as httpStatus } from 'http-status';
-import ApiError from '../utils/ApiError';
-import { roleRights } from '../config/roles';
 import { NextFunction, Request } from 'express';
+import { status as httpStatus } from 'http-status';
+import passport from 'passport';
+import { roleRights } from '../config/roles';
+import ApiError from '../utils/ApiError';
 
 const sendPermissionError = (reject: any, message = '') => {
   const [status, messageText]: any = message.split(':');
@@ -11,6 +11,7 @@ const sendPermissionError = (reject: any, message = '') => {
 
 const verifyCallback =
   (req: Request, resolve: any, reject: any, requiredRights: string) => async (err: Error, user: any, info: string) => {
+    console.log(err, user, info);
     if (err || info || !user) {
       return reject(new ApiError(httpStatus.UNAUTHORIZED, 'Please authenticate'));
     }
