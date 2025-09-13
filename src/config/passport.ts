@@ -23,6 +23,7 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
       throw new Error('Invalid token type');
     }
 
+    console.log(payload, 'payload');
     let user;
     let cache = false;
 
@@ -40,6 +41,8 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
       }
       await redisClient.set(payload.sub?.toString(), JSON.stringify(user), { EX: 60 });
     }
+
+    console.log(user, 'user');
     if (!user) {
       return done(null, false);
     }
