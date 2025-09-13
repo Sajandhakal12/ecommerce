@@ -27,7 +27,7 @@
     {
       "name": "nextjs-app-dev",
       "script": "./server.js",
-      "cwd": "dist-dev/standalone",
+      "cwd": "dist-dev/dist/standalone",
       "instances": 1,
       "autorestart": true,
       "watch": false,
@@ -53,7 +53,7 @@
     {
       "name": "nextjs-admin-dev",
       "script": "./server.js",
-      "cwd": "admin/dist-dev/standalone",
+      "cwd": "admin-dev/dist/standalone",
       "instances": 1,
       "autorestart": true,
       "watch": false,
