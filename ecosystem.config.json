@@ -9,7 +9,24 @@
       "time": true,
       "env": {
         "NODE_ENV": "development",
-        "PORT": 3001
+        "PORT": 3001,
+        "JWT_SECRET": "thisisasamplesecret",
+        "JWT_ACCESS_EXPIRATION_MINUTES": "30",
+        "JWT_REFRESH_EXPIRATION_DAYS": "30",
+        "JWT_RESET_PASSWORD_EXPIRATION_MINUTES": "10",
+        "JWT_VERIFY_EMAIL_EXPIRATION_MINUTES": "10",
+        "DB_USERNAME": "postgres",
+        "DB_HOST": "localhost",
+        "DB_NAME": "postgres",
+        "DB_PASSWORD": "postgres",
+        "DB_PORT": "5432",
+        "ESEWA_SECRET_KEY": "8gBm/:&EnhH.1/q",
+        "ESEWA_GATEWAY_URL": "https://rc-epay.esewa.com.np",
+        "ESEWA_PRODUCT_CODE": "EPAYTEST",
+        "EMAIL_USER": "solutionsavatartech@gmail.com",
+        "EMAIL_PASS": "thzg pqwz kpya yibi",
+        "WEB_LINK": "https://demo.avatartechsolutions.com/",
+        "APP_NAME": "Avatar Tech"
       }
     },
     {
@@ -21,7 +38,24 @@
       "time": true,
       "env": {
         "NODE_ENV": "production",
-        "PORT": 3000
+        "PORT": 3000,
+        "JWT_SECRET": "thisisasamplesecret",
+        "JWT_ACCESS_EXPIRATION_MINUTES": "30",
+        "JWT_REFRESH_EXPIRATION_DAYS": "30",
+        "JWT_RESET_PASSWORD_EXPIRATION_MINUTES": "10",
+        "JWT_VERIFY_EMAIL_EXPIRATION_MINUTES": "10",
+        "DB_USERNAME": "postgres",
+        "DB_HOST": "localhost",
+        "DB_NAME": "prod",
+        "DB_PASSWORD": "postgres",
+        "DB_PORT": "5432",
+        "ESEWA_SECRET_KEY": "8gBm/:&EnhH.1/q",
+        "ESEWA_GATEWAY_URL": "https://rc-epay.esewa.com.np",
+        "ESEWA_PRODUCT_CODE": "EPAYTEST",
+        "EMAIL_USER": "solutionsavatartech@gmail.com",
+        "EMAIL_PASS": "thzg pqwz kpya yibi",
+        "WEB_LINK": "https://demo.avatartechsolutions.com/",
+        "APP_NAME": "Avatar Tech"
       }
     },
     {

@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "lib": ["es5", "es6", "ES2021.String", "DOM"],
-    "target": "es6",
-    "module": "commonjs",
+    "module": "CommonJS",
+    "target": "ES2020",
     "moduleResolution": "node",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
