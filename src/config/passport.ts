@@ -37,6 +37,7 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
       const user = await userRepository.findOne({
         where: { id: parseInt(payload.sub) },
       });
+      console.log(user, 'user fetch');
       if (!user) {
         return done(null, false);
       }
