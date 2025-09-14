@@ -2,7 +2,7 @@
   "apps": [
     {
       "name": "app",
-      "script": "build/index.js",
+      "script": "mainSrc/index.js",
       "instances": 1,
       "autorestart": true,
       "watch": false,
@@ -31,7 +31,7 @@
     },
     {
       "name": "app-prod",
-      "script": "build/index.js",
+      "script": "mainSrc/index.js",
       "instances": 1,
       "autorestart": true,
       "watch": false,

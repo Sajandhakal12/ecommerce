@@ -19,7 +19,7 @@ git_push() {
         git pull origin master
         source ~/.nvm/nvm.sh
         yarn install
-        rm -rf build
+        rm -rf mainSrc
         yarn tsc
         npx pm2 restart all
         systemctl restart nginx

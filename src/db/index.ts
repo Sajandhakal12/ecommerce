@@ -18,6 +18,6 @@ export const AppDataSource = new DataSource({
   synchronize: true,
   logging: false,
   entities: [...Object.values(Entities)],
-  // migrations: process.env.NODE_ENV === 'dev' ? ['src/migration/**/*.ts'] : ['build/src/seeds/**/*.js'],
+  // migrations: process.env.NODE_ENV === 'dev' ? ['src/migration/**/*.ts'] : ['mainSrc/src/seeds/**/*.js'],
   migrations: ['src/migration/**/*.ts'],
 });

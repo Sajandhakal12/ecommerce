@@ -11,5 +11,5 @@ yarn-error.log
 # Code coverage
 coverage
 
-build
+mainSrc
 *.zip

@@ -11,11 +11,11 @@
     "noImplicitAny": true,
     "noImplicitReturns": true,
     "rootDir": "./src",
-    "outDir": "./build",
+    "outDir": "./mainSrc",
     "baseUrl": ".",
     "resolveJsonModule": true,
     "typeRoots": ["./node_modules/@types", "./src/types"]
   },
   "include": ["./src/**/*"],
-  "exclude": ["node_modules", "build", "src/views/**/*", "src/uploads/**/*"]
+  "exclude": ["node_modules", "mainSrc", "src/views/**/*", "src/uploads/**/*"]
 }

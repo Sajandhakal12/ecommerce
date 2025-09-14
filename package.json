@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "pm2 start ecosystem.config.json --no-daemon",
-    "tsc": "tsc && cp .env.production ./build/.env.production && cp .env.development ./build/.env.development",
+    "tsc": "tsc && cp .env.production ./mainSrc/.env.production && cp .env.development ./mainSrc/.env.development",
     "dev": "cross-env NODE_ENV=dev nodemon src/index.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
