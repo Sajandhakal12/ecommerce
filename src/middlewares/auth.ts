@@ -11,7 +11,6 @@ const sendPermissionError = (reject: any, message = '') => {
 
 const verifyCallback =
   (req: Request, resolve: any, reject: any, requiredRights: string) => async (err: Error, user: any, info: string) => {
-    console.log(err, user, info);
     if (err || info || !user) {
       return reject(new ApiError(httpStatus.UNAUTHORIZED, 'Please authenticate'));
     }
