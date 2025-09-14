@@ -96,6 +96,7 @@ const verifyEmail = async (verifyEmailToken: string) => {
     await tokenRepository.delete({ user: user.id, type: tokenTypes.VERIFY_EMAIL });
     await userService.updateUserById(user.id, { isEmailVerified: true });
   } catch (error) {
+    console.log(error);
     throw new ApiError(httpStatus.UNAUTHORIZED, 'Email verification failed');
   }
 };
