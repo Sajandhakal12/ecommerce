@@ -24,4 +24,7 @@ export class Attribute extends CoreEntity implements IAttribute {
 
   @Column({ type: 'simple-array' })
   options: string[];
+
+  @Column({ type: 'boolean', default: false })
+  hasPrice: boolean;
 }

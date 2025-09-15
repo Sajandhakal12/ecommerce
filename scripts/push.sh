@@ -21,7 +21,8 @@ git_push() {
         yarn install
         rm -rf mainSrc
         yarn tsc
-        npx pm2 restart all
+        npx pm2 delete all
+        npx pm2 start ecosystem.config.json
         systemctl restart nginx
 
 EOF

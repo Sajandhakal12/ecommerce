@@ -24,6 +24,7 @@ const createAttribute = {
     isRequired: Joi.boolean(),
     isFilterable: Joi.boolean(),
     isPublished: Joi.boolean(),
+    hasPrice: Joi.boolean(),
   }),
 };
 
@@ -46,6 +47,7 @@ const updateAttribute = {
       isRequired: Joi.boolean(),
       isFilterable: Joi.boolean(),
       isPublished: Joi.boolean(),
+      hasPrice: Joi.boolean(),
     })
     .min(1),
 };

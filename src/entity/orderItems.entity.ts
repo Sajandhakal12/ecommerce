@@ -1,7 +1,7 @@
-import { Column, Entity, ManyToOne, JoinColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { CoreEntity } from './coreEntity.entity';
-import { Product } from './product.entity';
 import { Order } from './order.entity';
+import { Product } from './product.entity';
 
 @Entity('order_item')
 export class OrderItem extends CoreEntity {
@@ -21,6 +21,12 @@ export class OrderItem extends CoreEntity {
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   unitPrice: number;
+
+  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  basePrice: number;
+
+  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  variationAdjustment: number;
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   total: number;

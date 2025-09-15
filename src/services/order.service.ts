@@ -80,7 +80,6 @@ const getOrders = async (
  */
 const createOrder = async (orderBody: any): Promise<IOrder> => {
   const orderRepository = AppDataSource.getRepository(Order);
-  // const orderItemRepository = AppDataSource.getRepository(OrderItem);
   const productRepository = AppDataSource.getRepository(Product);
   const orderStatusRepository = AppDataSource.getRepository(OrderStatus);
   const couponRepository = AppDataSource.getRepository(Coupon);
@@ -92,41 +91,76 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   let finalAmount = 0;
   let orderItems = [];
   let deliveryFee = 0;
-  // let areaName = '';
-  // let cityName = '';
-  // let Province = '';
+
+  // Process each order item with variation price adjustments
   for (const item of orderBody.orderItems || []) {
-    const product = await productRepository.findOne({ where: { id: item.product } });
+    const product = await productRepository.findOne({
+      where: { id: item.product },
+      relations: ['variation'], // Load product variations if needed
+    });
 
     if (product) {
-      const productTotal = product.salePrice * (item.quantity || 1);
+      // Calculate base price (use salePrice if available, otherwise regular price)
+      let basePrice = product.salePrice || product.price || 0;
+
+      // Apply variation price adjustments if variation is specified
+      let variationAdjustment = 0;
+
+      if (item.variation && product.variation) {
+        // Find the specific variation in the product's variations
+        const productVariation = product.variation.find(
+          (v: any) =>
+            v.attribute === item.variation.attribute && v.options.some((opt: any) => opt.value === item.variation.value),
+        );
+
+        if (productVariation) {
+          // Find the specific option within the variation
+          const variationOption = productVariation.options.find((opt: any) => opt.value === item.variation.value);
+
+          // Apply price adjustment from the variation option
+          if (variationOption && variationOption.priceAdjustment) {
+            variationAdjustment = variationOption.priceAdjustment;
+          }
+          // If no option-level adjustment, check variation-level adjustment
+          else if (productVariation.priceAdjustment) {
+            variationAdjustment = productVariation.priceAdjustment;
+          }
+        }
+      }
+
+      // Calculate final unit price with variation adjustment
+      const unitPrice = basePrice + variationAdjustment;
+
+      // Calculate total for this item
+      const productTotal = unitPrice * (item.quantity || 1);
       totalAmount += productTotal;
 
+      // Create order item
       const orderItem = new OrderItem();
       orderItem.order = order.id;
-      orderItem.variation = item.variation;
+      orderItem.variation = item.variation; // Store the variation details
       orderItem.product = product;
       orderItem.quantity = item.quantity || 1;
-      orderItem.unitPrice = product.salePrice || 0;
+      orderItem.unitPrice = unitPrice; // Store the adjusted unit price
+      orderItem.basePrice = basePrice; // Store the base price for reference
+      orderItem.variationAdjustment = variationAdjustment; // Store the adjustment amount
       orderItem.total = productTotal;
+
       orderItems.push(orderItem);
     }
   }
-  orderBody.orderItems = orderItems;
-  // await Promise.all(orderItems);
-  // orderBody.orderItems = orderItems;
 
+  orderBody.orderItems = orderItems;
+
+  // Calculate delivery fee based on area
   if (orderBody.area) {
     const area = await areaRepository.findOne({
       where: { id: orderBody.area },
-      relations: ['city'], // If you need city information
+      relations: ['city'],
     });
 
     if (area) {
       deliveryFee = +area.deliveryFee || 0;
-      // areaName = area.name || '';
-      // cityName = area.city.name || '';
-      // Province = area.city.province || '';
     }
     orderBody.area = { id: orderBody.area };
     orderBody.city = { id: orderBody.city };
@@ -144,20 +178,21 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
       if (activeFrom && now < activeFrom) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon not active yet');
       if (expiresAt && now > expiresAt) throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon has already expired');
 
-      // 2) Numeric fields (your schema stores DECIMAL as strings like "5.00")
-      const minPurchaseAmount = toNum(coupon.minPurchaseAmount); // "5.00" -> 5
-      const maxPurchaseAmount = toNum(coupon.maxPurchaseAmount); // "0.00" -> 0 (no cap)
-      const fixedAmount = toNum(coupon.discountAmount); // "5.00"
-      const percent = toNum(coupon.discountPercentage); // "0.00"
+      // Convert string amounts to numbers
+      const minPurchaseAmount = toNum(coupon.minPurchaseAmount);
+      const maxPurchaseAmount = toNum(coupon.maxPurchaseAmount);
+      const fixedAmount = toNum(coupon.discountAmount);
+      const percent = toNum(coupon.discountPercentage);
       const maxUsage = toNum(coupon.maxUsage) || null;
       const maxUsagePerUser = toNum(coupon.maxUsagePerUser) || null;
 
-      // 3) Purchase amount constraints
+      // Check purchase amount constraints
       if (minPurchaseAmount > 0 && totalAmount < minPurchaseAmount) {
         throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon minimum purchase amount not met');
       } else if (maxPurchaseAmount > 0 && totalAmount > maxPurchaseAmount) {
         throw new ApiError(httpStatus.BAD_REQUEST, 'Coupon maximum purchase amount exceeded');
       } else {
+        // Check usage limits
         const totalUsed = await orderRepository.count({
           where: {
             coupon: coupon.id as any,
@@ -178,15 +213,14 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
           }
         }
 
-        // 5) Calculate discount
-        // Priority: fixed amount if > 0, else percentage if > 0
+        // Calculate discount amount
         if (fixedAmount > 0) {
           discountAmount = fixedAmount;
         } else if (percent > 0) {
           discountAmount = (totalAmount * percent) / 100;
         }
 
-        // Clamp to not exceed total and truncate to 2 decimals (no rounding)
+        // Clamp discount to not exceed total amount
         discountAmount = Math.min(discountAmount, totalAmount);
         discountAmount = trunc2(discountAmount);
       }
@@ -195,14 +229,19 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
 
   // Final amount calculation
   finalAmount = totalAmount - discountAmount + (deliveryFee || 0);
+
+  // Set order amounts
   order.amount = finalAmount;
   order.paidTotal = 0;
   order.discount = discountAmount;
   order.deliveryFee = deliveryFee || 0;
+
   delete orderBody.amount;
   delete orderBody.discount;
   delete orderBody.deliveryFee;
+  delete orderBody.subtotal;
 
+  // Handle order status
   if (orderBody.orderStatus) {
     const orderStatus = new OrderStatus();
     orderStatus.name = orderBody.orderStatus;
@@ -217,9 +256,17 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   Object.assign(order, orderBody);
   const savedOrder = await orderRepository.save(order);
 
+  // Return the complete order with relations
   const orderWithCustomer = await orderRepository.findOne({
     where: { id: savedOrder.id },
-    relations: ['customer', 'orderItems.product', 'orderStatus', 'city', 'area'], // <- populate
+    relations: [
+      'customer',
+      'orderItems.product',
+      'orderStatus',
+      'city',
+      'area',
+      'orderItems', // Include order items to see variation details
+    ],
   });
 
   return orderWithCustomer;
