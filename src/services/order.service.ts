@@ -266,7 +266,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   // Return the complete order with relations
   const orderWithRelations = await orderRepository.findOne({
     where: { id: savedOrder.id },
-    relations: ['customer', 'orderItems.product', 'orderStatus', 'city', 'area', 'coupon'],
+    relations: ['customer', 'orderItems.product', 'orderStatus', 'city', 'area', 'orderItems'],
   });
 
   return orderWithRelations;
