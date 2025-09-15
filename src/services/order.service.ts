@@ -125,7 +125,6 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
               variationAdjustment += parseFloat(
                 variationOption.salePriceAdjustment?.toString() || variationOption.priceAdjustment?.toString() || '0',
               );
-              break; // Found matching variation, break the loop
             }
           }
         }

@@ -82,6 +82,7 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
   let variationPriceAdjustment = 0;
   let selectedVariationOption = null;
 
+  console.log(variationPriceAdjustment, 'cartBody.variation');
   // If variation data is provided, find the matching variation option
   if (cartBody.variation && product.variation) {
     const variationData = cartBody.variation as { [key: string]: string };
@@ -89,13 +90,16 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
     // Loop through product variations to find matching attribute
     for (const productVariation of product.variation) {
       const attribute = productVariation.attribute;
+      console.log(attribute, variationData[attribute], 'cartBody.variation');
 
       // Check if this variation attribute matches the one in cartBody
       if (variationData[attribute]) {
         const selectedValue = variationData[attribute];
+        console.log(selectedValue, 'cartBody.variation');
 
         // Find the matching option
         const matchingOption = productVariation.options.find((option: any) => option.value === selectedValue);
+        console.log(matchingOption, 'cartBody.variation');
 
         if (matchingOption) {
           selectedVariationOption = matchingOption;
@@ -103,7 +107,6 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
           variationPriceAdjustment += parseFloat(
             matchingOption.salePriceAdjustment?.toString() || matchingOption.priceAdjustment?.toString() || '0',
           );
-          break;
         }
       }
     }
