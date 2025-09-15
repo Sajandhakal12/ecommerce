@@ -1,4 +1,5 @@
 import { status as httpStatus } from 'http-status';
+import invalidateCache from 'src/utils/invalidateCache';
 import { tokenTypes } from '../config/tokens';
 import { AppDataSource } from '../db';
 import { Token } from '../entity';
@@ -95,6 +96,7 @@ const verifyEmail = async (verifyEmailToken: string) => {
     const tokenRepository = AppDataSource.getRepository(Token);
     await tokenRepository.delete({ user: user.id, type: tokenTypes.VERIFY_EMAIL });
     await userService.updateUserById(user.id, { isEmailVerified: true });
+    await invalidateCache(`${user.id}`);
   } catch (error) {
     console.log(error);
     throw new ApiError(httpStatus.UNAUTHORIZED, 'Email verification failed');
