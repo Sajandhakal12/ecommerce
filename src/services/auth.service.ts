@@ -1,9 +1,9 @@
 import { status as httpStatus } from 'http-status';
-import invalidateCache from 'src/utils/invalidateCache';
 import { tokenTypes } from '../config/tokens';
 import { AppDataSource } from '../db';
 import { Token } from '../entity';
 import ApiError from '../utils/ApiError';
+import invalidateCache from '../utils/invalidateCache';
 import tokenService from './token.service';
 import userService from './user.service';
 
