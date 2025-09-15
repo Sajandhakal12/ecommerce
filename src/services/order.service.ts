@@ -96,7 +96,6 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   for (const item of orderBody.orderItems || []) {
     const product = await productRepository.findOne({
       where: { id: item.product },
-      relations: ['variation'], // Load product variations if needed
     });
 
     if (product) {
@@ -107,23 +106,27 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
       let variationAdjustment = 0;
 
       if (item.variation && product.variation) {
-        // Find the specific variation in the product's variations
-        const productVariation = product.variation.find(
-          (v: any) =>
-            v.attribute === item.variation.attribute && v.options.some((opt: any) => opt.value === item.variation.value),
-        );
+        const variationData = item.variation as { [key: string]: string };
 
-        if (productVariation) {
-          // Find the specific option within the variation
-          const variationOption = productVariation.options.find((opt: any) => opt.value === item.variation.value);
+        // Loop through each variation attribute in the product
+        for (const productVariation of product.variation) {
+          const attribute = productVariation.attribute;
 
-          // Apply price adjustment from the variation option
-          if (variationOption && variationOption.priceAdjustment) {
-            variationAdjustment = variationOption.priceAdjustment;
-          }
-          // If no option-level adjustment, check variation-level adjustment
-          else if (productVariation.priceAdjustment) {
-            variationAdjustment = productVariation.priceAdjustment;
+          // Check if this variation attribute exists in the order item
+          if (variationData[attribute]) {
+            const selectedValue = variationData[attribute];
+
+            // Find the matching option within this variation
+            const variationOption = productVariation.options.find((opt: any) => opt.value === selectedValue);
+
+            // Apply price adjustment from the variation option
+            if (variationOption) {
+              // Use salePriceAdjustment if available, otherwise priceAdjustment
+              variationAdjustment = parseFloat(
+                variationOption.salePriceAdjustment?.toString() || variationOption.priceAdjustment?.toString() || '0',
+              );
+              break; // Found matching variation, break the loop
+            }
           }
         }
       }
@@ -138,7 +141,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
       // Create order item
       const orderItem = new OrderItem();
       orderItem.order = order.id;
-      orderItem.variation = item.variation; // Store the variation details
+      orderItem.variation = item.variation; // Store the complete variation object
       orderItem.product = product;
       orderItem.quantity = item.quantity || 1;
       orderItem.unitPrice = unitPrice; // Store the adjusted unit price
@@ -228,14 +231,15 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
   }
 
   // Final amount calculation
-  finalAmount = totalAmount - discountAmount + (deliveryFee || 0);
+  finalAmount = totalAmount - discountAmount + deliveryFee;
 
   // Set order amounts
   order.amount = finalAmount;
   order.paidTotal = 0;
   order.discount = discountAmount;
-  order.deliveryFee = deliveryFee || 0;
+  order.deliveryFee = deliveryFee;
 
+  // Remove fields that shouldn't be directly assigned
   delete orderBody.amount;
   delete orderBody.discount;
   delete orderBody.deliveryFee;
@@ -249,29 +253,24 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
     await orderStatusRepository.save(orderStatus);
     order.orderStatus = [orderStatus];
     delete orderBody.orderStatus;
-  } else {
-    delete orderBody.orderStatus;
   }
 
+  // Assign other order properties
   Object.assign(order, orderBody);
+
+  // Save order items along with the order
+  order.orderItems = orderItems;
+
   const savedOrder = await orderRepository.save(order);
 
   // Return the complete order with relations
-  const orderWithCustomer = await orderRepository.findOne({
+  const orderWithRelations = await orderRepository.findOne({
     where: { id: savedOrder.id },
-    relations: [
-      'customer',
-      'orderItems.product',
-      'orderStatus',
-      'city',
-      'area',
-      'orderItems', // Include order items to see variation details
-    ],
+    relations: ['customer', 'orderItems.product', 'orderStatus', 'city', 'area', 'coupon'],
   });
 
-  return orderWithCustomer;
+  return orderWithRelations;
 };
-
 /**
  * Get Order by id
  * @param {ObjectId} id
