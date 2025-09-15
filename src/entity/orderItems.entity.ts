@@ -22,10 +22,10 @@ export class OrderItem extends CoreEntity {
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   unitPrice: number;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  @Column({ type: 'decimal', precision: 10, scale: 2, default: 0 })
   basePrice: number;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  @Column({ type: 'decimal', precision: 10, scale: 2, default: 0 })
   variationAdjustment: number;
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
