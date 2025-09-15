@@ -100,7 +100,7 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
         if (matchingOption) {
           selectedVariationOption = matchingOption;
           // Use salePriceAdjustment if available, otherwise priceAdjustment
-          variationPriceAdjustment = parseFloat(
+          variationPriceAdjustment += parseFloat(
             matchingOption.salePriceAdjustment?.toString() || matchingOption.priceAdjustment?.toString() || '0',
           );
           break;
