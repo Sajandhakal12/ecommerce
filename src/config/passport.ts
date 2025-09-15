@@ -2,6 +2,7 @@ import { ExtractJwt, Strategy as JwtStrategy } from 'passport-jwt';
 import { AppDataSource } from '../db';
 import { User } from '../entity';
 import { IUser } from '../interfaces';
+import redisClient from '../redis-client';
 import config from './config';
 import { tokenTypes } from './tokens';
 
@@ -25,25 +26,25 @@ const jwtVerify = async (payload: { type: string; sub: any }, done: (arg0: unkno
     let user;
     let cache = false;
 
-    // const userInfo = await redisClient.get(payload.sub?.toString());
-    // if (userInfo) {
-    //   user = JSON.parse(userInfo);
-    //   cache = true;
-    // } else {
-    const userRepository = AppDataSource.getRepository(User);
-    user = await userRepository.findOne({
-      where: { id: parseInt(payload.sub) },
-    });
-    //   if (!user) {
-    //     return done(null, false);
-    //   }
-    //   await redisClient.set(payload.sub?.toString(), JSON.stringify(user), { EX: 60 });
-    // }
+    const userInfo = await redisClient.get('user_' + payload.sub?.toString());
+    if (userInfo) {
+      user = JSON.parse(userInfo);
+      cache = true;
+    } else {
+      const userRepository = AppDataSource.getRepository(User);
+      user = await userRepository.findOne({
+        where: { id: parseInt(payload.sub) },
+      });
+      if (!user) {
+        return done(null, false);
+      }
+      await redisClient.set('user_' + payload.sub?.toString(), JSON.stringify(user), { EX: 60 });
+    }
 
     if (!user) {
       return done(null, false);
     }
-    // user.cache = cache;
+    user.cache = cache;
     done(null, user);
   } catch (error) {
     done(error, false);
