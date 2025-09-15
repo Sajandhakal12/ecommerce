@@ -13,9 +13,9 @@ const createConfig = {
     address: Joi.string().allow(''),
     socialMediaLinks: Joi.array().items(
       Joi.object({
-        name: Joi.string(),
-        url: Joi.string(),
-        icon: Joi.string(),
+        name: Joi.string().allow(''),
+        url: Joi.string().allow(''),
+        icon: Joi.string().allow(''),
       }),
     ),
     quickLinks: Joi.array().items(
@@ -33,12 +33,12 @@ const createConfig = {
     ),
     heroSection: Joi.array().items(
       Joi.object({
-        backgroundImage: Joi.string(),
-        image: Joi.string(),
-        title: Joi.string(),
-        subTitle: Joi.string(),
-        link: Joi.string(),
-        buttonText: Joi.string(),
+        backgroundImage: Joi.string().allow(''),
+        image: Joi.string().allow(''),
+        title: Joi.string().allow(''),
+        subTitle: Joi.string().allow(''),
+        link: Joi.string().allow(''),
+        buttonText: Joi.string().allow(''),
       }),
     ),
   }),

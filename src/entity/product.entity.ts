@@ -2,14 +2,14 @@ import { Column, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToMany
 import { IProduct } from '../interfaces';
 import { Brand } from './brand.entity';
 import { Category } from './category.entity';
-import { Question } from './question.entity';
-import { CoreEntity } from './coreEntity.entity';
-import { Wishlist } from './wishlist.entity';
 import { Collection } from './collection.entity';
-import { Review } from './review.entity';
+import { CoreEntity } from './coreEntity.entity';
 import { Menu } from './menu.entity';
-import { WholeSalePrice } from './wholesalePrice.entity';
 import { OrderItem } from './orderItems.entity';
+import { Question } from './question.entity';
+import { Review } from './review.entity';
+import { WholeSalePrice } from './wholesalePrice.entity';
+import { Wishlist } from './wishlist.entity';
 
 @Entity('product')
 export class Product extends CoreEntity implements IProduct {
