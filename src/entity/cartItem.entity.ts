@@ -1,7 +1,7 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
+import { Column, Entity, ManyToOne } from 'typeorm';
 import { Cart } from './cart.entity';
-import { Product } from './product.entity'; // Assuming a Product entity exists
 import { CoreEntity } from './coreEntity.entity';
+import { Product } from './product.entity'; // Assuming a Product entity exists
 
 @Entity('cart_item')
 export class CartItem extends CoreEntity {
@@ -16,6 +16,12 @@ export class CartItem extends CoreEntity {
 
   @Column('decimal', { precision: 10, scale: 2 })
   price: number;
+
+  @Column('decimal', { precision: 10, scale: 2, default: 0 })
+  basePrice: number;
+
+  @Column('decimal', { precision: 10, scale: 2, default: 0 })
+  variationAmount: number;
 
   @Column('decimal', { precision: 10, scale: 2 })
   total: number;

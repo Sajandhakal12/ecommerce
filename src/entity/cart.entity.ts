@@ -1,4 +1,4 @@
-import { Entity, Column, OneToMany } from 'typeorm';
+import { Column, Entity, OneToMany } from 'typeorm';
 import { CartItem } from './cartItem.entity';
 import { CoreEntity } from './coreEntity.entity';
 

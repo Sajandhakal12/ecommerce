@@ -58,12 +58,17 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
   const cartItemRepository = AppDataSource.getRepository(CartItem);
   const productRepository = AppDataSource.getRepository(Product);
 
-  // Fetch the product
-  const product = await productRepository.findOne({ where: { id: cartBody.product } });
+  // Fetch the product with variations
+  const product = await productRepository.findOne({
+    where: { id: cartBody.product },
+  });
   if (!product) throw new Error('Product not found');
 
   // Find or create a cart for the user
-  let cart = await cartRepository.findOne({ where: { user: cartBody.user }, relations: ['items', 'items.product'] });
+  let cart = await cartRepository.findOne({
+    where: { user: cartBody.user },
+    relations: ['items', 'items.product'],
+  });
 
   if (!cart) {
     cart = new Cart();
@@ -72,7 +77,52 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
     cart.totalPrice = 0;
   }
 
-  let cartItemIndex = cart.items.findIndex((item) => item.product.id === product.id);
+  // Calculate base price (use salePrice if available, otherwise regular price)
+  const basePrice = product.salePrice || product.price || 0;
+  let variationPriceAdjustment = 0;
+  let selectedVariationOption = null;
+
+  // If variation data is provided, find the matching variation option
+  if (cartBody.variation && product.variation) {
+    const variationData = cartBody.variation as { [key: string]: string };
+
+    // Loop through product variations to find matching attribute
+    for (const productVariation of product.variation) {
+      const attribute = productVariation.attribute;
+
+      // Check if this variation attribute matches the one in cartBody
+      if (variationData[attribute]) {
+        const selectedValue = variationData[attribute];
+
+        // Find the matching option
+        const matchingOption = productVariation.options.find((option: any) => option.value === selectedValue);
+
+        if (matchingOption) {
+          selectedVariationOption = matchingOption;
+          // Use salePriceAdjustment if available, otherwise priceAdjustment
+          variationPriceAdjustment = parseFloat(
+            matchingOption.salePriceAdjustment?.toString() || matchingOption.priceAdjustment?.toString() || '0',
+          );
+          break;
+        }
+      }
+    }
+  }
+
+  // Calculate total price for this item
+  const itemPrice = basePrice + variationPriceAdjustment;
+
+  let cartItemIndex = cart.items.findIndex((item) => {
+    // Match by product ID
+    const sameProduct = item.product.id === product.id;
+
+    // Match by variation data (compare stringified objects)
+    const itemVariationStr = item.variation ? JSON.stringify(item.variation) : '';
+    const bodyVariationStr = cartBody.variation ? JSON.stringify(cartBody.variation) : '';
+    const sameVariation = itemVariationStr === bodyVariationStr;
+
+    return sameProduct && sameVariation;
+  });
 
   if (cartItemIndex !== -1) {
     // If quantity is 0, remove the item
@@ -82,18 +132,22 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
     } else {
       // Update quantity and total
       cart.items[cartItemIndex].quantity = cartBody.quantity;
-      cart.items[cartItemIndex].total = cart.items[cartItemIndex].quantity * cart.items[cartItemIndex].price;
+      cart.items[cartItemIndex].price = itemPrice; // Update price in case variation changed
+      cart.items[cartItemIndex].total = cartBody.quantity * itemPrice;
+      cart.items[cartItemIndex].variationAmount = variationPriceAdjustment;
+      cart.items[cartItemIndex].variation = cartBody.variation;
     }
-  } else {
-    // Create a new cart item
+  } else if (cartBody.quantity > 0) {
+    // Create a new cart item only if quantity > 0
     const cartItem = new CartItem();
     cartItem.cart = cart.id;
-
     cartItem.product = product;
     cartItem.quantity = cartBody.quantity;
-    cartItem.price = product.salePrice || 0;
-    cartItem.total = cartItem.quantity * cartItem.price;
+    cartItem.price = itemPrice;
+    cartItem.basePrice = basePrice;
+    cartItem.variationAmount = variationPriceAdjustment;
     cartItem.variation = cartBody.variation;
+    cartItem.total = cartItem.quantity * itemPrice;
 
     cart.items.push(cartItem);
   }
@@ -103,7 +157,10 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
 
   // Save the cart and items
   const savedCart = await cartRepository.save(cart);
-  return savedCart;
+  return await cartRepository.findOne({
+    where: { id: savedCart.id },
+    relations: ['items', 'items.product'],
+  });
 };
 
 /**
