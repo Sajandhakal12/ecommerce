@@ -1,4 +1,4 @@
-import { Column, Entity, Index, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { IMenu } from '../interfaces';
 import { Category } from './category.entity';
 import { Collection } from './collection.entity';
@@ -14,7 +14,6 @@ export class Menu extends CoreEntity implements IMenu {
   link: string;
 
   @ManyToOne(() => Menu, (menu) => menu.children, { nullable: true, onDelete: 'CASCADE' })
-  @Index()
   parent: Menu | null;
 
   @OneToMany(() => Menu, (menu) => menu.parent)
