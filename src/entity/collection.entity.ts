@@ -1,8 +1,8 @@
-import { Column, Entity, JoinTable, ManyToMany } from 'typeorm';
-import { Product } from './product.entity';
-import { CoreEntity } from './coreEntity.entity';
+import { Column, Entity, Index, JoinTable, ManyToMany } from 'typeorm';
 import { ICollection } from '../interfaces';
+import { CoreEntity } from './coreEntity.entity';
 import { Menu } from './menu.entity';
+import { Product } from './product.entity';
 
 @Entity('collection')
 export class Collection extends CoreEntity implements ICollection {
@@ -35,5 +35,6 @@ export class Collection extends CoreEntity implements ICollection {
   @ManyToMany(() => Menu, (menu) => menu.collections, {
     onDelete: 'CASCADE',
   })
+  @Index()
   menus: Menu[];
 }

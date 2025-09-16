@@ -17,6 +17,15 @@ export const AppDataSource = new DataSource({
   database: postgres.database,
   synchronize: true,
   logging: false,
+  cache: {
+    type: 'redis',
+    options: {
+      host: 'localhost',
+      port: 6379,
+      db: 2,
+      password: config.env === 'dev' ? '' : `avataRR`,
+    },
+  },
   entities: [...Object.values(Entities)],
   migrations: process.env.NODE_ENV === 'dev' ? ['src/migration/**/*.ts'] : ['mainSrc/src/seeds/**/*.js'],
   // migrations: ['src/migration/**/*.ts'],

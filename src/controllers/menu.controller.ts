@@ -34,7 +34,7 @@ const getMenus = catchAsync(async (req: Request, res: Response) => {
     return;
   } else {
     const result = await menuService.getMenus(filter, options);
-    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 300 });
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 10 });
     res.send({ data: result, message: 'menu lists' });
   }
 });

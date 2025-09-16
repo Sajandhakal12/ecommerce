@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToMany } from 'typeorm';
 import { IProduct } from '../interfaces';
 import { Brand } from './brand.entity';
 import { Category } from './category.entity';
@@ -128,6 +128,7 @@ export class Product extends CoreEntity implements IProduct {
   @ManyToMany(() => Menu, (menu) => menu.products, {
     onDelete: 'CASCADE',
   })
+  @Index()
   menus: Menu[];
 
   @Column({ nullable: true })

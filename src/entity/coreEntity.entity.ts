@@ -1,4 +1,12 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  DeleteDateColumn,
+  Entity,
+  Index,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { ICoreEntity } from '../interfaces';
 
 @Entity('core')
@@ -7,6 +15,7 @@ export class CoreEntity implements ICoreEntity {
   id: number;
 
   @CreateDateColumn({ nullable: true })
+  @Index()
   createdAt: Date;
 
   @UpdateDateColumn({ nullable: true })

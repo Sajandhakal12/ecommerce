@@ -1,8 +1,8 @@
-import { Column, Entity, ManyToMany, ManyToOne } from 'typeorm';
+import { Column, Entity, Index, ManyToMany, ManyToOne } from 'typeorm';
 import { ICategory } from '../interfaces';
 import { CoreEntity } from './coreEntity.entity';
-import { Product } from './product.entity';
 import { Menu } from './menu.entity';
+import { Product } from './product.entity';
 
 @Entity('category')
 export class Category extends CoreEntity implements ICategory {
@@ -37,5 +37,6 @@ export class Category extends CoreEntity implements ICategory {
   @ManyToMany(() => Menu, (menu) => menu.collections, {
     onDelete: 'CASCADE',
   })
+  @Index()
   menus: Menu[];
 }
