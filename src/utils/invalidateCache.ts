@@ -1,22 +1,25 @@
 import redisClient from '../redis-client';
 
-async function invalidateCache(pattern: any) {
-  let cursor = 0;
+async function invalidateCache(pattern: string) {
+  const patterns = [pattern];
+  patterns.push('dashboard_*');
 
-  do {
-    // Use options object for SCAN
-    const { cursor: nextCursor, keys } = await redisClient.scan(cursor, {
-      MATCH: pattern,
-      COUNT: 100,
-    });
+  for (const pat of patterns) {
+    let cursor = 0;
 
-    cursor = Number(nextCursor); // ensure cursor is a number
+    do {
+      const { cursor: nextCursor, keys } = await redisClient.scan(cursor, {
+        MATCH: pat,
+        COUNT: 100,
+      });
 
-    if (keys.length > 0) {
-      // Delete all keys in parallel
-      await Promise.all(keys.map((key: any) => redisClient.del(key)));
-    }
-  } while (cursor !== 0);
+      cursor = Number(nextCursor);
+
+      if (keys.length > 0) {
+        await Promise.all(keys.map((key) => redisClient.del(key)));
+      }
+    } while (cursor !== 0);
+  }
 }
 
 export default invalidateCache;

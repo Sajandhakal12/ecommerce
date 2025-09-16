@@ -1,10 +1,14 @@
 import { Request, Response } from 'express';
 import moment from 'moment';
-import menuService from 'src/services/menu.service';
 import { AppDataSource } from '../db';
 import { Order, Product, User } from '../entity';
+import redisClient from '../redis-client';
+import blogService from '../services/blog.service';
+import brandService from '../services/brand.service';
+import categoryService from '../services/category.service';
 import collectionService from '../services/collection.service';
 import configService from '../services/config.service';
+import menuService from '../services/menu.service';
 import productService from '../services/product.service';
 import testimonialService from '../services/testimonial.service';
 import catchAsync from '../utils/catchAsync';
@@ -142,8 +146,14 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getShopDashboard = catchAsync(async (req: Request, res: Response) => {
-  const [products, testimonials, newProducts, expertProducts, discoverProducts, topSelling, config, menus]: any =
-    Promise.allSettled([
+  const cacheKey = 'dashboard_shop';
+  const cachedResult = await redisClient.get(cacheKey);
+  if (cachedResult) {
+    const result = JSON.parse(cachedResult);
+    res.send({ data: result, message: 'shop dashboard', cache: true });
+    return;
+  } else {
+    const results: any = Promise.allSettled([
       await productService.getProducts(
         { isPublished: true },
         {
@@ -166,12 +176,44 @@ const getShopDashboard = catchAsync(async (req: Request, res: Response) => {
       await productService.topSelling(),
       await configService.getConfig(),
       await menuService.getMenus({}, { limit: 10, page: 1 }),
+      await blogService.getBlogs({ isPublished: true }, { limit: 10, page: 1 }),
+      await categoryService.getCategorys({}, { limit: 50, page: 1 }),
+      await brandService.getBrands({}, { limit: 50, page: 1 }),
     ]);
 
-  res.json({
-    message: 'shop dashboard',
-    data: { products, testimonials, newProducts, expertProducts, discoverProducts, topSelling, config, menus },
-  });
+    const [
+      products,
+      testimonials,
+      newProducts,
+      expertProducts,
+      discoverProducts,
+      topSelling,
+      config,
+      menus,
+      blogs,
+      categories,
+      brands,
+    ] = results.map((r: any) => (r.status === 'fulfilled' ? r.value : null));
+
+    const result = {
+      message: 'shop dashboard',
+      data: {
+        products: products,
+        testimonials,
+        newProducts,
+        expertProducts,
+        discoverProducts,
+        topSelling,
+        config,
+        menus,
+        blogs,
+        categories,
+        brands,
+      },
+    };
+    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+    res.json(result);
+  }
 });
 
 export default {
