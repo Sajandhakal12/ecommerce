@@ -1,18 +1,15 @@
 import { Request, Response } from 'express';
 import moment from 'moment';
+import { IsNull } from 'typeorm';
 import { AppDataSource } from '../db';
 import { Order, Product, User } from '../entity';
 import redisClient from '../redis-client';
 import blogService from '../services/blog.service';
-import brandService from '../services/brand.service';
-import categoryService from '../services/category.service';
 import collectionService from '../services/collection.service';
-import configService from '../services/config.service';
 import menuService from '../services/menu.service';
 import productService from '../services/product.service';
 import testimonialService from '../services/testimonial.service';
 import catchAsync from '../utils/catchAsync';
-import { IsNull } from 'typeorm';
 
 const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
   const orderRepo = AppDataSource.getRepository(Order);
@@ -158,46 +155,28 @@ const getShopDashboard = catchAsync(async (req: Request, res: Response) => {
 
   // Execute all promises in parallel
   const results = await Promise.allSettled([
-    productService.getProducts({ isPublished: true }, { limit: 10, page: 1 }, req.user?.id),
     testimonialService.getTestimonials({ isPublished: true }, { limit: 10, page: 1 }),
     productService.getProducts({ isPublished: true, status: 'new' }, { limit: 10, page: 1 }, req.user?.id),
     collectionService.getCollections({ type: 'expert' }, { limit: 10, page: 1 }),
     collectionService.getCollections({ type: 'discover' }, { limit: 10, page: 1 }),
     productService.topSelling(),
-    configService.getConfig(),
-    menuService.getMenus({ parent: IsNull(); }, { limit: 10, page: 1 }),
+    menuService.getMenus({ parent: IsNull() }, { limit: 10, page: 1 }),
     blogService.getBlogs({ isPublished: true }, { limit: 10, page: 1 }),
-    categoryService.getCategorys({}, { limit: 50, page: 1 }),
-    brandService.getBrands({}, { limit: 50, page: 1 }),
   ]);
 
   // Extract values from promises, provide fallbacks for rejected promises
-  const [
-    products,
-    testimonials,
-    newProducts,
-    expertProducts,
-    discoverProducts,
-    topSelling,
-    config,
-    menus,
-    blogs,
-    categories,
-    brands,
-  ] = results.map((result) => (result.status === 'fulfilled' ? result.value : null));
+  const [testimonials, newProducts, expertProducts, discoverProducts, topSelling, menus, blogs] = results.map((result) =>
+    result.status === 'fulfilled' ? result.value : null,
+  );
 
   const result = {
-    products: products || {},
     testimonials: testimonials || {},
     newProducts: newProducts || {},
     expertProducts: expertProducts || {},
     discoverProducts: discoverProducts || {},
     topSelling: topSelling || {},
-    config: config || {},
     menus: menus || {},
     blogs: blogs || {},
-    categories: categories || {},
-    brands: brands || {},
   };
 
   // Cache the result for 60 seconds
