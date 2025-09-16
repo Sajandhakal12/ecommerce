@@ -25,39 +25,69 @@ const getMenus = async (
   totalResults: number;
 }> => {
   const menuRepository = AppDataSource.getRepository(Menu);
-  let order;
-  if (options.sortBy) {
-    const [key, orderOption] = options.sortBy.split(':');
-    order = { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
-  } else {
-    order = { createdAt: 'DESC' } as any;
-  }
-  const [menus, total] = await menuRepository.findAndCount({
-    where: filter,
-    order,
-    take: options.limit,
-    skip: (options.page - 1) * options.limit,
-    relations: [
-      'children',
-      'children.children',
-      'parent',
-      'products',
-      'children.products',
-      'children.children.products',
-      'children.categories',
-      'children.children.categories',
-      'collections',
-      'categories',
-    ],
-  });
+
+  const order = options.sortBy
+    ? (() => {
+        const [key, orderOption] = options.sortBy.split(':');
+        return { [key]: orderOption === 'desc' ? 'DESC' : 'ASC' };
+      })()
+    : { createdAt: 'DESC' };
+
+  const page = options.page || 1;
+  const limit = options.limit || 10;
+  const skip = (page - 1) * limit;
+
+  // Use raw query for maximum performance if you don't need TypeORM entities
+  const query = `
+    SELECT 
+      menu.*,
+      JSON_AGG(DISTINCT children.*) FILTER (WHERE children.id IS NOT NULL) as children,
+      JSON_AGG(DISTINCT products.*) FILTER (WHERE products.id IS NOT NULL) as products,
+      JSON_AGG(DISTINCT categories.*) FILTER (WHERE categories.id IS NOT NULL) as categories
+    FROM menu
+    LEFT JOIN menu_children_children mcc ON menu.id = mcc.menu_id
+    LEFT JOIN menu children ON children.id = mcc.children_id
+    LEFT JOIN menu_products mp ON menu.id = mp.menu_id
+    LEFT JOIN product products ON products.id = mp.product_id
+    LEFT JOIN menu_categories mc ON menu.id = mc.menu_id
+    LEFT JOIN category categories ON categories.id = mc.category_id
+    WHERE ${buildWhereClause(filter)}
+    GROUP BY menu.id
+    ORDER BY menu.${Object.keys(order)[0]} ${Object.values(order)[0]}
+    LIMIT $1 OFFSET $2
+  `;
+
+  const countQuery = `
+    SELECT COUNT(*) FROM menu WHERE ${buildWhereClause(filter)}
+  `;
+
+  const [menus, totalResult] = await Promise.all([
+    menuRepository.query(query, [limit, skip]),
+    menuRepository.query(countQuery),
+  ]);
+
+  const total = parseInt(totalResult[0].count, 10);
+
   return {
     results: menus,
-    page: options.page,
-    limit: options.limit,
-    totalPages: Math.ceil(total / options.limit),
+    page,
+    limit,
+    totalPages: Math.ceil(total / limit),
     totalResults: total,
   };
 };
+
+// Helper function to build WHERE clause
+function buildWhereClause(filter: object): string {
+  if (Object.keys(filter).length === 0) return '1=1';
+
+  return Object.entries(filter)
+    .map(([key, value], index) => {
+      const param = `$${index + 1}`;
+      return `${key} = ${param}`;
+    })
+    .join(' AND ');
+}
 
 /**
  * Create a Menu
