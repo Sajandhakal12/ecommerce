@@ -143,7 +143,7 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
 
 const getShopDashboard = catchAsync(async (req: Request, res: Response) => {
   const [products, testimonials, newProducts, expertProducts, discoverProducts, topSelling, config, menus]: any =
-    Promise.all([
+    Promise.allSettled([
       await productService.getProducts(
         { isPublished: true },
         {
