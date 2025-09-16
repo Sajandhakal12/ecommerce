@@ -16,10 +16,10 @@ export class Product extends CoreEntity implements IProduct {
   @Column()
   name: string;
 
-  @Column('decimal', { precision: 10, scale: 2 })
+  @Column('decimal', { precision: 10, scale: 2, default: 0 })
   price: number;
 
-  @Column('decimal', { precision: 10, scale: 2 })
+  @Column('decimal', { precision: 10, scale: 2, default: 0 })
   salePrice: number;
 
   @Column({ type: 'jsonb', nullable: true })
