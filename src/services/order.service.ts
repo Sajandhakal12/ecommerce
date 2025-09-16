@@ -100,7 +100,7 @@ const createOrder = async (orderBody: any): Promise<IOrder> => {
 
     if (product) {
       // Calculate base price (use salePrice if available, otherwise regular price)
-      let basePrice = product.salePrice || product.price || 0;
+      let basePrice = +product.salePrice || +product.price || 0;
 
       // Apply variation price adjustments if variation is specified
       let variationAdjustment = 0;

@@ -78,7 +78,7 @@ const createCart = async (cartBody: ICartCreate): Promise<any> => {
   }
 
   // Calculate base price (use salePrice if available, otherwise regular price)
-  const basePrice = product.salePrice || product.price || 0;
+  const basePrice = +product.salePrice || +product.price || 0;
   let variationPriceAdjustment = 0;
   let selectedVariationOption = null;
 
