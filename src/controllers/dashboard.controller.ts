@@ -12,6 +12,7 @@ import menuService from '../services/menu.service';
 import productService from '../services/product.service';
 import testimonialService from '../services/testimonial.service';
 import catchAsync from '../utils/catchAsync';
+import { IsNull } from 'typeorm';
 
 const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
   const orderRepo = AppDataSource.getRepository(Order);
@@ -164,7 +165,7 @@ const getShopDashboard = catchAsync(async (req: Request, res: Response) => {
     collectionService.getCollections({ type: 'discover' }, { limit: 10, page: 1 }),
     productService.topSelling(),
     configService.getConfig(),
-    menuService.getMenus({}, { limit: 10, page: 1 }),
+    menuService.getMenus({ parent: IsNull(); }, { limit: 10, page: 1 }),
     blogService.getBlogs({ isPublished: true }, { limit: 10, page: 1 }),
     categoryService.getCategorys({}, { limit: 50, page: 1 }),
     brandService.getBrands({}, { limit: 50, page: 1 }),
