@@ -11,7 +11,7 @@ const router = express.Router();
 router
   .route('/')
   .get(auth('get:dashboard'), validate(dashboardValidation.getDashboard), dashboardController.getDashboardStats);
-router.route('/shop').get(ignoreAuth(), dashboardController.getDashboardStats);
+router.route('/shop').get(ignoreAuth(), dashboardController.getShopDashboard);
 
 export default router;
 
