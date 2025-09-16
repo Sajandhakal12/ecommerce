@@ -22,7 +22,7 @@ export const AppDataSource = new DataSource({
     options: {
       host: 'localhost',
       port: 6379,
-      db: 2,
+      db: config.env === 'development' ? 2 : 3,
       password: config.env === 'dev' ? '' : `avataRR`,
     },
   },
