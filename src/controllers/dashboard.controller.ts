@@ -148,72 +148,65 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
 const getShopDashboard = catchAsync(async (req: Request, res: Response) => {
   const cacheKey = 'dashboard_shop';
   const cachedResult = await redisClient.get(cacheKey);
+
   if (cachedResult) {
     const result = JSON.parse(cachedResult);
     res.send({ data: result, message: 'shop dashboard', cache: true });
     return;
-  } else {
-    const results: any = Promise.allSettled([
-      await productService.getProducts(
-        { isPublished: true },
-        {
-          limit: 10,
-          page: 1,
-        },
-        req.user?.id,
-      ),
-      await testimonialService.getTestimonials({ isPublished: true }, { limit: 10, page: 1 }),
-      await productService.getProducts(
-        { isPublished: true, status: 'new' },
-        {
-          limit: 10,
-          page: 1,
-        },
-        req.user?.id,
-      ),
-      await collectionService.getCollections({ type: 'expert' }, { limit: 10, page: 1 }),
-      await collectionService.getCollections({ type: 'discover' }, { limit: 10, page: 1 }),
-      await productService.topSelling(),
-      await configService.getConfig(),
-      await menuService.getMenus({}, { limit: 10, page: 1 }),
-      await blogService.getBlogs({ isPublished: true }, { limit: 10, page: 1 }),
-      await categoryService.getCategorys({}, { limit: 50, page: 1 }),
-      await brandService.getBrands({}, { limit: 50, page: 1 }),
-    ]);
-
-    const [
-      products,
-      testimonials,
-      newProducts,
-      expertProducts,
-      discoverProducts,
-      topSelling,
-      config,
-      menus,
-      blogs,
-      categories,
-      brands,
-    ] = results.map((r: any) => (r.status === 'fulfilled' ? r.value : null));
-
-    const result = {
-      message: 'shop dashboard',
-      data: {
-        products: products,
-        testimonials,
-        newProducts,
-        expertProducts,
-        discoverProducts,
-        topSelling,
-        config,
-        menus,
-        blogs,
-        categories,
-        brands,
-      },
-    };
-    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
-    res.json(result);
   }
+
+  // Execute all promises in parallel
+  const results = await Promise.allSettled([
+    productService.getProducts({ isPublished: true }, { limit: 10, page: 1 }, req.user?.id),
+    testimonialService.getTestimonials({ isPublished: true }, { limit: 10, page: 1 }),
+    productService.getProducts({ isPublished: true, status: 'new' }, { limit: 10, page: 1 }, req.user?.id),
+    collectionService.getCollections({ type: 'expert' }, { limit: 10, page: 1 }),
+    collectionService.getCollections({ type: 'discover' }, { limit: 10, page: 1 }),
+    productService.topSelling(),
+    configService.getConfig(),
+    menuService.getMenus({}, { limit: 10, page: 1 }),
+    blogService.getBlogs({ isPublished: true }, { limit: 10, page: 1 }),
+    categoryService.getCategorys({}, { limit: 50, page: 1 }),
+    brandService.getBrands({}, { limit: 50, page: 1 }),
+  ]);
+
+  // Extract values from promises, provide fallbacks for rejected promises
+  const [
+    products,
+    testimonials,
+    newProducts,
+    expertProducts,
+    discoverProducts,
+    topSelling,
+    config,
+    menus,
+    blogs,
+    categories,
+    brands,
+  ] = results.map((result) => (result.status === 'fulfilled' ? result.value : null));
+
+  const result = {
+    products: products || {},
+    testimonials: testimonials || {},
+    newProducts: newProducts || {},
+    expertProducts: expertProducts || {},
+    discoverProducts: discoverProducts || {},
+    topSelling: topSelling || {},
+    config: config || {},
+    menus: menus || {},
+    blogs: blogs || {},
+    categories: categories || {},
+    brands: brands || {},
+  };
+
+  // Cache the result for 60 seconds
+  await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
+
+  res.json({
+    data: result,
+    message: 'shop dashboard',
+    cache: false,
+  });
 });
 
 export default {
