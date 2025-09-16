@@ -159,7 +159,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     res.send({ data: result, message: 'product lists', cache: true });
     return;
   } else {
-    const user: number = req.query?.user ? parseInt(req.query.user as string) : 0;
+    const user: number = req.user?.id ? req.user.id : 0;
 
     const result = await productService.getProducts(filter, options, user);
     await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
@@ -192,10 +192,7 @@ const createProduct = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getProduct = catchAsync(async (req: Request, res: Response) => {
-  const product = await productService.getProductById(
-    parseInt(req.params.id),
-    req.query?.user ? parseInt(req.query.user as string) : 0,
-  );
+  const product = await productService.getProductById(parseInt(req.params.id), req.user?.id ? req.user.id : 0);
   if (!product) {
     throw new ApiError(httpStatus.NOT_FOUND, 'product not found!');
   }

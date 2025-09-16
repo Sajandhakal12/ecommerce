@@ -1,10 +1,13 @@
-import moment from 'moment';
-import { AppDataSource } from '../db';
-import { Order } from '../entity';
-import { Product } from '../entity';
-import { User } from '../entity';
-import catchAsync from '../utils/catchAsync';
 import { Request, Response } from 'express';
+import moment from 'moment';
+import menuService from 'src/services/menu.service';
+import { AppDataSource } from '../db';
+import { Order, Product, User } from '../entity';
+import collectionService from '../services/collection.service';
+import configService from '../services/config.service';
+import productService from '../services/product.service';
+import testimonialService from '../services/testimonial.service';
+import catchAsync from '../utils/catchAsync';
 
 const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
   const orderRepo = AppDataSource.getRepository(Order);
@@ -138,6 +141,40 @@ const getDashboardStats = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getShopDashboard = catchAsync(async (req: Request, res: Response) => {
+  const [products, testimonials, newProducts, expertProducts, discoverProducts, topSelling, config, menus]: any =
+    Promise.all([
+      await productService.getProducts(
+        { isPublished: true },
+        {
+          limit: 10,
+          page: 1,
+        },
+        req.user?.id,
+      ),
+      await testimonialService.getTestimonials({ isPublished: true }, { limit: 10, page: 1 }),
+      await productService.getProducts(
+        { isPublished: true, status: 'new' },
+        {
+          limit: 10,
+          page: 1,
+        },
+        req.user?.id,
+      ),
+      await collectionService.getCollections({ type: 'expert' }, { limit: 10, page: 1 }),
+      await collectionService.getCollections({ type: 'discover' }, { limit: 10, page: 1 }),
+      await productService.topSelling(),
+      await configService.getConfig(),
+      await menuService.getMenus({}, { limit: 10, page: 1 }),
+    ]);
+
+  res.json({
+    message: 'shop dashboard',
+    data: { products, testimonials, newProducts, expertProducts, discoverProducts, topSelling, config, menus },
+  });
+});
+
 export default {
   getDashboardStats,
+  getShopDashboard,
 };

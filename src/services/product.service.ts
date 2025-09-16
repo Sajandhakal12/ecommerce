@@ -17,7 +17,7 @@ import ApiError from '../utils/ApiError';
 const getProducts = async (
   filter: any,
   options: { sortBy?: string; limit?: number; page?: number; filterBY?: string },
-  id: number,
+  id?: number,
 ): Promise<{
   results: ObjectLiteral[];
   page: number;
@@ -71,7 +71,7 @@ const getProducts = async (
   // const take = limit || 10;
 
   // queryBuilder = queryBuilder.take(take).skip(skip);
-  // queryBuilder = queryBuilder.groupBy('product.id');
+  // queryBuilder = queryBuilder.groupBy('product.id?');
   // queryBuilder = queryBuilder.addGroupBy('category.id');
   // queryBuilder = queryBuilder.addGroupBy('brand.id');
 

@@ -2,21 +2,22 @@ import express from 'express';
 import auth from '../../middlewares/auth';
 import validate from '../../middlewares/validate';
 
-import productValidation from '../../validations/product.validation';
+import ignoreAuth from 'src/middlewares/ignoreAuth';
 import productController from '../../controllers/product.controller';
+import productValidation from '../../validations/product.validation';
 
 const router = express.Router();
 
 router
   .route('/')
-  .get(validate(productValidation.getProducts), productController.getProducts)
+  .get(ignoreAuth(), validate(productValidation.getProducts), productController.getProducts)
   .post(auth('create:product'), validate(productValidation.createProduct), productController.createProduct);
 
 router.route('/topSelling').get(productController.topSelling);
 
 router
   .route('/:id')
-  .get(validate(productValidation.getProduct), productController.getProduct)
+  .get(ignoreAuth(), validate(productValidation.getProduct), productController.getProduct)
   .patch(auth('update:product'), validate(productValidation.updateProduct), productController.updateProduct)
   .delete(auth('delete:product'), validate(productValidation.deleteProduct), productController.deleteProduct);
 
