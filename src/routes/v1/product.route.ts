@@ -2,8 +2,8 @@ import express from 'express';
 import auth from '../../middlewares/auth';
 import validate from '../../middlewares/validate';
 
-import ignoreAuth from 'src/middlewares/ignoreAuth';
 import productController from '../../controllers/product.controller';
+import ignoreAuth from '../../middlewares/ignoreAuth';
 import productValidation from '../../validations/product.validation';
 
 const router = express.Router();

@@ -1,8 +1,9 @@
 import express from 'express';
 import validate from '../../middlewares/validate';
 
-import auth from 'src/middlewares/auth';
 import dashboardController from '../../controllers/dashboard.controller';
+import auth from '../../middlewares/auth';
+import ignoreAuth from '../../middlewares/ignoreAuth';
 import dashboardValidation from '../../validations/dashboard.validation';
 
 const router = express.Router();
@@ -10,7 +11,7 @@ const router = express.Router();
 router
   .route('/')
   .get(auth('get:dashboard'), validate(dashboardValidation.getDashboard), dashboardController.getDashboardStats);
-router.route('/shop').get(dashboardController.getDashboardStats);
+router.route('/shop').get(ignoreAuth(), dashboardController.getDashboardStats);
 
 export default router;
 
