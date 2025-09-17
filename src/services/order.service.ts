@@ -343,6 +343,39 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
 
           await productRepository.save(product);
         }
+
+        const hasVariations = orderProduct.variation && Object.keys(orderProduct.variation).length > 0;
+
+        if (hasVariations) {
+          // --- LOGIC FOR PRODUCTS WITH VARIATIONS ---
+          const variationInventory = product.variationQuantity.find((inv) => {
+            const orderAttrs = orderProduct.variation;
+            const inventoryAttrs = inv.attributes;
+            const orderKeys = Object.keys(orderAttrs);
+            const inventoryKeys = Object.keys(inventoryAttrs);
+
+            if (orderKeys.length !== inventoryKeys.length) return false;
+
+            return orderKeys.every((key) => inventoryAttrs.hasOwnProperty(key) && orderAttrs[key] === inventoryAttrs[key]);
+          });
+          console.log(variationInventory, 'variationInventory');
+
+          if (!variationInventory) {
+            const variationName = Object.values(orderProduct.variation).join(' / ');
+            throw new ApiError(
+              httpStatus.BAD_REQUEST,
+              `Inventory not found for variation [${variationName}] of product: ${product.name}.`,
+            );
+          }
+
+          if (variationInventory.quantity < orderProduct.quantity) {
+            const variationName = Object.values(orderProduct.variation).join(' / ');
+            throw new ApiError(
+              httpStatus.BAD_REQUEST,
+              `Insufficient stock for ${product.name} (${variationName} ). Available: ${variationInventory.quantity}, Requested: ${orderProduct.quantity}`,
+            );
+          }
+        }
       }
     }
 
