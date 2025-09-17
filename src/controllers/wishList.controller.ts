@@ -41,6 +41,7 @@ const createWishList = catchAsync(async (req: Request, res: Response) => {
   });
   // invalidate cache
   await invalidateCache('wishList_*');
+  await invalidateCache('product_*');
 
   res.status(httpStatus.CREATED).send({ data: wishList, message: 'wishList created' });
 });
@@ -60,6 +61,7 @@ const updateWishList = catchAsync(async (req: Request, res: Response) => {
   });
   // invalidate cache
   await invalidateCache('wishList_*');
+  await invalidateCache('product_*');
   res.send({ data: wishList, message: 'wishList updated' });
 });
 
@@ -67,6 +69,7 @@ const deleteWishList = catchAsync(async (req: Request, res: Response) => {
   await wishListService.deleteWishListById(parseInt(req.params.id), req.query.user as any);
   // invalidate cache
   await invalidateCache('wishList_*');
+  await invalidateCache('product_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 
