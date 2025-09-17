@@ -32,5 +32,13 @@ export class SeedCity1590519635450 implements MigrationInterface {
     }
   }
 
-  public async down(queryRunner: QueryRunner): Promise<any> {}
+  public async down(queryRunner: QueryRunner): Promise<any> {
+    const cityRepository = AppDataSource.getRepository(City);
+    const areaRepository = AppDataSource.getRepository(Area);
+    // Delete areas first (due to foreign key constraints)
+    await areaRepository.createQueryBuilder().delete().from(Area).execute();
+
+    // Then delete cities
+    await cityRepository.createQueryBuilder().delete().from(City).execute();
+  }
 }
