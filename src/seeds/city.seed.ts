@@ -9,11 +9,6 @@ export class SeedCity1590519635450 implements MigrationInterface {
     const cityRepository = AppDataSource.getRepository(City);
     const areaRepository = AppDataSource.getRepository(Area);
 
-    // Clear existing data (optional - be careful in production!)
-    await areaRepository.delete({});
-    await cityRepository.delete({});
-    console.log('Cleared existing data');
-
     // Seed cities and areas
     for (const cityData of seedData) {
       // Create city
@@ -37,12 +32,5 @@ export class SeedCity1590519635450 implements MigrationInterface {
     }
   }
 
-  public async down(queryRunner: QueryRunner): Promise<any> {
-    const cityRepository = AppDataSource.getRepository(City);
-    const areaRepository = AppDataSource.getRepository(Area);
-
-    // Clear existing data (optional - be careful in production!)
-    await areaRepository.delete({});
-    await cityRepository.delete({});
-  }
+  public async down(queryRunner: QueryRunner): Promise<any> {}
 }
