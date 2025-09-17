@@ -340,15 +340,13 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
           }
 
           product.quantity -= orderProduct.quantity;
-
-          await productRepository.save(product);
         }
 
         const hasVariations = orderProduct.variation && Object.keys(orderProduct.variation).length > 0;
 
         if (hasVariations) {
           // --- LOGIC FOR PRODUCTS WITH VARIATIONS ---
-          const variationInventory = product.variationQuantity.find((inv) => {
+          const variationInventoryIndex = product.variationQuantity.findIndex((inv) => {
             const orderAttrs = orderProduct.variation;
             const inventoryAttrs = inv.attributes;
             const orderKeys = Object.keys(orderAttrs);
@@ -358,14 +356,21 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
 
             return orderKeys.every((key) => inventoryAttrs.hasOwnProperty(key) && orderAttrs[key] === inventoryAttrs[key]);
           });
+
+          if (variationInventoryIndex === -1) {
+            continue;
+          }
+
+          const variationInventory = product.variationQuantity[variationInventoryIndex];
           console.log(variationInventory, 'variationInventory');
 
           if (!variationInventory) {
-            const variationName = Object.values(orderProduct.variation).join(' / ');
-            throw new ApiError(
-              httpStatus.BAD_REQUEST,
-              `Inventory not found for variation [${variationName}] of product: ${product.name}.`,
-            );
+            // const variationName = Object.values(orderProduct.variation).join(' / ');
+            // throw new ApiError(
+            //   httpStatus.BAD_REQUEST,
+            //   `Inventory not found for variation [${variationName}] of product: ${product.name}.`,
+            // );
+            continue;
           }
 
           if (variationInventory.quantity < orderProduct.quantity) {
@@ -375,7 +380,10 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
               `Insufficient stock for ${product.name} (${variationName} ). Available: ${variationInventory.quantity}, Requested: ${orderProduct.quantity}`,
             );
           }
+          product.variationQuantity[variationInventoryIndex].quantity =
+            +variationInventory.quantity - +orderProduct.quantity;
         }
+        await productRepository.save(product);
       }
     }
 
