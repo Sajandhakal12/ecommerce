@@ -16,6 +16,8 @@
     "prettier:fix": "prettier --write **/**/*.ts",
     "seed:run": "cross-env NODE_ENV=development NODE_PATH=./src ts-node ./node_modules/.bin/typeorm migration:run --d ./src/db/index.ts ",
     "seed:runProd": "cross-env NODE_ENV=production NODE_PATH=./src ts-node ./node_modules/.bin/typeorm migration:run --d ./src/db/index.ts ",
+    "seeder:run": "cross-env NODE_ENV=development node ./node_modules/typeorm/cli.js migration:run -d ./mainSrc/db/index.js",
+    "seeder:runProd": "cross-env NODE_ENV=production node ./node_modules/typeorm/cli.js migration:run -d ./mainSrc/db/index.js",
     "crud": "node ./src/crud-generator.js",
     "postinstall": "$(yarn bin)/pm2 install typescript",
     "push:all": "sh scripts/push.sh",
