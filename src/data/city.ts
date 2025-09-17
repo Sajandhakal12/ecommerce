@@ -1,4 +1,4 @@
-import { Province } from 'src/entity/city.entity';
+import { Province } from '../entity/city.entity';
 
 const cities = [
   {
