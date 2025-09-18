@@ -21,68 +21,29 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     'status',
   ]);
 
-  // const where = [];
-
-  // if (filter.status) {
-  //   where.push({
-  //     where: 'product.status = :status',
-  //     data: {
-  //       status: filter.status,
-  //     },
-  //   });
-  //   delete filter.status;
-  // }
-
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
-    // where.push({
-    //   where: 'product.name ILIKE :name',
-    //   data: {
-    //     name: `%${filter.name}%`,
-    //   },
-    // });
   } else delete filter.name;
 
   if (filter.type === 'published') {
     filter.isPublished = true;
 
-    // where.push({
-    //   where: 'product.isPublished = :isPublished',
-    //   data: {
-    //     isPublished: true,
-    //   },
-    // });
     delete filter.type;
   } else if (filter.type === 'unpublished') {
     filter.isPublished = false;
-    // where.push({
-    //   where: 'product.isPublished = :isPublished',
-    //   data: {
-    //     isPublished: false,
-    //   },
-    // });
+
     delete filter.type;
   }
 
   if (filter.minPrice !== null && filter.minPrice !== undefined) {
     filter.salePrice = Raw((alias) => `${alias} >= :minPrice`, { minPrice: filter.minPrice });
-    // where.push({
-    //   where: 'product.salePrice >= :minPrice',
-    //   data: {
-    //     minPrice: filter.minPrice,
-    //   },
-    // });
+
     delete filter.minPrice;
   }
 
   if (filter.maxPrice !== null && filter.maxPrice !== undefined) {
     filter.salePrice = Raw((alias) => `${alias} <= :maxPrice`, { maxPrice: filter.maxPrice });
-    // where.push({
-    //   where: 'product.salePrice <= :maxPrice',
-    //   data: {
-    //     maxPrice: filter.maxPrice,
-    //   },
-    // });
+
     delete filter.maxPrice;
   }
 
@@ -91,12 +52,6 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
       const category = JSON.parse(filter.category);
       if (category.length > 0) {
         filter.category = category.map((id: number) => ({ id }));
-        // where.push({
-        //   where: 'product.categoryId IN (:...categoryIds)',
-        //   data: {
-        //     categoryIds: category.map((id: number) => id),
-        //   },
-        // });
       } else delete filter.category;
     } catch (e) {
       delete filter.category;
@@ -108,43 +63,50 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
       const brand = JSON.parse(filter.brand);
       if (brand.length > 0) {
         filter.brand = In(brand);
-        // where.push({
-        //   where: 'product.brandId IN (:...brandIds)',
-        //   data: {
-        //     brandIds: brand,
-        //   },
-        // });
       } else delete filter.brand;
     } catch (e) {
       delete filter.brand;
     }
   }
-
   if (filter.variation) {
     try {
-      const variation = JSON.parse(filter.variation);
-      if (variation.length > 0) {
-        const conditions = variation
-          .map(
-            ({ attribute, value }: any) => `
-      EXISTS (
-        SELECT 1 FROM jsonb_array_elements(variation) AS varElem
-        CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
-        WHERE varElem->>'attribute' = '${attribute}'
-        AND optElem->>'value' = '${value}'
-      )
-    `,
-          )
+      // Parse if it's a string, otherwise use as-is
+      const variationFilters = typeof filter.variation === 'string' ? JSON.parse(filter.variation) : filter.variation;
+
+      if (Array.isArray(variationFilters) && variationFilters.length > 0) {
+        // Build conditions for each attribute-value pair
+        const conditions = variationFilters
+          .map((filterItem, index) => {
+            const { attribute, value } = filterItem;
+
+            if (!attribute || !value) return null;
+
+            // Safe parameterized condition
+            return `
+            EXISTS (
+              SELECT 1 FROM jsonb_array_elements(variation) AS varElem
+              CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
+              WHERE varElem->>'attribute' = $${index * 2 + 1}
+              AND optElem->>'value' = $${index * 2 + 2}
+            )
+          `;
+          })
+          .filter(Boolean)
           .join(' AND ');
 
-        // where.push({
-        //   where: conditions,
-        //   data: {},
-        // });
+        if (conditions) {
+          // Extract parameters from filter items
+          const parameters = variationFilters.flatMap((filterItem) => [filterItem.attribute, filterItem.value]);
 
-        filter.variation = Raw(() => conditions);
-      } else delete filter.variation;
+          filter.variation = Raw(() => conditions, parameters);
+        } else {
+          delete filter.variation;
+        }
+      } else {
+        delete filter.variation;
+      }
     } catch (e) {
+      console.error('Error parsing variation filter:', e);
       delete filter.variation;
     }
   }
