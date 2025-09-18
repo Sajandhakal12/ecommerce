@@ -68,37 +68,39 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
       delete filter.brand;
     }
   }
+
   if (filter.variation) {
     try {
-      // Parse if it's a string, otherwise use as-is
+      console.log('Raw filter.variation:', filter.variation);
+
       const variationFilters = typeof filter.variation === 'string' ? JSON.parse(filter.variation) : filter.variation;
 
+      console.log('Parsed variationFilters:', variationFilters);
+
       if (Array.isArray(variationFilters) && variationFilters.length > 0) {
-        // Build conditions for each attribute-value pair
         const conditions = variationFilters
           .map((filterItem, index) => {
+            console.log('Processing filter item:', filterItem);
             const { attribute, value } = filterItem;
 
             if (!attribute || !value) return null;
 
-            // Safe parameterized condition
             return `
             EXISTS (
               SELECT 1 FROM jsonb_array_elements(variation) AS varElem
               CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
-              WHERE varElem->>'attribute' = $${index * 2 + 1}
-              AND optElem->>'value' = $${index * 2 + 2}
+              WHERE varElem->>'attribute' = '${attribute}'
+              AND optElem->>'value' = '${value}'
             )
           `;
           })
           .filter(Boolean)
           .join(' AND ');
 
-        if (conditions) {
-          // Extract parameters from filter items
-          const parameters = variationFilters.flatMap((filterItem) => [filterItem.attribute, filterItem.value]);
+        console.log('Generated SQL conditions:', conditions);
 
-          filter.variation = Raw(() => conditions, parameters);
+        if (conditions) {
+          filter.variation = Raw(() => conditions);
         } else {
           delete filter.variation;
         }
@@ -106,7 +108,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
         delete filter.variation;
       }
     } catch (e) {
-      console.error('Error parsing variation filter:', e);
+      console.error('Error:', e);
       delete filter.variation;
     }
   }
