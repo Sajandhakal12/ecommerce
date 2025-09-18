@@ -25,8 +25,6 @@ const getProducts = async (
   totalPages: number;
   totalResults: number;
 }> => {
-  // const { sortBy, limit, page } = options;
-
   const productRepository = AppDataSource.getRepository(Product);
   const wishlistRepository = AppDataSource.getRepository(Wishlist);
   let order;
@@ -36,47 +34,6 @@ const getProducts = async (
   } else {
     order = { createdAt: 'DESC' } as any;
   }
-
-  // Sort
-  // if (sortBy) {
-  //   const [sortField, sortOrder] = sortBy.split('_');
-  //   queryBuilder = queryBuilder.orderBy(`product.${sortField}`, sortOrder.toUpperCase());
-  // }
-
-  // // Pagination
-  // const pageNum = page ? parseInt(page, 10) : 1;
-  // const pageSize = limit ? parseInt(limit, 10) : 10;
-  // queryBuilder = queryBuilder.skip((pageNum - 1) * pageSize).take(pageSize);
-
-  // let queryBuilder = productRepository.createQueryBuilder('product');
-
-  // Filter
-  // if (filter.where && filter.where.length > 0) {
-  //   filter.where.forEach((condition: any) => {
-  //     const { where, data } = condition;
-  //     queryBuilder = queryBuilder.andWhere(where, data);
-  //   });
-  // }
-
-  // queryBuilder = queryBuilder.leftJoinAndSelect('product.category', 'category');
-  // queryBuilder = queryBuilder.leftJoinAndSelect('product.brand', 'brand');
-
-  // if (sortBy) {
-  //   const [sortField, sortOrder]: any = sortBy.split(':');
-  //   queryBuilder = queryBuilder.orderBy(`product.${sortField}`, sortOrder.toUpperCase());
-  // }
-
-  // Pagination (limit and skip)
-  // const skip = (page || 1 - 1) * limit;
-  // const take = limit || 10;
-
-  // queryBuilder = queryBuilder.take(take).skip(skip);
-  // queryBuilder = queryBuilder.groupBy('product.id?');
-  // queryBuilder = queryBuilder.addGroupBy('category.id');
-  // queryBuilder = queryBuilder.addGroupBy('brand.id');
-
-  // Execute the query
-  // const [products, total] = await queryBuilder.getManyAndCount();
 
   const [products, total] = await productRepository.findAndCount({
     where: filter,

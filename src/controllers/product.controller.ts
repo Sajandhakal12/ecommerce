@@ -20,6 +20,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     'minPrice',
     'status',
   ]);
+  const originalFilter = JSON.stringify({ ...filter });
 
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
@@ -116,7 +117,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
   // filter.where = where;
 
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  const cacheKey = 'product_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
+  const cacheKey = 'product_filter_' + `${originalFilter}` + '_options_' + `${JSON.stringify(options)}`;
   const cachedResult = await redisClient.get(cacheKey);
   if (cachedResult) {
     const result = JSON.parse(cachedResult);
