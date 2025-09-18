@@ -358,30 +358,32 @@ const updateOrderById = async (orderId: number, updateBody: any, customerId?: nu
           });
 
           if (variationInventoryIndex === -1) {
-            continue;
-          }
+          } else {
+            const variationInventory = product.variationQuantity[variationInventoryIndex];
+            console.log(variationInventory, 'variationInventory');
 
-          const variationInventory = product.variationQuantity[variationInventoryIndex];
-          console.log(variationInventory, 'variationInventory');
+            if (!variationInventory) {
+              // const variationName = Object.values(orderProduct.variation).join(' / ');
+              // throw new ApiError(
+              //   httpStatus.BAD_REQUEST,
+              //   `Inventory not found for variation [${variationName}] of product: ${product.name}.`,
+              // );
+              // continue;
+            }
 
-          if (!variationInventory) {
-            // const variationName = Object.values(orderProduct.variation).join(' / ');
-            // throw new ApiError(
-            //   httpStatus.BAD_REQUEST,
-            //   `Inventory not found for variation [${variationName}] of product: ${product.name}.`,
-            // );
-            continue;
+            if (variationInventory.quantity) {
+              if (variationInventory.quantity < orderProduct.quantity) {
+                // const variationName = Object.values(orderProduct.variation).join(' / ');
+                // throw new ApiError(
+                //   httpStatus.BAD_REQUEST,
+                //   `Insufficient stock for ${product.name} (${variationName} ). Available: ${variationInventory.quantity}, Requested: ${orderProduct.quantity}`,
+                // );
+                // continue;
+              } else
+                product.variationQuantity[variationInventoryIndex].quantity =
+                  +variationInventory.quantity - +orderProduct.quantity;
+            }
           }
-
-          if (variationInventory.quantity < orderProduct.quantity) {
-            const variationName = Object.values(orderProduct.variation).join(' / ');
-            throw new ApiError(
-              httpStatus.BAD_REQUEST,
-              `Insufficient stock for ${product.name} (${variationName} ). Available: ${variationInventory.quantity}, Requested: ${orderProduct.quantity}`,
-            );
-          }
-          product.variationQuantity[variationInventoryIndex].quantity =
-            +variationInventory.quantity - +orderProduct.quantity;
         }
         await productRepository.save(product);
       }
