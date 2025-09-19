@@ -44,7 +44,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     const maxPrice = filter.maxPrice;
     const priceParams: any = {};
 
-    filter.saleprice = Raw((alias) => {
+    filter.salePrice = Raw((alias) => {
       const conditions: string[] = [];
 
       if (minPrice !== null && minPrice !== undefined) {
