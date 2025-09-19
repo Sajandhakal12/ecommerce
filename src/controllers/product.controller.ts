@@ -40,21 +40,26 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     (filter.minPrice !== null && filter.minPrice !== undefined) ||
     (filter.maxPrice !== null && filter.maxPrice !== undefined)
   ) {
-    let condition = '';
+    const minPrice = filter.minPrice;
+    const maxPrice = filter.maxPrice;
     const parameters: any = {};
 
-    if (filter.minPrice !== null && filter.minPrice !== undefined) {
-      condition += `saleprice >= :minPrice`;
-      parameters.minPrice = filter.minPrice;
+    // Build condition string with placeholder for alias
+    let conditionString = '';
+
+    if (minPrice !== null && minPrice !== undefined) {
+      conditionString += '{alias} >= :minPrice';
+      parameters.minPrice = minPrice;
     }
 
-    if (filter.maxPrice !== null && filter.maxPrice !== undefined) {
-      if (condition) condition += ' AND ';
-      condition += `saleprice <= :maxPrice`;
-      parameters.maxPrice = filter.maxPrice;
+    if (maxPrice !== null && maxPrice !== undefined) {
+      if (conditionString) conditionString += ' AND ';
+      conditionString += '{alias} <= :maxPrice';
+      parameters.maxPrice = maxPrice;
     }
 
-    filter.salePrice = Raw((alias) => condition, parameters);
+    // Use the condition string in Raw
+    filter.saleprice = Raw((alias) => conditionString.replace(/{alias}/g, alias), parameters);
 
     delete filter.minPrice;
     delete filter.maxPrice;
