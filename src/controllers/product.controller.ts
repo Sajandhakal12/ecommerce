@@ -40,25 +40,21 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     (filter.minPrice !== null && filter.minPrice !== undefined) ||
     (filter.maxPrice !== null && filter.maxPrice !== undefined)
   ) {
-    const minPrice = filter.minPrice;
-    const maxPrice = filter.maxPrice;
-    const priceParams: any = {};
+    let condition = '';
+    const parameters: any = {};
 
-    filter.salePrice = Raw((alias) => {
-      const conditions: string[] = [];
+    if (filter.minPrice !== null && filter.minPrice !== undefined) {
+      condition += `product.salePrice >= :minPrice`;
+      parameters.minPrice = filter.minPrice;
+    }
 
-      if (minPrice !== null && minPrice !== undefined) {
-        conditions.push(`${alias} >= :minPrice`);
-        priceParams.minPrice = minPrice;
-      }
+    if (filter.maxPrice !== null && filter.maxPrice !== undefined) {
+      if (condition) condition += ' AND ';
+      condition += `product.salePrice <= :maxPrice`;
+      parameters.maxPrice = filter.maxPrice;
+    }
 
-      if (maxPrice !== null && maxPrice !== undefined) {
-        conditions.push(`${alias} <= :maxPrice`);
-        priceParams.maxPrice = maxPrice;
-      }
-
-      return conditions.join(' AND ');
-    }, priceParams);
+    filter.salePrice = Raw((alias) => condition, parameters);
 
     delete filter.minPrice;
     delete filter.maxPrice;
