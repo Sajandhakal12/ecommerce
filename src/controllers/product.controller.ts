@@ -59,7 +59,7 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
     }
 
     // Use the condition string in Raw
-    filter.saleprice = Raw((alias) => conditionString.replace(/{alias}/g, alias), parameters);
+    filter.salePrice = Raw((alias) => conditionString.replace(/{alias}/g, alias), parameters);
 
     delete filter.minPrice;
     delete filter.maxPrice;
