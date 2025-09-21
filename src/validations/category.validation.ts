@@ -8,7 +8,7 @@ const getCategorys = {
     type: Joi.string().valid('all', 'published', 'unpublished'),
     name: Joi.string().allow(''),
     parent: Joi.boolean(),
-    categories: Joi.array().items(Joi.number()),
+    categories: Joi.string(),
   }),
 };
 
