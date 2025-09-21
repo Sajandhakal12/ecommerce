@@ -9,7 +9,7 @@ import invalidateCache from '../utils/invalidateCache';
 import pick from '../utils/pick';
 
 const getCategorys = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type', 'parent']);
+  const filter = pick(req.query, ['name', 'type', 'parent', 'categories']);
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
   } else delete filter.name;
