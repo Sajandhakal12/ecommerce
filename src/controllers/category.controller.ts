@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import { ILike } from 'typeorm';
+import { ILike, IsNull } from 'typeorm';
 import redisClient from '../redis-client';
 import categoryService from '../services/category.service';
 import ApiError from '../utils/ApiError';
@@ -9,7 +9,7 @@ import invalidateCache from '../utils/invalidateCache';
 import pick from '../utils/pick';
 
 const getCategorys = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type']);
+  const filter = pick(req.query, ['name', 'type', 'parent']);
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
   } else delete filter.name;
@@ -19,6 +19,24 @@ const getCategorys = catchAsync(async (req: Request, res: Response) => {
   } else if (filter.type === 'unpublished') {
     filter.isPublished = false;
   }
+
+  if (filter.parent) {
+    filter.parentCategory = IsNull();
+    delete filter.parent;
+  } else delete filter.parent;
+
+  if (filter.categories) {
+    try {
+      const categories = JSON.parse(filter.categories);
+      if (categories.length > 0) {
+        filter.parentCategory = categories.map((id: number) => ({ id }));
+      }
+    } catch (e) {
+    } finally {
+      delete filter.categories;
+    }
+  }
+
   delete filter.type;
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   const cacheKey = 'category_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
