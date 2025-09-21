@@ -12,12 +12,12 @@ const getCategorys = {
 
 const createCategory = {
   body: Joi.object().keys({
-    image: Joi.string().required(),
+    image: Joi.string().allow(''),
     name: Joi.string().required(),
     slug: Joi.string().required(),
-    details: Joi.string().required(),
-    iconName: Joi.string().required(),
-    type: Joi.string().required(),
+    details: Joi.string().allow(''),
+    iconName: Joi.string().allow(''),
+    type: Joi.string().allow(''),
     parentCategory: Joi.number().allow(null),
     isPublished: Joi.boolean(),
     brands: Joi.array().items(Joi.number()),
@@ -36,12 +36,12 @@ const updateCategory = {
   }),
   body: Joi.object()
     .keys({
-      image: Joi.string(),
+      image: Joi.string().allow(''),
       name: Joi.string(),
       slug: Joi.string(),
-      details: Joi.string(),
-      iconName: Joi.string(),
-      type: Joi.string(),
+      details: Joi.string().allow(''),
+      iconName: Joi.string().allow(''),
+      type: Joi.string().allow(''),
       parentCategory: Joi.number().allow(null),
       brands: Joi.array().items(Joi.number()),
       isPublished: Joi.boolean(),
