@@ -29,7 +29,7 @@ const getCategorys = catchAsync(async (req: Request, res: Response) => {
     try {
       const categories = JSON.parse(filter.categories);
       if (categories.length > 0) {
-        filter.parentCategory = categories.map((id: number) => ({ id }));
+        filter.parentCategory = In(categories);
         filter.id = Not(In(categories));
       }
     } catch (e) {
