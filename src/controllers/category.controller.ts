@@ -35,8 +35,14 @@ const getCategorys = catchAsync(async (req: Request, res: Response) => {
 });
 
 const createCategory = catchAsync(async (req: Request, res: Response) => {
-  const category = await categoryService.createCategory({
+  const body = {
     ...req.body,
+  };
+  if (body.brands?.length) {
+    body.brands = body.brands.map((id: number) => ({ id }));
+  }
+  const category = await categoryService.createCategory({
+    ...body,
     createdBy: req.user.id,
   });
   // invalidate cache
@@ -54,8 +60,14 @@ const getCategory = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateCategory = catchAsync(async (req: Request, res: Response) => {
-  const category = await categoryService.updateCategoryById(parseInt(req.params.id), {
+  const body = {
     ...req.body,
+  };
+  if (body.brands?.length) {
+    body.brands = body.brands.map((id: number) => ({ id }));
+  }
+  const category = await categoryService.updateCategoryById(parseInt(req.params.id), {
+    ...body,
     updatedBy: req.user.id,
   });
   // invalidate cache

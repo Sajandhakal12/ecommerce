@@ -9,7 +9,7 @@ import invalidateCache from '../utils/invalidateCache';
 import pick from '../utils/pick';
 
 const getBrands = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type']);
+  const filter = pick(req.query, ['name', 'type', 'categories']);
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
   } else delete filter.name;
@@ -20,6 +20,18 @@ const getBrands = catchAsync(async (req: Request, res: Response) => {
     filter.isPublished = false;
   }
   delete filter.type;
+
+  if (filter.categories) {
+    try {
+      const categories = JSON.parse(filter.categories);
+      if (categories.length > 0) {
+        filter.category = categories.map((id: number) => ({ id }));
+      } else delete filter.categories;
+    } catch (e) {
+      delete filter.categories;
+    }
+  }
+
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   const cacheKey = 'brand_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
   const cachedResult = await redisClient.get(cacheKey);

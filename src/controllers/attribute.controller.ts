@@ -9,7 +9,7 @@ import invalidateCache from '../utils/invalidateCache';
 import pick from '../utils/pick';
 
 const getAttributes = catchAsync(async (req: Request, res: Response) => {
-  const filter = pick(req.query, ['name', 'type', 'isFilterable']);
+  const filter = pick(req.query, ['name', 'type', 'isFilterable', 'categories']);
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
   } else delete filter.name;
@@ -19,6 +19,17 @@ const getAttributes = catchAsync(async (req: Request, res: Response) => {
     filter.isPublished = false;
   }
   delete filter.type;
+
+  if (filter.categories) {
+    try {
+      const categories = JSON.parse(filter.categories);
+      if (categories.length > 0) {
+        filter.category = categories.map((id: number) => ({ id }));
+      } else delete filter.categories;
+    } catch (e) {
+      delete filter.categories;
+    }
+  }
 
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   const cacheKey = 'attribute_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
@@ -35,10 +46,17 @@ const getAttributes = catchAsync(async (req: Request, res: Response) => {
 });
 
 const createAttribute = catchAsync(async (req: Request, res: Response) => {
-  const attribute = await attributeService.createAttribute({
+  const body = {
     ...req.body,
+  };
+  if (body.categories?.length) {
+    body.categories = body.categories.map((id: number) => ({ id }));
+  }
+  const attribute = await attributeService.createAttribute({
+    ...body,
     createdBy: req.user.id,
   });
+
   // invalidate cache
   await invalidateCache('attribute_*');
 
@@ -54,8 +72,14 @@ const getAttribute = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateAttribute = catchAsync(async (req: Request, res: Response) => {
-  const attribute = await attributeService.updateAttributeById(parseInt(req.params.id), {
+  const body = {
     ...req.body,
+  };
+  if (body.categories?.length) {
+    body.categories = body.categories.map((id: number) => ({ id }));
+  }
+  const attribute = await attributeService.updateAttributeById(parseInt(req.params.id), {
+    ...body,
     updatedBy: req.user.id,
   });
   // invalidate cache

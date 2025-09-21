@@ -20,6 +20,7 @@ const createCategory = {
     type: Joi.string().required(),
     parentCategory: Joi.number().allow(null),
     isPublished: Joi.boolean(),
+    brands: Joi.array().items(Joi.number()),
   }),
 };
 
@@ -42,7 +43,7 @@ const updateCategory = {
       iconName: Joi.string(),
       type: Joi.string(),
       parentCategory: Joi.number().allow(null),
-
+      brands: Joi.array().items(Joi.number()),
       isPublished: Joi.boolean(),
     })
     .min(1),

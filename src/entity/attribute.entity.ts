@@ -1,5 +1,6 @@
-import { Column, Entity } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany } from 'typeorm';
 import { AttributeType, IAttribute } from '../interfaces';
+import { Category } from './category.entity';
 import { CoreEntity } from './coreEntity.entity';
 
 @Entity('attribute')
@@ -27,4 +28,11 @@ export class Attribute extends CoreEntity implements IAttribute {
 
   @Column({ type: 'boolean', default: false })
   hasPrice: boolean;
+
+  // ✅ Safe deletion of category - handled on owning side
+  @ManyToMany(() => Category, (category) => category.attributes, {
+    onDelete: 'CASCADE', // Ensures product_category join rows are deleted
+  })
+  @JoinTable()
+  categories: Category[];
 }

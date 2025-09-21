@@ -10,6 +10,7 @@ const getAttributes = {
     type: Joi.string().valid('all', 'published', 'unpublished'),
     isFilterable: Joi.boolean(),
     name: Joi.string().allow(''),
+    categories: Joi.array().items(Joi.number()),
   }),
 };
 
@@ -25,6 +26,7 @@ const createAttribute = {
     isFilterable: Joi.boolean(),
     isPublished: Joi.boolean(),
     hasPrice: Joi.boolean(),
+    categories: Joi.array().items(Joi.number()),
   }),
 };
 
@@ -48,6 +50,7 @@ const updateAttribute = {
       isFilterable: Joi.boolean(),
       isPublished: Joi.boolean(),
       hasPrice: Joi.boolean(),
+      categories: Joi.array().items(Joi.number()),
     })
     .min(1),
 };
