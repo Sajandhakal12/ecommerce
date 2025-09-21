@@ -68,6 +68,14 @@ export class Product extends CoreEntity implements IProduct {
   })
   variationQuantity: Array<any>;
 
+  @Column({
+    type: 'jsonb',
+    array: false,
+    default: () => "'[]'",
+    nullable: false,
+  })
+  specifications: Array<any>;
+
   // ✅ Safe deletion of relatedProducts entries in join table
   @ManyToMany(() => Product, {
     onDelete: 'CASCADE',

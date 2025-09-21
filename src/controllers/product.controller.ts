@@ -89,16 +89,10 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
 
   if (filter.variation) {
     try {
-      console.log('Raw filter.variation:', filter.variation);
-
       const variationFilters = typeof filter.variation === 'string' ? JSON.parse(filter.variation) : filter.variation;
-
-      console.log('Parsed variationFilters:', variationFilters);
-
       if (Array.isArray(variationFilters) && variationFilters.length > 0) {
         const conditions = variationFilters
           .map((filterItem, index) => {
-            console.log('Processing filter item:', filterItem);
             const { attribute, value } = filterItem;
 
             if (!attribute || !value) return null;
@@ -109,13 +103,15 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
               CROSS JOIN jsonb_array_elements(varElem->'options') AS optElem
               WHERE varElem->>'attribute' = '${attribute}'
               AND optElem->>'value' = '${value}'
+            ) OR EXISTS (
+              SELECT 1 FROM jsonb_array_elements(specifications) AS varElem
+              WHERE varElem->>'attribute' = '${attribute}'
+              AND varElem->>'value' = '${value}'
             )
           `;
           })
           .filter(Boolean)
           .join(' AND ');
-
-        console.log('Generated SQL conditions:', conditions);
 
         if (conditions) {
           filter.variation = Raw(() => conditions);
@@ -126,7 +122,6 @@ const getProducts = catchAsync(async (req: Request, res: Response) => {
         delete filter.variation;
       }
     } catch (e) {
-      console.error('Error:', e);
       delete filter.variation;
     }
   }
