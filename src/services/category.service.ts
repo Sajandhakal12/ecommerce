@@ -37,7 +37,7 @@ const getCategorys = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
-    relations: ['parentCategory'],
+    relations: ['parentCategory', 'brands'],
   });
   return {
     results: categorys,
@@ -70,7 +70,7 @@ const getCategoryById = async (id: number): Promise<Category> => {
   const categoryRepository = AppDataSource.getRepository(Category);
   const category = await categoryRepository.findOne({
     where: { id },
-    relations: ['parentCategory'],
+    relations: ['parentCategory', 'brands'],
     select: {
       parentCategory: {
         id: true,

@@ -37,6 +37,7 @@ const getAttributes = async (
     order,
     take: options.limit,
     skip: (options.page - 1) * options.limit,
+    relations: ['categories'],
   });
   return {
     results: attributes,
@@ -69,6 +70,7 @@ const getAttributeById = async (id: number): Promise<Attribute> => {
   const attributeRepository = AppDataSource.getRepository(Attribute);
   const attribute = await attributeRepository.findOne({
     where: { id },
+    relations: ['categories'],
   });
   return attribute;
 };
