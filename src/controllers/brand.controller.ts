@@ -25,7 +25,7 @@ const getBrands = catchAsync(async (req: Request, res: Response) => {
     try {
       const categories = JSON.parse(filter.categories);
       if (categories.length > 0) {
-        filter.category = categories.map((id: number) => ({ id }));
+        filter.categories = categories.map((id: number) => ({ id }));
       } else delete filter.categories;
     } catch (e) {
       delete filter.categories;
