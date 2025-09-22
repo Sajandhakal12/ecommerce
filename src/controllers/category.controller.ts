@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { status as httpStatus } from 'http-status';
-import { And, ILike, In, IsNull } from 'typeorm';
+import { ILike, In, IsNull } from 'typeorm';
 import redisClient from '../redis-client';
 import categoryService from '../services/category.service';
 import ApiError from '../utils/ApiError';
@@ -29,7 +29,7 @@ const getCategorys = catchAsync(async (req: Request, res: Response) => {
     try {
       const categories = JSON.parse(filter.categories);
       if (categories.length > 0) {
-        filter.parentCategory = And(In(categories));
+        filter.parentCategory = In(categories);
         // filter.id = Not(In(categories));
       }
     } catch (e) {
