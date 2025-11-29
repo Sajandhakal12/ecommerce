@@ -84,7 +84,7 @@ const updateOrder = catchAsync(async (req: Request, res: Response) => {
     order,
   });
 
-  await new Email(req.user.email).prepareSend('order-purchase', 'Order Update', {
+  await new Email(order?.customer?.email).prepareSend('order-purchase', 'Order Update', {
     appName: config.appName,
     order,
   });
