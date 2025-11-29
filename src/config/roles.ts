@@ -230,7 +230,7 @@ const allRoles: any = {
       'update:privacyPolicy',
       'delete:privacyPolicy',
 
-      'create:config',
+      // 'create:config',
 
       'getAll:page',
       'create:page',
