@@ -1,0 +1,144 @@
+import bcrypt from 'bcryptjs'; // Assuming you use bcrypt for password checking
+import { status as httpStatus } from 'http-status';
+import { tokenTypes } from '../config/tokens.js';
+import prisma from '../db.js';
+import ApiError from '../utils/ApiError.js';
+import invalidateCache from '../utils/invalidateCache.js';
+import tokenService from './token.service.js';
+import userService from './user.service.js';
+
+/**
+ * Login with email and password
+ * @param {string} email
+ * @param {string} password
+ * @returns {Promise<Object>}
+ */
+const loginUserWithEmailAndPassword = async (email, password) => {
+  const user = await userService.getUserByEmail(email, {
+    id: true,
+    name: true,
+    role: true,
+    email: true,
+    password: true,
+    isEmailVerified: true,
+  });
+
+  if (!user || !(await bcrypt.compare(password, user.password))) {
+    throw new ApiError(httpStatus.UNAUTHORIZED, 'Incorrect email or password');
+  }
+
+  delete user.password;
+  return user;
+};
+
+/**
+ * Logout
+ * @param {string} refreshToken
+ * @returns {Promise<void>}
+ */
+const logout = async (refreshToken) => {
+  const refreshTokenDoc = await prisma.token.findFirst({
+    where: {
+      token: refreshToken,
+      type: tokenTypes.REFRESH,
+      blacklisted: false,
+    },
+  });
+
+  if (!refreshTokenDoc) {
+    throw new ApiError(httpStatus.NOT_FOUND, 'Not found');
+  }
+
+  await prisma.token.delete({
+    where: { id: refreshTokenDoc.id },
+  });
+};
+
+/**
+ * Refresh auth tokens
+ * @param {string} refreshToken
+ * @returns {Promise<Object>}
+ */
+const refreshAuth = async (refreshToken) => {
+  try {
+    const refreshTokenDoc = await tokenService.verifyToken(refreshToken, tokenTypes.REFRESH);
+    const user = await userService.getUserById(refreshTokenDoc.userId); // Note: userId vs user
+
+    if (!user) {
+      throw new Error();
+    }
+
+    await prisma.token.delete({
+      where: { id: refreshTokenDoc.id },
+    });
+
+    return tokenService.generateAuthTokens(user);
+  } catch (error) {
+    throw new ApiError(httpStatus.UNAUTHORIZED, 'Please authenticate');
+  }
+};
+
+/**
+ * Reset password
+ * @param {string} resetPasswordToken
+ * @param {string} newPassword
+ * @returns {Promise<void>}
+ */
+const resetPassword = async (resetPasswordToken, newPassword) => {
+  try {
+    const resetPasswordTokenDoc = await tokenService.verifyToken(resetPasswordToken, tokenTypes.RESET_PASSWORD);
+    const user = await userService.getUserById(resetPasswordTokenDoc.userId);
+
+    if (!user) {
+      throw new Error();
+    }
+
+    await userService.updateUserById(user.id, { password: newPassword });
+
+    await prisma.token.deleteMany({
+      where: {
+        userId: user.id,
+        type: tokenTypes.RESET_PASSWORD,
+      },
+    });
+  } catch (error) {
+    throw new ApiError(httpStatus.UNAUTHORIZED, 'Password reset failed');
+  }
+};
+
+/**
+ * Verify email
+ * @param {string} verifyEmailToken
+ * @returns {Promise<void>}
+ */
+const verifyEmail = async (verifyEmailToken) => {
+  try {
+    const verifyEmailTokenDoc = await tokenService.verifyToken(verifyEmailToken, tokenTypes.VERIFY_EMAIL);
+    const user = await userService.getUserById(verifyEmailTokenDoc.userId);
+
+    if (!user) {
+      throw new Error();
+    }
+
+    // Delete all verification tokens for this user
+    await prisma.token.deleteMany({
+      where: {
+        userId: user.id,
+        type: tokenTypes.VERIFY_EMAIL,
+      },
+    });
+
+    await userService.updateUserById(user.id, { isEmailVerified: true });
+    await invalidateCache(`user_${user.id}*`);
+  } catch (error) {
+    throw new ApiError(httpStatus.UNAUTHORIZED, 'Email verification failed');
+  }
+};
+
+export default {
+  loginUserWithEmailAndPassword,
+  refreshAuth,
+  logout,
+  resetPassword,
+  verifyEmail,
+};
