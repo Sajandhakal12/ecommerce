@@ -1,6 +1,6 @@
-import { status as httpStatus } from 'http-status';
-import configService from '../services/config.service';
-import catchAsync from '../utils/catchAsync';
+const { status: httpStatus } = require('http-status');
+const configService = require('../services/config.service');
+const catchAsync = require('../utils/catchAsync');
 
 const createConfig = catchAsync(async (req, res) => {
   const config = await configService.createConfig({
@@ -19,7 +19,7 @@ const getConfig = catchAsync(async (req, res) => {
   res.send({ data: config, message: 'config detail' });
 });
 
-export default {
+module.exports = {
   createConfig,
   getConfig,
 };

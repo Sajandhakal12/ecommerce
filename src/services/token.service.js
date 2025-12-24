@@ -1,11 +1,11 @@
-import { status as httpStatus } from 'http-status';
-import jwt from 'jsonwebtoken';
-import moment from 'moment';
-import config from '../config/config';
-import prisma from '../config/prisma';
-import { tokenTypes } from '../config/tokens';
-import ApiError from '../utils/ApiError';
-import userService from './user.service';
+const { status: httpStatus } = require('http-status');
+const { tokenTypes } = require('../config/tokens');
+const jwt = require('jsonwebtoken');
+const moment = require('moment');
+const config = require('../config/config');
+const prisma = require('../config/prisma');
+const ApiError = require('../utils/ApiError');
+const userService = require('./user.service');
 
 /**
  * Generate token

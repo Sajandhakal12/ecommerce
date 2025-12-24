@@ -1,21 +1,25 @@
-import { createClient } from 'ioredis';
-import config from './config/config.js';
+const Redis = require('ioredis');
+const config = require('./config/config');
 
-let redisClient = {};
+const dbIndex = config.env === 'development' ? '0' : '1';
 
-let dbIndex = config.env === 'development' ? '0' : '1';
+const redisClient = new Redis({
+  host: '127.0.0.1',
+  port: 6379,
+  db: parseInt(dbIndex, 10),
+  password: config.env === 'dev' ? undefined : 'avataRR',
+  retryStrategy(times) {
+    const delay = Math.min(times * 50, 2000);
+    return delay;
+  },
+});
 
-(async () => {
-  redisClient = createClient({
-    url: config.env === 'dev' ? `redis://127.0.0.1:6379/${dbIndex}` : `redis://:avataRR@127.0.0.1:6379/${dbIndex}`,
-  });
-  redisClient.on('error', (error) => {
-    console.error(`Error to connect Redis: ${error}`);
-  });
-  redisClient.on('connect', () => {
-    console.log(`connected to redis`);
-  });
-  await redisClient.connect();
-})();
+redisClient.on('error', (error) => {
+  console.error(`Redis Error: ${error.message}`);
+});
 
-export default redisClient;
+redisClient.on('connect', () => {
+  console.log(`Connected to Redis DB: ${dbIndex}`);
+});
+
+module.exports = redisClient;

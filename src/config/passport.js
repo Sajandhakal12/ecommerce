@@ -1,7 +1,7 @@
-import { ExtractJwt, Strategy as JwtStrategy } from 'passport-jwt';
-import redisClient from '../redis-client.js';
-import config from './config.js';
-import { tokenTypes } from './tokens.js';
+const { ExtractJwt, Strategy: JwtStrategy } = require('passport-jwt');
+const { tokenTypes } = require('./tokens');
+const redisClient = require('../redis-client');
+const config = require('./config');
 
 const jwtOptions = {
   secretOrKey: config.jwt.secret,
@@ -43,4 +43,4 @@ const jwtVerify = async (payload, done) => {
 
 const jwtStrategy = new JwtStrategy(jwtOptions, jwtVerify);
 
-export { jwtStrategy };
+module.exports = { jwtStrategy };

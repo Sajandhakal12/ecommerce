@@ -1,4 +1,4 @@
-import passport from 'passport';
+const passport = require('passport');
 
 const verifyCallback = (req, resolve) => async (err, user, info) => {
   req.user = user;
@@ -13,4 +13,4 @@ const ignoreAuth = () => async (req, res, next) => {
     .catch((err) => next(err));
 };
 
-export default ignoreAuth;
+module.exports = ignoreAuth;

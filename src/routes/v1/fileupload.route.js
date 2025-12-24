@@ -1,10 +1,10 @@
-import express from 'express';
-import upload from '../../config/multer.config.js';
-import fileUploadController from '../../controllers/fileUpload.controller.js';
-import fileUploadValidation from '../../validations/fileUpload.validation.js';
+const express = require('express');
+const upload = require('../../config/multer.config');
+const fileUploadController = require('../../controllers/fileUpload.controller');
+const fileUploadValidation = require('../../validations/fileUpload.validation');
 
 const router = express.Router();
 
 router.route('/').post(upload.single('file'), fileUploadValidation.isFileValid, fileUploadController.storeFile);
 
-export default router;
+module.exports = router;

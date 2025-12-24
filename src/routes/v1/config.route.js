@@ -1,9 +1,9 @@
-import express from 'express';
-import auth from '../../middlewares/auth.js';
-import validate from '../../middlewares/validate.js';
+const express = require('express');
+const auth = require('../../middlewares/auth');
+const validate = require('../../middlewares/validate');
 
-import configController from '../../controllers/config.controller.js';
-import configValidation from '../../validations/config.validation.js';
+const configController = require('../../controllers/config.controller');
+const configValidation = require('../../validations/config.validation');
 
 const router = express.Router();
 
@@ -12,7 +12,7 @@ router
   .get(configController.getConfig)
   .post(auth('create:config'), validate(configValidation.createConfig), configController.createConfig);
 
-export default router;
+module.exports = router;
 
 /**
  * @swagger

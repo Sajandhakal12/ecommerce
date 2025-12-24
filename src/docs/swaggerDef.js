@@ -1,5 +1,5 @@
-import { version } from '../../package.json';
-import config from '../config/config.js';
+const { version } = require('../../package.json');
+const config = require('../config/config');
 
 const swaggerDef = {
   openapi: '3.0.0',
@@ -17,4 +17,4 @@ const swaggerDef = {
   ],
 };
 
-export default swaggerDef;
+module.exports = swaggerDef;

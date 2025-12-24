@@ -1,13 +1,9 @@
-
 const allRoles = {
-  admin: {
-  },
-  user: {
-  },
-
+  admin: {},
+  user: {},
 };
 
 const roles = Object.keys(allRoles);
 const roleRights = allRoles;
 
-export { roleRights, roles };
+module.exports = { roleRights, roles };

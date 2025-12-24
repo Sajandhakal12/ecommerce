@@ -1,5 +1,5 @@
-import Joi from 'joi';
-import { password } from './custom.validation';
+const Joi = require('joi');
+const { password } = require('./custom.validation');
 
 const createUser = {
   body: Joi.object().keys({
@@ -56,7 +56,7 @@ const deleteUser = {
   }),
 };
 
-export default {
+module.exports = {
   createUser,
   getUsers,
   getUser,

@@ -1,5 +1,5 @@
-import Joi from 'joi';
-import { password } from './custom.validation';
+const Joi = require('joi');
+const { password } = require('./custom.validation');
 
 const register = {
   body: Joi.object().keys({
@@ -50,4 +50,4 @@ const verifyEmail = {
   }),
 };
 
-export default { register, login, logout, refreshTokens, forgotPassword, resetPassword, verifyEmail };
+module.exports = { register, login, logout, refreshTokens, forgotPassword, resetPassword, verifyEmail };

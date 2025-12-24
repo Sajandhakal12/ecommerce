@@ -1,10 +1,11 @@
-import express from 'express';
-import authRoute from './auth.route.js';
-import configRoute from './config.route.js';
-import docsRoute from './docs.route.js';
-import faqRoute from './faq.route.js';
-import fileUploadRoute from './fileupload.route.js';
-import userRoute from './user.route.js';
+const express = require('express');
+const authRoute = require('./auth.route');
+const configRoute = require('./config.route');
+const docsRoute = require('./docs.route');
+const faqRoute = require('./faq.route');
+const fileUploadRoute = require('./fileupload.route');
+const userRoute = require('./user.route');
+const config = require('../../config/config');
 
 const router = express.Router();
 
@@ -50,4 +51,4 @@ if (config.env === 'development') {
   });
 }
 
-export default router;
+module.exports = router;

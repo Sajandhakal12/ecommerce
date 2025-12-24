@@ -18,15 +18,15 @@ const templates = {
   controller: ({ name, capitalized }) =>
     `
       import { Request, Response } from 'express';
-      import { status as httpStatus } from 'http-status';
-      import pick from '../utils/pick';
-      import ApiError from '../utils/ApiError';
-      import catchAsync from '../utils/catchAsync';
+      const { status: httpStatus }  = require('http-status');
+      const pick = require('../utils/pick');
+      const ApiError = require('../utils/ApiError');
+      const catchAsync = require('../utils/catchAsync');
       import ${name}Service from '../services/${name}.service';
       import { ILike } from 'typeorm';
 
-      // import redisClient from '../redis-client';
-      // import invalidateCache from '../utils/invalidateCache';
+      // const redisClient = require('../redis-client');
+      // const invalidateCache = require('../utils/invalidateCache');
       
       const get${capitalized}s = catchAsync(async (req: Request, res: Response) => {
         const filter = pick(req.query, ["name"]);
@@ -85,7 +85,7 @@ const templates = {
         res.status(httpStatus.NO_CONTENT).send();
       });
       
-      export default {
+      module.exports = {
         get${capitalized}s,
         create${capitalized},
         get${capitalized},
@@ -94,9 +94,9 @@ const templates = {
       };`,
 
   service: ({ name, capitalized }) => `
-    import { status as httpStatus } from 'http-status';
+    const { status: httpStatus }  = require('http-status');
     import {${capitalized}} from '../entity';
-    import ApiError from '../utils/ApiError';
+    const ApiError = require('../utils/ApiError');
     import { I${capitalized}, I${capitalized}Update } from '../interfaces';
     import { AppDataSource } from '../db';
     import { ObjectLiteral } from 'typeorm';
@@ -199,7 +199,7 @@ const templates = {
         return ${name};
     };
     
-    export default {
+    module.exports = {
       get${capitalized}s,
       create${capitalized},
       get${capitalized}ById,
@@ -230,9 +230,9 @@ const templates = {
    */
 
   route: ({ name, capitalized, property }) => `
-    import express from "express";
-    import auth from "../../middlewares/auth";
-    import validate from "../../middlewares/validate";
+    const express = require('express');
+    const auth = require('../../middlewares/auth');
+    const validate = require('../../middlewares/validate');
 
     import ${name}Validation from "../../validations/${name}.validation";
     import ${name}Controller from "../../controllers/${name}.controller";
@@ -262,7 +262,7 @@ const templates = {
         ${name}Controller.delete${capitalized}
       );
   
-    export default router;
+    module.exports = router;
 
 
     ${property
@@ -522,7 +522,7 @@ ${pro.property
       }),
     };
   
-    export default {
+    module.exports = {
       get${capitalized}s,
       create${capitalized},
       get${capitalized},
@@ -574,7 +574,7 @@ async function createFiles(path, name) {
   const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
 
   // eslint-disable-next-line security/detect-non-literal-require, import/no-dynamic-require, global-require
-  const sample = require(`./sample/${name}.js`);
+  const sample = require(`./sample/${name}`);
   const validationSchemaCreate = {};
   const validationSchemaUpdate = {};
   const requiredField = [];

@@ -1,12 +1,13 @@
-import { defineConfig } from "@prisma/config";
-import "dotenv/config";
+const { defineConfig } = require('@prisma/config');
+const configs = require('./src/config/config');
 
-export default defineConfig({
-  schema: "prisma/schema.prisma",
+module.exports = defineConfig({
+  schema: 'prisma/schema.prisma',
   migrations: {
-    path: "prisma/migrations",
+    path: 'prisma/migrations',
+    seed: 'node prisma/seed.js',
   },
   datasource: {
-    url: process.env.DATABASE_URL,
+    url: configs.postgres.url,
   },
 });

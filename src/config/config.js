@@ -1,6 +1,6 @@
-import dotenv from 'dotenv';
-import Joi from 'joi';
-import path from 'path';
+const dotenv = require('dotenv');
+const Joi = require('joi');
+const path = require('path');
 
 const env = process.env.NODE_ENV || 'development';
 
@@ -13,11 +13,7 @@ const envVarsSchema = Joi.object()
   .keys({
     NODE_ENV: Joi.string().valid('production', 'development', 'test', 'dev').required(),
     PORT: Joi.number().default(3000),
-    DB_USERNAME: Joi.string().required().description('DB username'),
-    DB_PASSWORD: Joi.string().allow('').allow(null).description('DB password'),
-    DB_HOST: Joi.string().required().description('DB host'),
-    DB_PORT: Joi.string().required().description('DB port'),
-    DB_NAME: Joi.string().required().description('DB name'),
+    DATABASE_URL: Joi.string().required().description('url to database'),
     JWT_SECRET: Joi.string().required().description('JWT secret key'),
     JWT_ACCESS_EXPIRATION_MINUTES: Joi.number().default(30).description('minutes after which access tokens expire'),
     JWT_REFRESH_EXPIRATION_DAYS: Joi.number().default(30).description('days after which refresh tokens expire'),
@@ -31,6 +27,9 @@ const envVarsSchema = Joi.object()
     EMAIL_PASS: Joi.string().description('password for email server'),
     WEB_LINK: Joi.string().description('web link'),
     APP_NAME: Joi.string().description('app name'),
+    REDIS_URL: Joi.string().description('redis url'),
+    SESSION_SECRET: Joi.string().description('session secret'),
+    APP_KEY: Joi.string().description('app key'),
   })
   .unknown();
 
@@ -44,13 +43,8 @@ const configs = {
   env: envVars.NODE_ENV,
   port: envVars.PORT,
   postgres: {
-    host: envVars.DB_HOST,
-    port: envVars.DB_PORT,
-    username: envVars.DB_USERNAME,
-    password: envVars.DB_PASSWORD,
-    database: envVars.DB_NAME,
+    url: envVars.DATABASE_URL,
   },
-
   jwt: {
     secret: envVars.JWT_SECRET,
     accessExpirationMinutes: envVars.JWT_ACCESS_EXPIRATION_MINUTES,
@@ -70,8 +64,13 @@ const configs = {
   },
   weblink: envVars.WEB_LINK,
   appName: envVars.APP_NAME,
+  redis: {
+    url: process.env.REDIS_URL,
+  },
+  session: {
+    secret: envVars.SESSION_SECRET,
+    appKey: envVars.APP_KEY,
+  },
 };
 
-export default configs;
-
-export { configs };
+module.exports = configs;

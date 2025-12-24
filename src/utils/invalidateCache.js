@@ -1,4 +1,4 @@
-import redisClient from '../redis-client';
+const redisClient = require('../redis-client');
 
 async function invalidateCache(pattern) {
   const patterns = [pattern];
@@ -22,4 +22,4 @@ async function invalidateCache(pattern) {
   }
 }
 
-export default invalidateCache;
+module.exports = invalidateCache;

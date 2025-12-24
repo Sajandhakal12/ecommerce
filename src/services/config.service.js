@@ -1,4 +1,4 @@
-import prisma from '../config/prisma';
+const prisma = require('../config/prisma');
 
 /**
  * @param {Object} configBody
@@ -27,7 +27,7 @@ const getConfig = async () => {
   return prisma.config.findFirst();
 };
 
-export default {
+module.exports = {
   getConfig,
   createConfig,
 };

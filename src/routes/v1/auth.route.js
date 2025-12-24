@@ -1,8 +1,8 @@
-import express from 'express';
-import authController from '../../controllers/auth.controller.js';
-import auth from '../../middlewares/auth.js';
-import validate from '../../middlewares/validate.js';
-import authValidation from '../../validations/auth.validation.js';
+const express = require('express');
+const authController = require('../../controllers/auth.controller');
+const auth = require('../../middlewares/auth');
+const validate = require('../../middlewares/validate');
+const authValidation = require('../../validations/auth.validation');
 
 const router = express.Router();
 
@@ -15,7 +15,7 @@ router.post('/reset-password', validate(authValidation.resetPassword), authContr
 router.post('/send-verification-email', auth(), authController.sendVerificationEmail);
 router.post('/verify-email', validate(authValidation.verifyEmail), authController.verifyEmail);
 
-export default router;
+module.exports = router;
 
 /**
  * @swagger

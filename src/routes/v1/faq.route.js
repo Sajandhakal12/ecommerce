@@ -1,9 +1,9 @@
-import express from 'express';
-import auth from '../../middlewares/auth.js';
-import validate from '../../middlewares/validate.js';
+const express = require('express');
+const auth = require('../../middlewares/auth');
+const validate = require('../../middlewares/validate');
 
-import faqController from '../../controllers/faq.controller.js';
-import faqValidation from '../../validations/faq.validation.js';
+const faqController = require('../../controllers/faq.controller');
+const faqValidation = require('../../validations/faq.validation');
 
 const router = express.Router();
 
@@ -18,7 +18,7 @@ router
   .patch(auth('update:faq'), validate(faqValidation.updateFaq), faqController.updateFaq)
   .delete(auth('delete:faq'), validate(faqValidation.deleteFaq), faqController.deleteFaq);
 
-export default router;
+module.exports = router;
 
 /**
  * @swagger

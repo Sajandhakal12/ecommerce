@@ -1,11 +1,11 @@
-import bcrypt from 'bcryptjs'; // Assuming you use bcrypt for password checking
-import { status as httpStatus } from 'http-status';
-import { tokenTypes } from '../config/tokens.js';
-import prisma from '../db.js';
-import ApiError from '../utils/ApiError.js';
-import invalidateCache from '../utils/invalidateCache.js';
-import tokenService from './token.service.js';
-import userService from './user.service.js';
+const bcrypt = require('bcryptjs'); // Assuming you use bcrypt for password checking
+const { status: httpStatus } = require('http-status');
+const { tokenTypes } = require('../config/tokens');
+const ApiError = require('../utils/ApiError');
+const invalidateCache = require('../utils/invalidateCache');
+const tokenService = require('./token.service');
+const userService = require('./user.service');
+const prisma = require('../config/prisma');
 
 /**
  * Login with email and password
@@ -135,7 +135,7 @@ const verifyEmail = async (verifyEmailToken) => {
   }
 };
 
-export default {
+module.exports = {
   loginUserWithEmailAndPassword,
   refreshAuth,
   logout,

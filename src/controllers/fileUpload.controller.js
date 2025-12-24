@@ -1,11 +1,9 @@
-import { Request, Response } from 'express';
-
-import catchAsync from '../utils/catchAsync';
+const catchAsync = require('../utils/catchAsync');
 
 /*
   store Task
 */
-const storeFile = catchAsync(async (req: Request, res: Response) => {
+const storeFile = catchAsync(async (req, res) => {
   const { file } = req;
   if (file) {
     res.send({
@@ -16,6 +14,6 @@ const storeFile = catchAsync(async (req: Request, res: Response) => {
   }
 });
 
-export default {
+module.exports = {
   storeFile,
 };

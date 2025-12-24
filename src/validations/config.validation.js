@@ -1,4 +1,4 @@
-import Joi from 'joi';
+const Joi = require('joi');
 
 const createConfig = {
   body: Joi.object().keys({
@@ -44,6 +44,6 @@ const createConfig = {
   }),
 };
 
-export default {
+module.exports = {
   createConfig,
 };

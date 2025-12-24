@@ -1,7 +1,7 @@
-import { status as httpStatus } from 'http-status';
-import prisma from '../config/prisma.js';
-import ApiError from '../utils/ApiError.js';
-import paginate from '../utils/paginate.js';
+const { status: httpStatus } = require('http-status');
+const prisma = require('../config/prisma');
+const ApiError = require('../utils/ApiError');
+const paginate = require('../utils/paginate');
 
 /**
  * Create a user
@@ -76,7 +76,7 @@ const deleteUserById = async (userId) => {
   });
 };
 
-export default {
+module.exports = {
   createUser,
   queryUsers,
   getUserById,

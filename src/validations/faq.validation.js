@@ -1,4 +1,4 @@
-import Joi from 'joi';
+const Joi = require('joi');
 
 const getFaqs = {
   query: Joi.object().keys({
@@ -36,7 +36,7 @@ const deleteFaq = {
   }),
 };
 
-export default {
+module.exports = {
   getFaqs,
   createFaq,
   getFaq,

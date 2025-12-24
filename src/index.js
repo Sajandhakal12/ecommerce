@@ -1,7 +1,7 @@
-import app from './app.js';
-import config from './config/config.js';
-import logger from './config/logger.js';
-import prisma from './config/prisma.js';
+const app = require('./app');
+const config = require('./config/config');
+const logger = require('./config/logger');
+const prisma = require('./config/prisma');
 
 let server;
 

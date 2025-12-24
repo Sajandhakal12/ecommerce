@@ -47,4 +47,4 @@ const paginate = async (model, filter = {}, options = {}) => {
   };
 };
 
-export default paginate;
+module.exports = paginate;

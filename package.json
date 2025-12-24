@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "Geeta Aviation",
   "main": "src/index.js",
-  "type": "module",
   "engines": {
     "node": ">=18.0.0"
   },
@@ -17,13 +16,17 @@
     "crud": "node ./src/crud-generator.js",
     "push:all": "sh scripts/push.sh",
     "log": "sh scripts/log.sh",
-    "status": "sh scripts/pm2status.sh"
+    "status": "sh scripts/pm2status.sh",
+    "db:seed": "npx prisma db seed",
+    "db:reset": "npx prisma migrate reset"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.2.0",
     "@prisma/client": "^7.2.0",
     "bcryptjs": "^2.4.3",
+    "bull": "^4.16.5",
     "compression": "^1.7.5",
+    "connect-redis": "^9.0.0",
     "cors": "^2.8.5",
     "cross-env": "^7.0.3",
     "dotenv": "^16.4.7",

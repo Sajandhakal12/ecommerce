@@ -1,24 +1,13 @@
-import { NextFunction, Request, Response } from 'express';
+const { status: httpStatus } = require('http-status');
+const catchAsync = require('../utils/catchAsync');
 
-import { status as httpStatus } from 'http-status';
-import catchAsync from '../utils/catchAsync';
-// import { FILEFORMATS } from '../config/enum';
-
-const isFileValid = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
+const isFileValid = catchAsync(async (req, res, next) => {
   if (req.file) {
     return next();
-
-    // if (FILEFORMATS.IMAGE.includes(req.file.mimetype)) {
-    //   if (req.file.size > 5 * 1024 * 1024) {
-    //     return res.status(httpStatus.FORBIDDEN).json({ message: 'फाइल आकार नाघ्यो !' });
-    //   }
-    //   return next();
-    // }
-    // return res.status(httpStatus.FORBIDDEN).json({ message: 'अमान्य फाइल !' });
   }
   return res.status(httpStatus.FORBIDDEN).json({ message: 'File is required!' });
 });
 
-export default {
+module.exports = {
   isFileValid,
 };

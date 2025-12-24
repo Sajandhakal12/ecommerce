@@ -1,7 +1,7 @@
-import { status as httpStatus } from 'http-status';
-import prisma from '../db.js'; // Ensure your db.js exports the Prisma client
-import ApiError from '../utils/ApiError.js';
-import paginate from '../utils/paginate.js';
+const { status: httpStatus } = require('http-status');
+const ApiError = require('../utils/ApiError');
+const paginate = require('../utils/paginate');
+const prisma = require('../config/prisma');
 
 /**
  * Query for faq
@@ -74,7 +74,7 @@ const deleteFaqById = async (faqId) => {
   });
 };
 
-export default {
+module.exports = {
   getFaqs,
   createFaq,
   getFaqById,

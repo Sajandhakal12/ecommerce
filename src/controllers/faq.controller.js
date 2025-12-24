@@ -1,14 +1,12 @@
-import { Request, Response } from 'express';
-import { status as httpStatus } from 'http-status';
-import { ILike } from 'typeorm';
-import redisClient from '../redis-client';
-import faqService from '../services/faq.service';
-import ApiError from '../utils/ApiError';
-import catchAsync from '../utils/catchAsync';
-import invalidateCache from '../utils/invalidateCache';
-import pick from '../utils/pick';
+const { status: httpStatus } = require('http-status');
+const redisClient = require('../redis-client');
+const faqService = require('../services/faq.service');
+const ApiError = require('../utils/ApiError');
+const catchAsync = require('../utils/catchAsync');
+const invalidateCache = require('../utils/invalidateCache');
+const pick = require('../utils/pick');
 
-const getFaqs = catchAsync(async (req: Request, res: Response) => {
+const getFaqs = catchAsync(async (req, res) => {
   const filter = pick(req.query, ['name', 'type']);
   if (filter.name) {
     filter.name = ILike(`%${filter.name}%`);
@@ -33,7 +31,7 @@ const getFaqs = catchAsync(async (req: Request, res: Response) => {
   }
 });
 
-const createFaq = catchAsync(async (req: Request, res: Response) => {
+const createFaq = catchAsync(async (req, res) => {
   const faq = await faqService.createFaq({
     ...req.body,
     createdBy: req.user.id,
@@ -44,7 +42,7 @@ const createFaq = catchAsync(async (req: Request, res: Response) => {
   res.status(httpStatus.CREATED).send({ data: faq, message: 'faq created' });
 });
 
-const getFaq = catchAsync(async (req: Request, res: Response) => {
+const getFaq = catchAsync(async (req, res) => {
   const faq = await faqService.getFaqById(parseInt(req.params.id));
   if (!faq) {
     throw new ApiError(httpStatus.NOT_FOUND, 'faq not found!');
@@ -52,7 +50,7 @@ const getFaq = catchAsync(async (req: Request, res: Response) => {
   res.send({ data: faq, message: 'faq detail' });
 });
 
-const updateFaq = catchAsync(async (req: Request, res: Response) => {
+const updateFaq = catchAsync(async (req, res) => {
   const faq = await faqService.updateFaqById(parseInt(req.params.id), {
     ...req.body,
     updatedBy: req.user.id,
@@ -62,14 +60,14 @@ const updateFaq = catchAsync(async (req: Request, res: Response) => {
   res.send({ data: faq, message: 'faq updated' });
 });
 
-const deleteFaq = catchAsync(async (req: Request, res: Response) => {
+const deleteFaq = catchAsync(async (req, res) => {
   await faqService.deleteFaqById(parseInt(req.params.id));
   // invalidate cache
   await invalidateCache('faq_*');
   res.status(httpStatus.NO_CONTENT).send();
 });
 
-export default {
+module.exports = {
   getFaqs,
   createFaq,
   getFaq,

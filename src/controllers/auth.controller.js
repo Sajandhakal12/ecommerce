@@ -1,38 +1,37 @@
-import { Request, Response } from 'express';
-import { status as httpStatus } from 'http-status';
-import config from '../config/config';
-import authService from '../services/auth.service';
-import Email from '../services/email.service';
-import tokenService from '../services/token.service';
-import userService from '../services/user.service';
-import catchAsync from '../utils/catchAsync';
+const { status: httpStatus } = require('http-status');
+const config = require('../config/config');
+const authService = require('../services/auth.service');
+const Email = require('../services/email.service');
+const tokenService = require('../services/token.service');
+const userService = require('../services/user.service');
+const catchAsync = require('../utils/catchAsync');
 
-const register = catchAsync(async (req: Request, res: Response) => {
+const register = catchAsync(async (req, res) => {
   const user = await userService.createUser(req.body);
   const tokens = await tokenService.generateAuthTokens(user);
   res.status(httpStatus.CREATED).send({ user, tokens });
 });
 
-const login = catchAsync(async (req: Request, res: Response) => {
+const login = catchAsync(async (req, res) => {
   const { email, password } = req.body;
   const user = await authService.loginUserWithEmailAndPassword(email, password);
   const tokens = await tokenService.generateAuthTokens(user);
   res.send({ user, tokens });
 });
 
-const logout = catchAsync(async (req: Request, res: Response) => {
+const logout = catchAsync(async (req, res) => {
   await authService.logout(req.body.refreshToken);
   res.status(httpStatus.NO_CONTENT).send();
 });
 
-const refreshTokens = catchAsync(async (req: Request, res: Response) => {
+const refreshTokens = catchAsync(async (req, res) => {
   const tokens = await authService.refreshAuth(req.body.refreshToken);
   res.send({ ...tokens });
 });
 
-const forgotPassword = catchAsync(async (req: Request, res: Response) => {
-  const { resetPasswordToken, user }: any = await tokenService.generateResetPasswordToken(req.body.email);
-  await new Email(req.body.email).prepareSend('forget-password', 'Forget Password', {
+const forgotPassword = catchAsync(async (req, res) => {
+  const { resetPasswordToken, user } = await tokenService.generateResetPasswordToken(req.body.email);
+  await new Email(req.body.email).sendTemplate('forget-password', 'Forget Password', {
     appName: config.appName,
     resetLink: `${config.weblink}/reset-password/${resetPasswordToken}`,
     userName: user.name,
@@ -41,15 +40,15 @@ const forgotPassword = catchAsync(async (req: Request, res: Response) => {
   res.status(httpStatus.NO_CONTENT).send();
 });
 
-const resetPassword = catchAsync(async (req: Request, res: Response) => {
-  await authService.resetPassword(req.query.token as string, req.body.password);
+const resetPassword = catchAsync(async (req, res) => {
+  await authService.resetPassword(req.query.token, req.body.password);
   res.status(httpStatus.NO_CONTENT).send();
 });
 
-const sendVerificationEmail = catchAsync(async (req: Request, res: Response) => {
+const sendVerificationEmail = catchAsync(async (req, res) => {
   const verifyEmailToken = await tokenService.generateVerifyEmailToken(req.user);
   if (req.user)
-    await new Email(req.user.email).prepareSend('verify-email', 'Verify Email', {
+    await new Email(req.user.email).sendTemplate('verify-email', 'Verify Email', {
       appName: config.appName,
       verificationEmailUrl: `${config.weblink}/verify-email/${verifyEmailToken}`,
       userEmail: req.user.email,
@@ -57,12 +56,12 @@ const sendVerificationEmail = catchAsync(async (req: Request, res: Response) => 
   res.status(httpStatus.NO_CONTENT).send();
 });
 
-const verifyEmail = catchAsync(async (req: Request, res: Response) => {
-  await authService.verifyEmail(req.query.token as string);
+const verifyEmail = catchAsync(async (req, res) => {
+  await authService.verifyEmail(req.query.token);
   res.status(httpStatus.NO_CONTENT).send();
 });
 
-export default {
+module.exports = {
   register,
   login,
   logout,

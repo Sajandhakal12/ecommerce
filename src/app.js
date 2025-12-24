@@ -1,19 +1,19 @@
-import compression from 'compression';
-import cors from 'cors';
-import express from 'express';
-import session from 'express-session';
-import helmet from 'helmet';
-import { status as httpStatus } from 'http-status';
-import passport from 'passport';
-import xss from 'xss-clean';
-import config from './config/config.js';
-import morgan from './config/morgan.js';
-import { jwtStrategy } from './config/passport.js';
-import sessionConfig from './config/session.js';
-import { errorConverter, errorHandler } from './middlewares/error.js';
-import { authLimiter } from './middlewares/rateLimiter.js';
-import routes from './routes/v1/index.js';
-import ApiError from './utils/ApiError.js';
+const compression = require('compression');
+const cors = require('cors');
+const express = require('express');
+const session = require('express-session');
+const helmet = require('helmet');
+const passport = require('passport');
+const xss = require('xss-clean');
+const config = require('./config/config');
+const morgan = require('./config/morgan');
+const { jwtStrategy } = require('./config/passport');
+const { errorConverter, errorHandler } = require('./middlewares/error');
+const { authLimiter } = require('./middlewares/rateLimiter');
+const sessionConfig = require('./config/session');
+const routes = require('./routes/v1/index');
+const ApiError = require('./utils/ApiError');
+const { status: httpStatus } = require('http-status');
 
 const app = express();
 
@@ -198,4 +198,4 @@ app.use(errorConverter);
 // handle error
 app.use(errorHandler);
 
-export default app;
+module.exports = app;

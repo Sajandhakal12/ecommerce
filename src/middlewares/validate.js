@@ -1,7 +1,7 @@
-import { status as httpStatus } from 'http-status';
-import Joi from 'joi';
-import ApiError from '../utils/ApiError';
-import pick from '../utils/pick';
+const { status: httpStatus } = require('http-status');
+const Joi = require('joi');
+const ApiError = require('../utils/ApiError');
+const pick = require('../utils/pick');
 
 const validate = (schema) => (req, res, next) => {
   const validSchema = pick(schema, ['params', 'query', 'body']);
@@ -18,4 +18,4 @@ const validate = (schema) => (req, res, next) => {
   return next();
 };
 
-export default validate;
+module.exports = validate;
