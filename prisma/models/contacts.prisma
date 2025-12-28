@@ -1,0 +1,117 @@
+model contacts {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String?
+  phone       String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  deleted_at  DateTime?
+
+  remarks     contact_remarks[]
+  discussions contact_discussions[]
+  documents   contact_documents[]
+
+  accounts    contact_accounts[]
+  logins      contact_logins[]
+  sms_logs    contact_sms_logs[]
+  reminders   contact_reminders[]
+}
+
+model contact_remarks {
+  id          Int      @id @default(autoincrement())
+  contact_id  Int
+  remark      String
+  created_at  DateTime @default(now())
+
+  contact     contacts @relation(fields: [contact_id], references: [id], onDelete: Cascade)
+}
+
+model contact_discussions {
+  id          Int      @id @default(autoincrement())
+  contact_id  Int
+  message     String
+  created_at  DateTime @default(now())
+
+  contact     contacts @relation(fields: [contact_id], references: [id], onDelete: Cascade)
+}
+
+model contact_documents {
+  id          Int      @id @default(autoincrement())
+  contact_id  Int
+  path        String
+  created_at  DateTime @default(now())
+
+  contact     contacts @relation(fields: [contact_id], references: [id], onDelete: Cascade)
+}
+
+enum currency_type {
+  NPR
+  USD
+  EUR
+}
+
+model contact_accounts {
+  id          Int           @id @default(autoincrement())
+  contact_id  Int
+  user_id     Int
+  currency    currency_type
+  amount      Decimal       @db.Decimal(12,2)
+  is_enabled  Boolean       @default(true)
+  note        String?
+  created_at  DateTime      @default(now())
+  updated_at  DateTime      @updatedAt
+
+  contact     contacts @relation(fields: [contact_id], references: [id], onDelete: Cascade)
+}
+
+
+model contact_logins {
+  id          Int
+  contact_id  Int
+  user_id     Int
+  type        String   // student | parent
+  created_at  DateTime @default(now())
+
+  contact     contacts @relation(fields: [contact_id], references: [id], onDelete: Cascade)
+  user        users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@id([contact_id, user_id])
+}
+
+
+model contact_sms_logs {
+  id          Int      @id @default(autoincrement())
+  contact_id  Int
+  user_id     Int
+  phone       String
+  message     String
+  status      String   @default("sent")
+  created_at  DateTime @default(now())
+
+  contact     contacts @relation(fields: [contact_id], references: [id], onDelete: Cascade)
+}
+
+model contact_reminders {
+  id          Int      @id @default(autoincrement())
+  contact_id  Int
+  user_id     Int
+  title       String
+  note        String?
+  remind_at   DateTime
+  is_done     Boolean  @default(false)
+  created_at  DateTime @default(now())
+
+  contact     contacts @relation(fields: [contact_id], references: [id], onDelete: Cascade)
+}
+
+model ContactGroup {
+  id        Int     @id @default(autoincrement())
+  name  String  @db.VarChar(255) 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+  createdBy Int
+  updatedBy Int
+
+  @@map("contactGroup")
+}

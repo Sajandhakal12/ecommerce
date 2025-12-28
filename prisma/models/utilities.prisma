@@ -1,0 +1,113 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+model notices {
+  id          Int      @id @default(autoincrement())
+  title       String
+  content     String
+  created_at  DateTime @default(now())
+}
+
+model offers {
+  id          Int      @id @default(autoincrement())
+  title       String
+  content     String
+  created_at  DateTime @default(now())
+}
+
+model enquiries {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String
+  message     String
+  created_at  DateTime @default(now())
+}
+
+
+
+model notifications {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  message     String
+  is_read     Boolean  @default(false)
+  created_at  DateTime @default(now())
+
+  user        users @relation(fields: [user_id], references: [id])
+}
+
+model chats {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  message     String
+  created_at  DateTime @default(now())
+
+  user        users @relation(fields: [user_id], references: [id])
+}
+
+
+
+model media_library {
+  id          Int      @id @default(autoincrement())
+  path        String
+  mime_type   String
+  size        Int
+  created_at  DateTime @default(now())
+}
+
+
+
+
+
+
+
+model calendar_events {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  start_at    DateTime
+  end_at      DateTime?
+  is_active   Boolean  @default(true)
+  created_by  Int
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+}
+
+model chat_messages {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  message    String
+  created_at DateTime @default(now())
+
+  user       users @relation(fields: [user_id], references: [id])
+}
+
+
+
+model Faq {
+  id        Int     @id @default(autoincrement())
+  question  String  @db.VarChar(255) // or @db.Text for longer content
+  answer    String  @db.Text
+  order     Int?    @default(0) // Optional field with default
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy Int
+  updatedBy Int
+
+  creator   users     @relation("FaqCreator", fields: [createdBy], references: [id])
+  updater   users     @relation("FaqUpdater", fields: [updatedBy], references: [id])
+
+  @@index([order])
+  @@map("faq")
+}

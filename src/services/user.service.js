@@ -2,6 +2,7 @@ const { status: httpStatus } = require('http-status');
 const prisma = require('../config/prisma');
 const ApiError = require('../utils/ApiError');
 const paginate = require('../utils/paginate');
+const { defaultUser } = require('../config/defaultSelect');
 
 /**
  * Create a user
@@ -12,7 +13,6 @@ const createUser = async (userBody) => {
   if (userBody.email && (await getUserByEmail(userBody.email))) {
     throw new ApiError(httpStatus.BAD_REQUEST, 'Email already taken');
   }
-
   return prisma.users.create({
     data: userBody,
   });
@@ -34,6 +34,7 @@ const getUserById = async (id) => {
   // Use findUnique for primary keys
   return prisma.users.findUnique({
     where: { id },
+    select: defaultUser,
   });
 };
 
@@ -41,14 +42,13 @@ const getUserById = async (id) => {
  * Get user by email
  */
 const getUserByEmail = async (email, select) => {
-  // Default select fields if none provided
   const defaultSelect = {
     id: true,
     name: true,
     role: true,
     email: true,
     password: true,
-    email_verified_at: true, // Changed from isEmailVerified to email_verified_at
+    email_verified_at: true,
     is_disabled: true,
     remember_token: true,
     created_at: true,

@@ -1,0 +1,42 @@
+model feedbacks {
+  id          Int      @id @default(autoincrement())
+  student_id  Int
+  title       String
+  description String
+  status      String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  comments    feedback_comments[]
+}
+
+model feedback_comments {
+  id          Int      @id @default(autoincrement())
+  feedback_id Int
+  comment     String
+  created_at  DateTime @default(now())
+
+  feedback    feedbacks @relation(fields: [feedback_id], references: [id], onDelete: Cascade)
+}
+
+
+
+model complains {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  status      String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  comments    complain_comments[]
+}
+
+model complain_comments {
+  id          Int      @id @default(autoincrement())
+  complain_id Int
+  comment     String
+  created_at  DateTime @default(now())
+
+  complain    complains @relation(fields: [complain_id], references: [id], onDelete: Cascade)
+}

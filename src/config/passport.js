@@ -1,5 +1,6 @@
 const { ExtractJwt, Strategy: JwtStrategy } = require('passport-jwt');
 const { tokenTypes } = require('./tokens');
+const { defaultUser } = require('./defaultSelect');
 const redisClient = require('../redis-client');
 const config = require('./config');
 
@@ -17,7 +18,6 @@ const jwtVerify = async (payload, done) => {
     if (payload.type !== tokenTypes.ACCESS) {
       throw new Error('Invalid token type');
     }
-
     let user;
     let cache = false;
 
@@ -28,6 +28,7 @@ const jwtVerify = async (payload, done) => {
     } else {
       user = await prisma.users.findUnique({
         where: { id: parseInt(payload.sub) },
+        select: defaultUser,
       });
       if (!user) {
         return done(null, false);

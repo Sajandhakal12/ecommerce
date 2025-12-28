@@ -1,0 +1,39 @@
+model students {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  deleted_at  DateTime?
+
+  user        users @relation(fields: [user_id], references: [id])
+  documents   student_documents[]
+  discussions student_discussions[]
+  exams       student_exams[]
+}
+
+model student_documents {
+  id          Int      @id @default(autoincrement())
+  student_id  Int
+  path        String
+  created_at  DateTime @default(now())
+
+  student     students @relation(fields: [student_id], references: [id])
+}
+
+model student_discussions {
+  id          Int      @id @default(autoincrement())
+  student_id  Int
+  message     String
+  created_at  DateTime @default(now())
+
+  student     students @relation(fields: [student_id], references: [id])
+}
+
+model student_exams {
+  id          Int      @id @default(autoincrement())
+  student_id  Int
+  score       Int?
+  created_at  DateTime @default(now())
+
+  student     students @relation(fields: [student_id], references: [id])
+}

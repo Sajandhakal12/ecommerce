@@ -19,7 +19,10 @@
     "status": "sh scripts/pm2status.sh",
     "db:seed": "npx prisma db seed",
     "db:reset": "npx prisma migrate reset",
-    "db:studio": "npx prisma studio"
+    "db:studio": "npx prisma studio",
+    "prisma:merge": "prisma-import -s 'prisma/**/*.prisma' -o prisma/schema.prisma",
+    "prisma:generate": "npm run prisma:merge && prisma generate",
+    "prisma:migrate": "npm run prisma:merge && prisma migrate dev"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.2.0",
@@ -70,6 +73,7 @@
     "nodemon": "^3.1.9",
     "prettier": "^3.4.2",
     "prisma": "^7.2.0",
+    "prisma-import": "^1.0.5",
     "supertest": "^7.0.0",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1"
