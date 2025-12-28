@@ -38,7 +38,7 @@ const saveToken = async (token, userId, expires, type, blacklisted = false) => {
   return prisma.token.create({
     data: {
       token,
-      userId, // Ensure your schema uses userId as the field name
+      userId, // Make sure this matches your schema field name
       expires: expires.toDate(),
       type,
       blacklisted,
@@ -60,7 +60,7 @@ const verifyToken = async (token, type) => {
     where: {
       token,
       type,
-      userId,
+      userId, // Changed from userId to userId to match schema
       blacklisted: false,
     },
   });
@@ -83,6 +83,7 @@ const generateAuthTokens = async (user) => {
 
   const refreshTokenExpires = moment().add(config.jwt.refreshExpirationDays, 'days');
   const refreshToken = generateToken(user.id, refreshTokenExpires, tokenTypes.REFRESH);
+
   await saveToken(refreshToken, user.id, refreshTokenExpires, tokenTypes.REFRESH);
 
   return {

@@ -1,8 +1,8 @@
 const compression = require('compression');
 const cors = require('cors');
 const express = require('express');
-const session = require('express-session');
-const helmet = require('helmet');
+const cookieParser = require('cookie-parser');
+// const helmet = require('helmet');
 const passport = require('passport');
 const xss = require('xss-clean');
 const config = require('./config/config');
@@ -10,7 +10,6 @@ const morgan = require('./config/morgan');
 const { jwtStrategy } = require('./config/passport');
 const { errorConverter, errorHandler } = require('./middlewares/error');
 const { authLimiter } = require('./middlewares/rateLimiter');
-const sessionConfig = require('./config/session');
 const routes = require('./routes/v1/index');
 const ApiError = require('./utils/ApiError');
 const { status: httpStatus } = require('http-status');
@@ -23,7 +22,7 @@ if (config.env !== 'test') {
 }
 
 // set security HTTP headers
-app.use(helmet());
+// app.use(helmet());
 
 // parse json request body
 app.use(express.json());
@@ -31,7 +30,7 @@ app.use(express.json());
 // parse urlencoded request body
 app.use(express.urlencoded({ extended: true }));
 
-app.use(session(sessionConfig));
+app.use(cookieParser());
 
 // sanitize request data
 app.use(
@@ -171,21 +170,25 @@ app.use(
 app.use(compression());
 
 // enable cors
-app.use(cors());
+app.use(
+  cors({
+    origin: ['http://localhost:5173'],
+    credentials: true, // Important for sessions
+  }),
+);
 app.options('*', cors());
 
 // jwt authentication
 app.use(passport.initialize());
-// app.use(passport.session());
 passport.use('jwt', jwtStrategy);
 
 // limit repeated failed requests to auth endpoints
 if (config.env === 'production') {
-  app.use('/v1/auth', authLimiter);
+  app.use('/api/v1/auth', authLimiter);
 }
 
 // v1 api routes
-app.use('/v1', routes);
+app.use('/api/v1', routes);
 
 // send back a 404 error for any unknown api request
 app.use((req, res, next) => {

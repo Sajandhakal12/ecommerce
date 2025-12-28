@@ -1,15 +1,6 @@
-const { PrismaClient } = require('@prisma/client');
-const { PrismaPg } = require('@prisma/adapter-pg');
-const pg = require('pg');
 const fs = require('fs');
 const path = require('path');
-const configs = require('../src/config/config');
-
-const connectionString = configs.postgres.url;
-const pool = new pg.Pool({ connectionString });
-const adapter = new PrismaPg(pool);
-
-const prisma = new PrismaClient({ adapter });
+const prisma = require('../src/config/prisma');
 
 async function main() {
   const dataPath = path.join(__dirname, 'data');
@@ -47,5 +38,4 @@ main()
   })
   .finally(async () => {
     await prisma.$disconnect();
-    await pool.end(); // Clean up the connection pool
   });

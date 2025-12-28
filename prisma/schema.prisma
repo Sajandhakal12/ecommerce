@@ -28,6 +28,9 @@ model users {
   students           students[]
   contact_logins     contact_logins[]
   chat_messages      chat_messages[]
+
+  faqsCreated Faq[]    @relation("FaqCreator")
+  faqsUpdated Faq[]    @relation("FaqUpdater")
 }
 
 model roles {
@@ -354,5 +357,36 @@ model chat_messages {
 
   user       users @relation(fields: [user_id], references: [id])
 }
+
+model Token {
+  id         Int      @id @default(autoincrement())
+  token      String   @db.VarChar(255)
+  userId     Int      // Just stores user ID as integer
+  type       String   @db.VarChar(255)
+  expires    DateTime // Changed from varchar to DateTime
+  blacklisted Boolean
+
+  @@map("token")
+}
+
+model Faq {
+  id        Int     @id @default(autoincrement())
+  question  String  @db.VarChar(255) // or @db.Text for longer content
+  answer    String  @db.Text
+  order     Int?    @default(0) // Optional field with default
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy Int
+  updatedBy Int
+
+  creator   users     @relation("FaqCreator", fields: [createdBy], references: [id])
+  updater   users     @relation("FaqUpdater", fields: [updatedBy], references: [id])
+
+  @@index([order])
+  @@map("faq")
+}
+
+
+
 
 

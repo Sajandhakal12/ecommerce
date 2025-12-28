@@ -15,12 +15,20 @@ const register = catchAsync(async (req, res) => {
 const login = catchAsync(async (req, res) => {
   const { email, password } = req.body;
   const user = await authService.loginUserWithEmailAndPassword(email, password);
+
   const tokens = await tokenService.generateAuthTokens(user);
+  res.cookie('access_token', tokens.access.token, {
+    httpOnly: true,
+    secure: config.env === 'production',
+    expires: tokens.access.expires,
+    sameSite: 'Lax',
+  });
   res.send({ user, tokens });
 });
 
 const logout = catchAsync(async (req, res) => {
   await authService.logout(req.body.refreshToken);
+  res.clearCookie('access_token');
   res.status(httpStatus.NO_CONTENT).send();
 });
 

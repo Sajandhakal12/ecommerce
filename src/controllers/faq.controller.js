@@ -7,62 +7,57 @@ const invalidateCache = require('../utils/invalidateCache');
 const pick = require('../utils/pick');
 
 const getFaqs = catchAsync(async (req, res) => {
-  const filter = pick(req.query, ['name', 'type']);
+  const filter = pick(req.query, ['name']);
   if (filter.name) {
-    filter.name = ILike(`%${filter.name}%`);
+    filter.name = { contains: filter.name, mode: 'insensitive' };
   }
-  if (filter.type === 'published') {
-    filter.isPublished = true;
-  } else if (filter.type === 'unpublished') {
-    filter.isPublished = false;
-  }
-  delete filter.type;
+
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  const cacheKey = 'faq_filter_' + `${JSON.stringify(filter)}` + '_options_' + `${JSON.stringify(options)}`;
-  const cachedResult = await redisClient.get(cacheKey);
-  if (cachedResult) {
-    const result = JSON.parse(cachedResult);
-    res.send({ data: result, message: 'faq lists', cache: true });
-    return;
-  } else {
-    const result = await faqService.getFaqs(filter, options);
-    await redisClient.set(cacheKey, JSON.stringify(result), { EX: 60 });
-    res.send({ data: result, message: 'faq lists' });
-  }
+  options.modelName = 'faq';
+  const result = await faqService.getFaqs(filter, options);
+
+  res.send({ data: result, message: 'faq lists' });
 });
 
 const createFaq = catchAsync(async (req, res) => {
-  const faq = await faqService.createFaq({
+  const result = await faqService.createFaq({
     ...req.body,
     createdBy: req.user.id,
+    updatedBy: req.user.id,
   });
-  // invalidate cache
   await invalidateCache('faq_*');
-
-  res.status(httpStatus.CREATED).send({ data: faq, message: 'faq created' });
+  res.status(httpStatus.CREATED).send({ data: result, message: 'faq created' });
 });
 
 const getFaq = catchAsync(async (req, res) => {
-  const faq = await faqService.getFaqById(parseInt(req.params.id));
-  if (!faq) {
+  const cacheKey = `faq_${req.params.id}`;
+
+  // Try to get from cache first
+  const cached = await redisClient.get(cacheKey);
+  if (cached) {
+    return res.send({ data: JSON.parse(cached), message: 'faq detail (cached)' });
+  }
+
+  const result = await faqService.getFaqById(req.params.id);
+  if (!result) {
     throw new ApiError(httpStatus.NOT_FOUND, 'faq not found!');
   }
-  res.send({ data: faq, message: 'faq detail' });
+
+  await redisClient.set(cacheKey, JSON.stringify(result), 'EX', 60);
+  res.send({ data: result, message: 'faq detail' });
 });
 
 const updateFaq = catchAsync(async (req, res) => {
-  const faq = await faqService.updateFaqById(parseInt(req.params.id), {
+  const result = await faqService.updateFaqById(req.params.id, {
     ...req.body,
     updatedBy: req.user.id,
   });
-  // invalidate cache
   await invalidateCache('faq_*');
-  res.send({ data: faq, message: 'faq updated' });
+  res.send({ data: result, message: 'faq updated' });
 });
 
 const deleteFaq = catchAsync(async (req, res) => {
-  await faqService.deleteFaqById(parseInt(req.params.id));
-  // invalidate cache
+  await faqService.deleteFaqById(req.params.id);
   await invalidateCache('faq_*');
   res.status(httpStatus.NO_CONTENT).send();
 });

@@ -95,8 +95,8 @@ module.exports = router;
  *                 type: string
  *                 format: password
  *             example:
- *               email: admin1@admin.com
- *               password: password2
+ *               email: admin@geetaaviation.com
+ *               password: admin@123
  *     responses:
  *       "200":
  *         description: OK

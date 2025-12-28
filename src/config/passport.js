@@ -5,7 +5,11 @@ const config = require('./config');
 
 const jwtOptions = {
   secretOrKey: config.jwt.secret,
-  jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+  jwtFromRequest: ExtractJwt.fromExtractors([
+    (req) => req?.cookies?.access_token,
+    ExtractJwt.fromAuthHeaderAsBearerToken(),
+    ExtractJwt.fromUrlQueryParameter('token'),
+  ]),
 };
 
 const jwtVerify = async (payload, done) => {
@@ -28,7 +32,7 @@ const jwtVerify = async (payload, done) => {
       if (!user) {
         return done(null, false);
       }
-      await redisClient.set('user_' + payload.sub?.toString(), JSON.stringify(user), { EX: 60 });
+      await redisClient.set('user_' + payload.sub?.toString(), JSON.stringify(user), 'EX', 60);
     }
 
     if (!user) {

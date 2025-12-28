@@ -3,9 +3,9 @@ const Joi = require('joi');
 const getFaqs = {
   query: Joi.object().keys({
     sortBy: Joi.string(),
-    limit: Joi.number().integer().default(10),
-    page: Joi.number().integer().default(1),
-    type: Joi.string().valid('all', 'published', 'unpublished'),
+    limit: Joi.number().integer(),
+    page: Joi.number().integer(),
+    name: Joi.string().allow(''),
   }),
 };
 
@@ -13,7 +13,7 @@ const createFaq = {
   body: Joi.object().keys({
     question: Joi.string().required(),
     answer: Joi.string().required(),
-    isPublished: Joi.boolean(),
+    order: Joi.number()
   }),
 };
 
@@ -27,7 +27,11 @@ const updateFaq = {
   params: Joi.object().keys({
     id: Joi.number().required(),
   }),
-  body: Joi.object().keys({ question: Joi.string(), answer: Joi.string(), isPublished: Joi.boolean() }).min(1),
+  body: Joi.object().keys({
+    question: Joi.string(),
+    answer: Joi.string(),
+    order: Joi.number()
+  }).min(1),
 };
 
 const deleteFaq = {

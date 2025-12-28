@@ -12,7 +12,12 @@ const verifyCallback = (req, resolve, reject, requiredRights) => async (err, use
   if (err || info || !user) {
     return reject(new ApiError(httpStatus.UNAUTHORIZED, 'Please authenticate'));
   }
+  console.log(user, 'user in auth middleware');
   req.user = user;
+
+  if (user.role === 'admin') {
+    return resolve();
+  }
 
   if (requiredRights) {
     let userRights = roleRights[user.role];

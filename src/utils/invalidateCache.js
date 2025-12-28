@@ -1,24 +1,40 @@
 const redisClient = require('../redis-client');
 
+/**
+ * Invalidate cache by pattern using ioredis
+ * @param {string} pattern - Redis key pattern to match (e.g., 'user:*', 'dashboard:*')
+ * @returns {Promise<number>} - Number of keys deleted
+ */
 async function invalidateCache(pattern) {
-  const patterns = [pattern];
-  patterns.push('dashboard_*');
+  try {
+    const patterns = [pattern];
+    patterns.push('dashboard_*');
 
-  for (const pat of patterns) {
-    let cursor = 0;
+    let totalDeleted = 0;
 
-    do {
-      const { cursor: nextCursor, keys } = await redisClient.scan(cursor, {
-        MATCH: pat,
-        COUNT: 100,
-      });
+    for (const pat of patterns) {
+      let cursor = '0';
+      const deletedKeys = [];
 
-      cursor = Number(nextCursor);
+      do {
+        const [nextCursor, keys] = await redisClient.scan(cursor, 'MATCH', pat, 'COUNT', 100);
 
-      if (keys.length > 0) {
-        await Promise.all(keys.map((key) => redisClient.del(key)));
+        cursor = nextCursor;
+
+        if (keys.length > 0) {
+          deletedKeys.push(...keys);
+        }
+      } while (cursor !== '0');
+
+      if (deletedKeys.length > 0) {
+        const deletedCount = await redisClient.del(...deletedKeys);
+        totalDeleted += deletedCount;
       }
-    } while (cursor !== 0);
+    }
+
+    return totalDeleted;
+  } catch (error) {
+    console.log('Error invalidating cache:', error);
   }
 }
 

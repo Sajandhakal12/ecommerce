@@ -5,27 +5,23 @@ const prisma = require('../config/prisma');
 
 /**
  * Query for faq
- * @param {Object} filter - Mongo-style filter
+ * @param {Object} filter - Prisma filter object
  * @param {Object} options - Query options
- * @param {string} [options.sortBy] - Sort option format: field:(desc|asc)
- * @param {number} [options.limit] - Max results per page
- * @param {number} [options.page] - Current page
  * @returns {Promise<Object>}
  */
 const getFaqs = async (filter, options) => {
-  return paginate(prisma.faq, filter, {
-    ...options,
-  });
+  // If your paginate util is custom for Prisma:
+  return paginate(prisma.faq, filter, options);
 };
 
 /**
  * Create a Faq
- * @param {Object} faqBody
+ * @param {Object} body
  * @returns {Promise<Object>}
  */
-const createFaq = async (faqBody) => {
+const createFaq = async (body) => {
   return prisma.faq.create({
-    data: faqBody,
+    data: body,
   });
 };
 
@@ -42,35 +38,28 @@ const getFaqById = async (id) => {
 
 /**
  * Update Faq by id
- * @param {number} faqId
- * @param {Object} updateBody
- * @returns {Promise<Object>}
  */
-const updateFaqById = async (faqId, updateBody) => {
-  const faq = await getFaqById(faqId);
-  if (!faq) {
+const updateFaqById = async (id, updateBody) => {
+  const item = await getFaqById(id);
+  if (!item) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Faq not found!');
   }
-
   return prisma.faq.update({
-    where: { id: Number(faqId) },
+    where: { id: Number(id) },
     data: updateBody,
   });
 };
 
 /**
- * Delete faq by id
- * @param {number} faqId
- * @returns {Promise<Object>}
+ * Delete Faq by id
  */
-const deleteFaqById = async (faqId) => {
-  const faq = await getFaqById(faqId);
-  if (!faq) {
+const deleteFaqById = async (id) => {
+  const item = await getFaqById(id);
+  if (!item) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Faq not found');
   }
-
   return prisma.faq.delete({
-    where: { id: Number(faqId) },
+    where: { id: Number(id) },
   });
 };
 

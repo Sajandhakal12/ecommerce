@@ -3,9 +3,9 @@ module.exports = async (prisma) => {
 
   // 1. Ensure the 'ADMIN' role exists
   const adminRole = await prisma.roles.upsert({
-    where: { name: 'ADMIN' },
+    where: { name: 'admin' },
     update: {},
-    create: { name: 'ADMIN' },
+    create: { name: 'admin' },
   });
 
   // 2. Create the Admin User
@@ -16,7 +16,7 @@ module.exports = async (prisma) => {
       name: 'Super Admin',
       email: 'admin@geetaaviation.com',
       password: 'admin@123',
-      role: 'ADMIN',
+      role: 'admin',
       is_disabled: false,
       email_verified_at: new Date(),
     },

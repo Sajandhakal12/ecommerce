@@ -44,6 +44,8 @@ defaultRoutes.forEach((route) => {
   router.use(route.path, route.route);
 });
 
+console.log(config);
+
 /* istanbul ignore next */
 if (config.env === 'development') {
   devRoutes.forEach((route) => {

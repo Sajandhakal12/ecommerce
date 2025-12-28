@@ -1,4 +1,4 @@
-const bcrypt = require('bcryptjs'); // Assuming you use bcrypt for password checking
+const bcrypt = require('bcryptjs');
 const { status: httpStatus } = require('http-status');
 const { tokenTypes } = require('../config/tokens');
 const ApiError = require('../utils/ApiError');
@@ -14,21 +14,27 @@ const prisma = require('../config/prisma');
  * @returns {Promise<Object>}
  */
 const loginUserWithEmailAndPassword = async (email, password) => {
+  // Get user with password field
   const user = await userService.getUserByEmail(email, {
     id: true,
     name: true,
     role: true,
     email: true,
     password: true,
-    isEmailVerified: true,
+    email_verified_at: true,
   });
 
-  if (!user || !(await bcrypt.compare(password, user.password))) {
+  if (!user || !user.password) {
     throw new ApiError(httpStatus.UNAUTHORIZED, 'Incorrect email or password');
   }
 
-  delete user.password;
-  return user;
+  if (!(await bcrypt.compare(password, user.password))) {
+    throw new ApiError(httpStatus.UNAUTHORIZED, 'Incorrect email or password');
+  }
+
+  // Remove password from response
+  const { password: _, ...userWithoutPassword } = user;
+  return userWithoutPassword;
 };
 
 /**
@@ -62,7 +68,7 @@ const logout = async (refreshToken) => {
 const refreshAuth = async (refreshToken) => {
   try {
     const refreshTokenDoc = await tokenService.verifyToken(refreshToken, tokenTypes.REFRESH);
-    const user = await userService.getUserById(refreshTokenDoc.userId); // Note: userId vs user
+    const user = await userService.getUserById(refreshTokenDoc.userId); // Use userId from token
 
     if (!user) {
       throw new Error();
@@ -128,7 +134,11 @@ const verifyEmail = async (verifyEmailToken) => {
       },
     });
 
-    await userService.updateUserById(user.id, { isEmailVerified: true });
+    // Update email verification status
+    await userService.updateUserById(user.id, {
+      email_verified_at: new Date(),
+    });
+
     await invalidateCache(`user_${user.id}*`);
   } catch (error) {
     throw new ApiError(httpStatus.UNAUTHORIZED, 'Email verification failed');

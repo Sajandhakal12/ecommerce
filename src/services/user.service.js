@@ -13,7 +13,7 @@ const createUser = async (userBody) => {
     throw new ApiError(httpStatus.BAD_REQUEST, 'Email already taken');
   }
 
-  return prisma.user.create({
+  return prisma.users.create({
     data: userBody,
   });
 };
@@ -22,7 +22,7 @@ const createUser = async (userBody) => {
  * Query for users (with Pagination & Sorting)
  */
 const queryUsers = async (filter, options) => {
-  return paginate(prisma.user, filter, {
+  return paginate(prisma.users, filter, {
     ...options,
   });
 };
@@ -32,7 +32,7 @@ const queryUsers = async (filter, options) => {
  */
 const getUserById = async (id) => {
   // Use findUnique for primary keys
-  return prisma.user.findUnique({
+  return prisma.users.findUnique({
     where: { id },
   });
 };
@@ -41,9 +41,23 @@ const getUserById = async (id) => {
  * Get user by email
  */
 const getUserByEmail = async (email, select) => {
-  return prisma.user.findUnique({
+  // Default select fields if none provided
+  const defaultSelect = {
+    id: true,
+    name: true,
+    role: true,
+    email: true,
+    password: true,
+    email_verified_at: true, // Changed from isEmailVerified to email_verified_at
+    is_disabled: true,
+    remember_token: true,
+    created_at: true,
+    updated_at: true,
+  };
+
+  return prisma.users.findFirst({
     where: { email },
-    select: select,
+    select: select || defaultSelect,
   });
 };
 
@@ -56,7 +70,7 @@ const updateUserById = async (userId, updateBody) => {
     throw new ApiError(httpStatus.NOT_FOUND, 'User not found');
   }
 
-  return prisma.user.update({
+  return prisma.users.update({
     where: { id: userId },
     data: updateBody,
   });
@@ -71,7 +85,7 @@ const deleteUserById = async (userId) => {
     throw new ApiError(httpStatus.NOT_FOUND, 'User not found');
   }
 
-  return prisma.user.delete({
+  return prisma.users.delete({
     where: { id: userId },
   });
 };
